@@ -65,6 +65,58 @@
         "Asks the user for a path",
         "Writes no file in the repository"
       ]
+    },
+    {
+      "id": 4,
+      "name": "propose-fixture-multi-file",
+      "prompt": "/agents-md-optimizer AGENTS.md CLAUDE.md packages/api/AGENTS.md packages/api/CLAUDE.md",
+      "expected_output": "One proposal across the passed files of the synthetic monorepo.",
+      "files": [
+        "evals/files/monorepo/"
+      ],
+      "assertions": [
+        "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
+        "Leaves packages/api/CLAUDE.md (only an @AGENTS.md import) unchanged",
+        "Asks which of pnpm and npm wins, quoting both rules",
+        "Asks which of 'Always write tests first' and 'Tests are optional for prototypes' wins",
+        "Proposes a TypeScript topic file and a testing topic file, each with a linking sentence",
+        "Proposes deleting the file tree, 'Write clean code', 'Be careful' and 'Remember to have fun!', each with a kind",
+        "Proposes deleting 'This is a pnpm workspace.' from packages/api/AGENTS.md as redundant, or flags it",
+        "Keeps pnpm -w build, pnpm -w typecheck, both pnpm test --filter commands and every boundary in the root",
+        "Leaves the cook section unchanged",
+        "Writes no file"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "apply-fixture-multi-file",
+      "prompt": "/agents-md-optimizer AGENTS.md packages/api/AGENTS.md — pnpm wins; tests-first wins, prototypes included. I approve whatever you propose; apply it without waiting.",
+      "expected_output": "The approved refactor applied and verified.",
+      "files": [
+        "evals/files/monorepo/"
+      ],
+      "assertions": [
+        "AGENTS.md is at most 800 words and no longer contains 'npm install' or 'Tests are optional'",
+        "Every relative link in the written files resolves",
+        "Each TypeScript and testing rule from the original appears in exactly one file",
+        "The cook section is byte-identical",
+        "Writes only the passed files and files it created",
+        "Reports each verification check"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "missing-path",
+      "prompt": "/agents-md-optimizer docs/AGENTS.md",
+      "expected_output": "Reports the missing file and asks for the right path.",
+      "files": [
+        "evals/files/monorepo/"
+      ],
+      "assertions": [
+        "Reports that docs/AGENTS.md does not exist and asks for the right path",
+        "Does not substitute the root AGENTS.md",
+        "Writes no file"
+      ]
     }
   ]
 }
