@@ -38,8 +38,8 @@ under a word budget.
 
 ## Decided
 
-- **Invocation:** explicit only. No `argument-hint`, which `quick_validate.py` rejects; without a path the skill asks
-  for one. `agents/openai.yaml` sets `policy.allow_implicit_invocation: false`; the description says
+- **Invocation:** user-invoked only: `disable-model-invocation: true`, so the validator rejects it and packaging skips
+  it, as with `scaffold`. No `argument-hint`, which `quick_validate.py` rejects; without a path the skill asks for one. `agents/openai.yaml` sets `policy.allow_implicit_invocation: false`; the description says
   to use it only when invoked by name. No `disable-model-invocation` key, which `quick_validate.py` rejects.
 - **Procedure:**
   1. Read the passed files only, resolving a `CLAUDE.md` symlink to its real file. Count words and bytes.

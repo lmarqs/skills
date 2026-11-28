@@ -4,8 +4,8 @@ set -eu
 
 out=$(mkdir -p "${1:-dist}" && cd "${1:-dist}" && pwd)
 root=$(cd "$(dirname "$0")/../.." && pwd)
-# quick_validate.py rejects scaffold's disable-model-invocation key (see AGENTS.md Gotchas).
-excluded="scaffold"
+# quick_validate.py rejects these skills' disable-model-invocation key (see AGENTS.md Gotchas).
+excluded="scaffold agents-md-optimizer"
 
 for dir in "$root"/skills/*/; do
   name=$(basename "$dir")

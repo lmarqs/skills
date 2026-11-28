@@ -10,12 +10,13 @@ for the agent layout.
 
 - Install or add a dependency: `mise install`; `pip install pyyaml` (unverified); add a tool with
   `mise use <tool>@<version>`
-- Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `scaffold` excluded;
+- Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `scaffold` and
+  `agents-md-optimizer` excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
 - Run, lint, format, generate code, local services: none
 - Quick check: run `python3 .agents/skills/skill-creator/scripts/quick_validate.py skills/<name>` for each touched
   skill before moving on.
-- Done check: all applicable checks pass, subject to the documented scaffold exception under Gotchas:
+- Done check: all applicable checks pass, subject to the documented validator exception under Gotchas:
   1. The Quick check, which also caps `description` at 1024 characters.
   2. Every `references/` file linked from its body, printing nothing:
      `sh -c 'for f in skills/$0/references/*.md; do [ -e "$f" ] && ! grep -q "references/${f##*/}" "skills/$0/SKILL.md" && echo "unlinked $f"; done; true' <name>`
@@ -73,8 +74,8 @@ Enforced by `.agents/permission/policy.yaml`. A refusal is the rule working.
 
 ## Gotchas
 
-- `quick_validate.py` rejects `skills/scaffold` for its `disable-model-invocation` frontmatter key, a key Claude Code
-  reads; judge every other skill by its own result.
+- `quick_validate.py` rejects `skills/scaffold` and `skills/agents-md-optimizer` for their `disable-model-invocation`
+  frontmatter key, a key Claude Code reads, and packaging skips them; judge every other skill by its own result.
 - skill-creator writes eval scratch to `skills/<name>-workspace/`, which `.gitignore` keeps out of the shipped
   `skills/**`; keep eval results in `workspaces/<name>/`.
 
