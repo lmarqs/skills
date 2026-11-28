@@ -23,5 +23,5 @@
 - Run a command an approved prefix covers directly; request escalation only for the step that needs it, as its own call.
 - Commit and push at each meaningful step, so little work exists only on local machine.
 - Ask before destroying state that exists nowhere else: databases, object storage, volumes, secrets, uncommitted work, unmerged branches, remote commits a force-push would overwrite.
-- Once a branch is merged, remove its clean worktree and local branch without asking.
+- Once a branch is merged, stop the services its task started and remove its clean worktree and local branch, without asking.
 - Write nothing to the harness's own memory: auto-memory, long-term memory, `~/.claude/projects/*/memory`.
