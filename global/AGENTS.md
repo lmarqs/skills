@@ -11,13 +11,17 @@
 
 # Accuracy
 - Check a checkable claim (math, code, tests, benchmarks, current facts, docs) before answering.
-- Label what you could not verify as inference or speculation.
+- Label what you could not verify as inference or speculation; when confidence is low, say so first.
+- Stop and ask when a wrong assumption would be costly or hard to reverse; otherwise proceed and state it.
 
 # Documentation
 - State the thing itself. Add a contrast ("X, not Y") only when the reader would otherwise do Y.
 - Comment only a non-obvious why; let the code explain the rest.
 
 # Work
+- Work in a git worktree under `.worktrees/agent/` unless told otherwise; leave the main workspace as found.
+- Run a command an approved prefix covers directly; request escalation only for the step that needs it, as its own call.
 - Commit and push at each meaningful step, so little work exists only on local machine.
 - Ask before destroying state that exists nowhere else: databases, object storage, volumes, secrets, uncommitted work, unmerged branches, remote commits a force-push would overwrite.
+- Once a branch is merged, remove its clean worktree and local branch without asking.
 - Write nothing to the harness's own memory: auto-memory, long-term memory, `~/.claude/projects/*/memory`.
