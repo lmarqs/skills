@@ -7,6 +7,14 @@
   },
   "plugins": [
     {
+      "name": "agents-md-optimizer",
+      "source": "./skills/agents-md-optimizer",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "architecture-design",
       "source": "./skills/architecture-design",
       "strict": false,
