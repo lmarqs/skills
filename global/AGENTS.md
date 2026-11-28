@@ -19,7 +19,7 @@
 - Comment only a non-obvious why; let the code explain the rest.
 
 # Work
-- Work in a git worktree under `.worktrees/agent/` unless told otherwise; leave the main workspace as found.
+- Work in a git worktree under `.worktrees/**` unless told otherwise; leave the main workspace as found.
 - Run a command an approved prefix covers directly; request escalation only for the step that needs it, as its own call.
 - Commit and push at each meaningful step, so little work exists only on local machine.
 - Ask before destroying state that exists nowhere else: databases, object storage, volumes, secrets, uncommitted work, unmerged branches, remote commits a force-push would overwrite.
