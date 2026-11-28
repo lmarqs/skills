@@ -1,66 +1,76 @@
 ---
 name: agents-md-optimizer
-description: "Refactors one AGENTS.md or CLAUDE.md that has grown into a ball of mud into a lean root file plus linked topic files, by progressive disclosure. Finds contradictions and asks which rule wins, keeps in the root only what every task needs (a one-line description, exact non-standard commands, Always / Ask-first / Never boundaries and pointers), moves domain rules to linked files and package rules to nested AGENTS.md files, and proposes deleting what has no effect: vague, obvious, redundant or file-tree content. Proposes every change before writing any. Use only when explicitly invoked by name with a file path: \"/agents-md-optimizer AGENTS.md\", \"/agents-md-optimizer packages/api/CLAUDE.md\"."
+description: "Refactors the AGENTS.md or CLAUDE.md files it is given into lean roots plus linked topic files, proposing every change before writing. Use only when explicitly invoked by name with file paths, as in \"/agents-md-optimizer AGENTS.md\"."
 ---
 
 # AGENTS.md optimizer
 
-Every line of an `AGENTS.md` or `CLAUDE.md` loads into every request, relevant or not, and frontier models follow only
-about 150 to 200 instructions consistently. Files grow by one rule per annoyance and are almost never pruned, so they
-end up long, contradictory and partly ignored. This skill turns one such file into a small root that points to the
-rest. [references/evidence.md](references/evidence.md) has the sources; read it when the user questions a cut.
+Every line of an `AGENTS.md` loads into every request, so the file earns a line only for what every task needs; the
+rest sits behind a pointer or goes. [references/evidence.md](references/evidence.md) has the sources; read it when the
+user questions a cut.
 
-## The target
+## The files
 
-The argument is the one file to refactor. Without a path, ask for one and stop: guessing `./AGENTS.md` risks editing
-a file the user did not mean.
+The arguments are the files to refactor, such as `AGENTS.md packages/api/AGENTS.md`. Without a path, ask for one and
+stop: a guessed path risks editing a file the user did not mean.
 
-You edit only the target and the files you create for it. Other files are inputs. If the target is a symlink, such as
+Work only on the files passed. Find no other `AGENTS.md` or `CLAUDE.md` on your own: the user chooses which files are
+in scope. You edit the passed files and the files you create for them. If a passed file is a symlink, such as
 `CLAUDE.md` pointing to `AGENTS.md`, edit the real file and keep the link.
 
 ## Procedure
 
 ### 1. Read
 
-Read the target, every `AGENTS.md` or `CLAUDE.md` in its parent directories up to the repository root (the agent
-merges them with the target), and the files the target already links to. Count the target's words, and the bytes of
-all `AGENTS.md` files on the chain.
+Read every passed file. Count each one's words and the bytes of all of them together.
 
-Note sections between generator markers, such as `<!-- cook:begin … -->` and `<!-- cook:end … -->`. A tool owns
-them and rewrites them on its next run, so they stay byte for byte; say so in the proposal. When the repository has
-`.agents/skills/agents-layout/`, its `templates/AGENTS.template.md` is the target shape for the root.
+Mark sections between generator markers, such as `<!-- cook:begin … -->` and `<!-- cook:end … -->`. A tool owns them
+and rewrites them on its next run, so they stay byte for byte.
 
 ### 2. Ask about contradictions
 
-List each pair of rules that cannot both be followed, within the target or between the target and a parent, quoting
-both. Ask the user which one wins, and wait. Picking a winner yourself silently changes how agents behave in their
-repository.
+Find each pair of rules that cannot both be followed, within one passed file or across them. Before
+counting a pair, check whether the two rules apply to different roles, paths or situations, in the file or in the
+config it names, such as a permission policy or a hook: rules with different scopes can both be followed. When a rule
+states a fact the config contradicts, such as a hook's scope, report the mismatch with the evidence.
+
+Quote both rules of each contradiction and ask the user which one wins, then wait: picking a winner yourself silently
+changes how agents behave in their repository. The step is done when every pair is either answered by the user or
+dismissed with the scope that separates it; with none, say so and continue.
 
 ### 3. Classify every line
 
-Give each line exactly one destination, following [references/placement.md](references/placement.md):
+Give every line exactly one destination:
 
-- **Root**: needed by every task. Keep the one-line description, the package manager and exact commands when they are
-  not the ecosystem default, the Always / Ask-first / Never boundaries, and one pointer per topic file.
-- **Topic file**: needed by one domain, such as TypeScript conventions, testing, database or Git. Default location
-  `docs/agents/<topic>.md`, unless the target already links a docs tree.
-- **Nested `AGENTS.md`**: needed by one package or directory only.
-- **Delete**: has no effect on what an agent does. [references/deletion.md](references/deletion.md) lists the kinds,
-  with examples; read it before proposing a deletion.
+- **Root**: needed by every task. The one-line description, the stack, the package manager when it is not the
+  ecosystem default, the exact commands with their flags, the Always / Ask-first / Never boundaries, and one pointer
+  per topic file. When the repository has `.agents/skills/agents-layout/`, its `templates/AGENTS.template.md` sets the
+  root's sections instead.
+- **Topic file**: needed by one domain, such as TypeScript, testing, database or Git. Default location
+  `docs/agents/<topic>.md`, unless the file already links a docs tree.
+- **Nested `AGENTS.md`**: needed by one package or directory.
 
-Boundaries and exact commands have the most measured effect of anything in the file. Never move them out of the root
-to save words.
+Before proposing a topic file or a nested `AGENTS.md`, read [references/placement.md](references/placement.md).
+- **Delete**: an agent would act the same without it. Read [references/deletion.md](references/deletion.md) before
+  proposing a deletion.
+
+Boundaries and exact commands have the most measured effect of anything in the file; keep them in the root even when
+that costs words.
 
 ### 4. Propose
 
-Show the user, without writing anything:
+Show the user, writing nothing yet:
 
-- The new root file in full, with its word count.
-- Each topic file or nested `AGENTS.md`: its path, its rules and the line in the root that links it.
-- Each deletion: the line quoted, and its reason.
-- Generated sections left untouched.
+- The new root in full, with its word count.
+- Each topic file or nested `AGENTS.md`: its path, its rules and the root line that links it.
+- Each deletion: the line quoted, and its kind from `deletion.md`.
+- The generated sections, marked as left untouched.
 
-If nothing needs to move or go, say so and stop; an already-lean file gains nothing from being split.
+Write each pointer as a sentence that says when to read the file: "For TypeScript conventions, see
+[docs/agents/typescript.md](docs/agents/typescript.md)." Write rules in plain sentence case; emphasis markers such as
+`**IMPORTANT**` and capitals spend the attention the rules need.
+
+If nothing needs to move or go, say so and stop: an already-lean file gains nothing from being split.
 
 Wait for approval. The user owns these rules, and a moved rule is easy to miss in a diff.
 
@@ -69,14 +79,8 @@ Wait for approval. The user owns these rules, and a moved rule is easy to miss i
 Write the approved files, then check and report each result:
 
 - Every kept rule appears in exactly one file.
-- Every link in the root resolves.
-- The root is at most 800 words; all `AGENTS.md` files on the chain total at most 16 KiB.
+- Every link in each passed file resolves.
+- Each passed file is at most 800 words; the passed files and any nested `AGENTS.md` you created total at most 16 KiB.
 - Generated sections are byte-identical to the original.
 
 When a check fails, fix the cause and rerun it.
-
-## Writing the root
-
-Write pointers conversationally and say when to read the file: "For TypeScript conventions, see
-[docs/agents/typescript.md](docs/agents/typescript.md)." Drop all-caps and exclamation marks: emphasis spends the
-attention the rules need. Describe capabilities and the rough shape of the code, not file paths that will move.

@@ -1,7 +1,5 @@
 # Why the root stays small
 
-Read this when the user questions a cut or asks why a rule must stay in the root.
-
 ## Findings
 
 - Every line loads into every request, relevant or not. Frontier models follow about 150 to 200 instructions with
@@ -16,13 +14,13 @@ Read this when the user questions a cut or asks why a rule must stay in the root
   ([5]).
 - File paths go stale and send the agent to the wrong place; domain concepts are more stable ([1]).
 - Generated files ("init" output) fill the root with content that is better disclosed when needed ([1]).
-- The nearest `AGENTS.md` wins; Codex stops reading the chain at 32 KiB ([7]).
+- In Codex, the nearest `AGENTS.md` wins and reading stops after 32 KiB of them ([7]).
 
 ## This skill's choices
 
 - **Root ≤ 800 words**: one and a half times the top of the real-file median ([4]), room for commands and boundaries.
   The `agents-layout` template uses the same budget.
-- **Chain ≤ 16 KiB**: half the 32 KiB Codex reads ([7]), leaving room for nested files.
+- **Passed files ≤ 16 KiB together**: half the 32 KiB Codex reads ([7]), leaving room for files outside the run.
 - **Commands and boundaries stay in the root**, beyond [1]'s minimal root of description, package manager and build
   commands, because they have the most measured effect ([3], [5]).
 

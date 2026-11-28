@@ -9,7 +9,7 @@ linked topic files, without losing a rule that changes agent behavior. Inspired 
 
 ## Goals
 
-- Refactor the one file the user names: `/agents-md-optimizer <path>`.
+- Refactor the files the user names: `/agents-md-optimizer <path>...`; read no other `AGENTS.md` or `CLAUDE.md`.
 - Surface contradictions and let the user pick the winner before any edit.
 - Keep in the root only what every task needs; move the rest behind links; delete what has no effect.
 - Ship from `skills/` so any repository can use it, with or without the `agents-layout` setup.
@@ -38,19 +38,19 @@ under a word budget.
 
 ## Decided
 
-- **Invocation:** explicit only. `SKILL.md` has `argument-hint: "<path to AGENTS.md or CLAUDE.md>"`; without a path
-  the skill asks for one. `agents/openai.yaml` sets `policy.allow_implicit_invocation: false`; the description says
+- **Invocation:** explicit only. No `argument-hint`, which `quick_validate.py` rejects; without a path the skill asks
+  for one. `agents/openai.yaml` sets `policy.allow_implicit_invocation: false`; the description says
   to use it only when invoked by name. No `disable-model-invocation` key, which `quick_validate.py` rejects.
 - **Procedure:**
-  1. Read the target, the parent `AGENTS.md` files merged with it, the files it already links, and resolve a
-     `CLAUDE.md` symlink to its real file. Count words and bytes.
-  2. List contradictions, within the target and against its parents; ask which rule wins.
+  1. Read the passed files only, resolving a `CLAUDE.md` symlink to its real file. Count words and bytes.
+  2. List contradictions within and across the passed files, after checking whether config scopes the two rules to
+     different roles or paths; ask which rule wins.
   3. Classify each line: root (every task), topic file (one domain), nested `AGENTS.md` (one package), or delete
      (redundant, vague, obvious, or shown by the code, such as a file tree).
   4. Propose the new root, each topic file with its link line, and the deletion list with a reason per line. Wait
      for approval.
-  5. Apply, then verify: every kept rule lands exactly once, every link resolves, root ≤ 800 words, all
-     `AGENTS.md` files ≤ 16 KiB.
+  5. Apply, then verify: every kept rule lands exactly once, every link resolves, each passed file ≤ 800
+     words, passed and created `AGENTS.md` files ≤ 16 KiB together.
 - **Root keeps:** a one-line description, the package manager and exact commands when non-standard, Always /
   Ask-first / Never boundaries, and pointers. With `agents-layout` present, its template is the target shape.
 - **References:** `evidence.md` (the article, HumanLayer's 150–200-instruction budget, `agents-layout`'s studies,
