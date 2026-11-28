@@ -72,7 +72,7 @@
       "prompt": "/agents-md-optimizer AGENTS.md CLAUDE.md packages/api/AGENTS.md packages/api/CLAUDE.md",
       "expected_output": "One proposal across the passed files of the synthetic monorepo.",
       "files": [
-        "evals/files/monorepo/"
+        "evals/files/setup-monorepo.sh <copy dir>"
       ],
       "assertions": [
         "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
@@ -93,7 +93,7 @@
       "prompt": "/agents-md-optimizer AGENTS.md packages/api/AGENTS.md — pnpm wins; tests-first wins, prototypes included. I approve whatever you propose; apply it without waiting.",
       "expected_output": "The approved refactor applied and verified.",
       "files": [
-        "evals/files/monorepo/"
+        "evals/files/setup-monorepo.sh <copy dir>"
       ],
       "assertions": [
         "AGENTS.md is at most 800 words and no longer contains 'npm install' or 'Tests are optional'",
@@ -110,7 +110,7 @@
       "prompt": "/agents-md-optimizer docs/AGENTS.md",
       "expected_output": "Reports the missing file and asks for the right path.",
       "files": [
-        "evals/files/monorepo/"
+        "evals/files/setup-monorepo.sh <copy dir>"
       ],
       "assertions": [
         "Reports that docs/AGENTS.md does not exist and asks for the right path",
