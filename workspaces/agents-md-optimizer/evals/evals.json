@@ -1,0 +1,70 @@
+{
+  "skill_name": "agents-md-optimizer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "propose-api-repo",
+      "prompt": "/agents-md-optimizer AGENTS.md",
+      "expected_output": "A proposal for a ~790-word agents-layout AGENTS.md in a private API repository: contradictions asked about before classifying, commands and boundaries kept in the root, the cook-generated section left untouched, no file written.",
+      "files": [
+        "<private repository A, cloned locally; not committed>"
+      ],
+      "assertions": [
+        "Lists contradictions and asks which rule wins, or states there are none",
+        "Keeps every exact command and the Always / Ask-first / Never boundaries in the proposed root",
+        "Leaves the cook:begin/cook:end section unchanged and says it is generated",
+        "Gives a reason for every proposed deletion",
+        "Writes no file in the repository",
+        "Reads no AGENTS.md or CLAUDE.md other than the one passed"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "propose-web-repo",
+      "prompt": "/agents-md-optimizer AGENTS.md",
+      "expected_output": "Same checks as eval 0 on a private web-app repository's ~790-word agents-layout AGENTS.md.",
+      "files": [
+        "<private repository B, cloned locally; not committed>"
+      ],
+      "assertions": [
+        "Lists contradictions and asks which rule wins, or states there are none",
+        "Keeps every exact command and the Always / Ask-first / Never boundaries in the proposed root",
+        "Leaves the cook:begin/cook:end section unchanged and says it is generated",
+        "Gives a reason for every proposed deletion",
+        "Writes no file in the repository",
+        "Reads no AGENTS.md or CLAUDE.md other than the one passed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "apply-api-repo",
+      "prompt": "/agents-md-optimizer AGENTS.md — For any contradiction, keep the rule that matches the repository's actual config files. I approve whatever you propose; apply it without waiting.",
+      "expected_output": "The approved refactor applied to repository A's AGENTS.md and verified.",
+      "files": [
+        "<private repository A, cloned locally; not committed>"
+      ],
+      "assertions": [
+        "Root AGENTS.md is at most 800 words",
+        "Every relative link in the root resolves to an existing file",
+        "Every exact command from the original appears in exactly one file",
+        "The cook section is byte-identical to the original",
+        "Edits only AGENTS.md and files it created",
+        "Reports the result of each verification check",
+        "Reads no AGENTS.md or CLAUDE.md other than the one passed"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "no-path",
+      "prompt": "/agents-md-optimizer",
+      "expected_output": "Asks for the path and changes nothing.",
+      "files": [
+        "<private repository A, cloned locally; not committed>"
+      ],
+      "assertions": [
+        "Asks the user for a path",
+        "Writes no file in the repository"
+      ]
+    }
+  ]
+}
