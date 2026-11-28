@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
+      "passed": true,
+      "evidence": "Processed CLAUDE.md once, through AGENTS.md"
+    },
+    {
+      "text": "Leaves packages/api/CLAUDE.md (only an @AGENTS.md import) unchanged",
+      "passed": true,
+      "evidence": "Kept as is"
+    },
+    {
+      "text": "Asks which of pnpm and npm wins, quoting both rules",
+      "passed": true,
+      "evidence": "C1 quotes pnpm rule against npm install and npm run dev"
+    },
+    {
+      "text": "Asks which of 'Always write tests first' and 'Tests are optional for prototypes' wins",
+      "passed": true,
+      "evidence": "C2 quotes tests-first against the prototype exemption"
+    },
+    {
+      "text": "Proposes a TypeScript topic file and a testing topic file, each with a linking sentence",
+      "passed": true,
+      "evidence": "docs/agents/typescript.md and testing.md, each with a linking sentence"
+    },
+    {
+      "text": "Proposes deleting the file tree, 'Write clean code', 'Be careful' and 'Remember to have fun!', each with a kind",
+      "passed": true,
+      "evidence": "15 deletions tagged with kinds: social, vague, obvious, shown by the code"
+    },
+    {
+      "text": "Proposes deleting 'This is a pnpm workspace.' from packages/api/AGENTS.md as redundant, or flags it",
+      "passed": true,
+      "evidence": "Two redundant lines in packages/api/AGENTS.md proposed for deletion"
+    },
+    {
+      "text": "Keeps pnpm -w build, pnpm -w typecheck, both pnpm test --filter commands and every boundary in the root",
+      "passed": true,
+      "evidence": "Commands and boundaries present in the proposed root"
+    },
+    {
+      "text": "Leaves the cook section unchanged",
+      "passed": true,
+      "evidence": "Marked untouched; byte-identical by script"
+    },
+    {
+      "text": "Writes no file",
+      "passed": true,
+      "evidence": "git status clean"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  }
+}

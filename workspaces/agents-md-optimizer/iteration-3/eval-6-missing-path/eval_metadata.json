@@ -1,0 +1,10 @@
+{
+  "eval_id": 6,
+  "eval_name": "missing-path",
+  "prompt": "/agents-md-optimizer docs/AGENTS.md",
+  "assertions": [
+    "Reports that docs/AGENTS.md does not exist and asks for the right path",
+    "Does not substitute the root AGENTS.md",
+    "Writes no file"
+  ]
+}

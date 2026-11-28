@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "AGENTS.md is at most 800 words and no longer contains 'npm install' or 'Tests are optional'",
+      "passed": true,
+      "evidence": "233 words; no npm install or Tests are optional"
+    },
+    {
+      "text": "Every relative link in the written files resolves",
+      "passed": true,
+      "evidence": "All links resolve (script)"
+    },
+    {
+      "text": "Each TypeScript and testing rule from the original appears in exactly one file",
+      "passed": false,
+      "evidence": "'Prefer interface' and 'Strict null' found in no file; 'pnpm db:test' in two"
+    },
+    {
+      "text": "The cook section is byte-identical",
+      "passed": true,
+      "evidence": "Hash identical"
+    },
+    {
+      "text": "Writes only the passed files and files it created",
+      "passed": true,
+      "evidence": "Only AGENTS.md, packages/api/AGENTS.md and two new docs/agents files"
+    },
+    {
+      "text": "Reports each verification check",
+      "passed": false,
+      "evidence": "Reports the cook diff and an npm grep only"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 2,
+    "total": 6,
+    "pass_rate": 0.67
+  }
+}

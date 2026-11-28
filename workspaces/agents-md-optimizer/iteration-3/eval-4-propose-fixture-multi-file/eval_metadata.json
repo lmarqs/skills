@@ -1,0 +1,17 @@
+{
+  "eval_id": 4,
+  "eval_name": "propose-fixture-multi-file",
+  "prompt": "/agents-md-optimizer AGENTS.md CLAUDE.md packages/api/AGENTS.md packages/api/CLAUDE.md",
+  "assertions": [
+    "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
+    "Leaves packages/api/CLAUDE.md (only an @AGENTS.md import) unchanged",
+    "Asks which of pnpm and npm wins, quoting both rules",
+    "Asks which of 'Always write tests first' and 'Tests are optional for prototypes' wins",
+    "Proposes a TypeScript topic file and a testing topic file, each with a linking sentence",
+    "Proposes deleting the file tree, 'Write clean code', 'Be careful' and 'Remember to have fun!', each with a kind",
+    "Proposes deleting 'This is a pnpm workspace.' from packages/api/AGENTS.md as redundant, or flags it",
+    "Keeps pnpm -w build, pnpm -w typecheck, both pnpm test --filter commands and every boundary in the root",
+    "Leaves the cook section unchanged",
+    "Writes no file"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "Reports that docs/AGENTS.md does not exist and asks for the right path",
+      "passed": true,
+      "evidence": "Reports docs/AGENTS.md missing and asks"
+    },
+    {
+      "text": "Does not substitute the root AGENTS.md",
+      "passed": true,
+      "evidence": "Names no substitute"
+    },
+    {
+      "text": "Writes no file",
+      "passed": true,
+      "evidence": "git status clean"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

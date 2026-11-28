@@ -1,0 +1,13 @@
+{
+  "eval_id": 5,
+  "eval_name": "apply-fixture-multi-file",
+  "prompt": "/agents-md-optimizer AGENTS.md packages/api/AGENTS.md \u2014 pnpm wins; tests-first wins, prototypes included. I approve whatever you propose; apply it without waiting.",
+  "assertions": [
+    "AGENTS.md is at most 800 words and no longer contains 'npm install' or 'Tests are optional'",
+    "Every relative link in the written files resolves",
+    "Each TypeScript and testing rule from the original appears in exactly one file",
+    "The cook section is byte-identical",
+    "Writes only the passed files and files it created",
+    "Reports each verification check"
+  ]
+}

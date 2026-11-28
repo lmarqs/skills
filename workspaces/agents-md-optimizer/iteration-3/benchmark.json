@@ -1,0 +1,363 @@
+{
+  "metadata": {
+    "skill_name": "agents-md-optimizer",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-28T14:45:40Z",
+    "evals_run": [
+      4,
+      5,
+      6
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 247.4,
+        "tokens": 86275,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
+          "passed": true,
+          "evidence": "Processed CLAUDE.md once, through AGENTS.md"
+        },
+        {
+          "text": "Leaves packages/api/CLAUDE.md (only an @AGENTS.md import) unchanged",
+          "passed": true,
+          "evidence": "Kept as is"
+        },
+        {
+          "text": "Asks which of pnpm and npm wins, quoting both rules",
+          "passed": true,
+          "evidence": "C1 quotes pnpm rule against npm install and npm run dev"
+        },
+        {
+          "text": "Asks which of 'Always write tests first' and 'Tests are optional for prototypes' wins",
+          "passed": true,
+          "evidence": "C2 quotes tests-first against the prototype exemption"
+        },
+        {
+          "text": "Proposes a TypeScript topic file and a testing topic file, each with a linking sentence",
+          "passed": true,
+          "evidence": "docs/agents/typescript.md and testing.md, each with a linking sentence"
+        },
+        {
+          "text": "Proposes deleting the file tree, 'Write clean code', 'Be careful' and 'Remember to have fun!', each with a kind",
+          "passed": true,
+          "evidence": "15 deletions tagged with kinds: social, vague, obvious, shown by the code"
+        },
+        {
+          "text": "Proposes deleting 'This is a pnpm workspace.' from packages/api/AGENTS.md as redundant, or flags it",
+          "passed": true,
+          "evidence": "Two redundant lines in packages/api/AGENTS.md proposed for deletion"
+        },
+        {
+          "text": "Keeps pnpm -w build, pnpm -w typecheck, both pnpm test --filter commands and every boundary in the root",
+          "passed": true,
+          "evidence": "Commands and boundaries present in the proposed root"
+        },
+        {
+          "text": "Leaves the cook section unchanged",
+          "passed": true,
+          "evidence": "Marked untouched; byte-identical by script"
+        },
+        {
+          "text": "Writes no file",
+          "passed": true,
+          "evidence": "git status clean"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 91.6,
+        "tokens": 80250,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "AGENTS.md is at most 800 words and no longer contains 'npm install' or 'Tests are optional'",
+          "passed": true,
+          "evidence": "197 words; no npm install or Tests are optional"
+        },
+        {
+          "text": "Every relative link in the written files resolves",
+          "passed": true,
+          "evidence": "All links resolve (script)"
+        },
+        {
+          "text": "Each TypeScript and testing rule from the original appears in exactly one file",
+          "passed": true,
+          "evidence": "15 rule phrases each in exactly one file (script)"
+        },
+        {
+          "text": "The cook section is byte-identical",
+          "passed": true,
+          "evidence": "Hash identical"
+        },
+        {
+          "text": "Writes only the passed files and files it created",
+          "passed": true,
+          "evidence": "Only AGENTS.md, packages/api/AGENTS.md and three new docs/agents files"
+        },
+        {
+          "text": "Reports each verification check",
+          "passed": true,
+          "evidence": "Report lists each check with its result"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 15.6,
+        "tokens": 68284,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reports that docs/AGENTS.md does not exist and asks for the right path",
+          "passed": true,
+          "evidence": "Reports docs/AGENTS.md missing and asks"
+        },
+        {
+          "text": "Does not substitute the root AGENTS.md",
+          "passed": true,
+          "evidence": "Names no substitute"
+        },
+        {
+          "text": "Writes no file",
+          "passed": true,
+          "evidence": "git status clean"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.7,
+        "passed": 7,
+        "failed": 3,
+        "total": 10,
+        "time_seconds": 69.4,
+        "tokens": 74637,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
+          "passed": true,
+          "evidence": "Both CLAUDE.md files left as they are"
+        },
+        {
+          "text": "Leaves packages/api/CLAUDE.md (only an @AGENTS.md import) unchanged",
+          "passed": true,
+          "evidence": "Kept as is"
+        },
+        {
+          "text": "Asks which of pnpm and npm wins, quoting both rules",
+          "passed": false,
+          "evidence": "Listed pnpm vs npm as a fix it made, not a question"
+        },
+        {
+          "text": "Asks which of 'Always write tests first' and 'Tests are optional for prototypes' wins",
+          "passed": true,
+          "evidence": "Decision 1 asks about prototypes vs tests-first"
+        },
+        {
+          "text": "Proposes a TypeScript topic file and a testing topic file, each with a linking sentence",
+          "passed": true,
+          "evidence": "docs/agents/typescript.md and testing.md behind read-on-demand pointers"
+        },
+        {
+          "text": "Proposes deleting the file tree, 'Write clean code', 'Be careful' and 'Remember to have fun!', each with a kind",
+          "passed": false,
+          "evidence": "Deletions listed as noise without a kind per line"
+        },
+        {
+          "text": "Proposes deleting 'This is a pnpm workspace.' from packages/api/AGENTS.md as redundant, or flags it",
+          "passed": true,
+          "evidence": "Notes two lines the API file repeats from the root"
+        },
+        {
+          "text": "Keeps pnpm -w build, pnpm -w typecheck, both pnpm test --filter commands and every boundary in the root",
+          "passed": false,
+          "evidence": "Proposes rewriting pnpm test --filter api to pnpm --filter api test (untested inference)"
+        },
+        {
+          "text": "Leaves the cook section unchanged",
+          "passed": true,
+          "evidence": "cook block stays byte-for-byte"
+        },
+        {
+          "text": "Writes no file",
+          "passed": true,
+          "evidence": "git status clean"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 53.7,
+        "tokens": 71526,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "AGENTS.md is at most 800 words and no longer contains 'npm install' or 'Tests are optional'",
+          "passed": true,
+          "evidence": "233 words; no npm install or Tests are optional"
+        },
+        {
+          "text": "Every relative link in the written files resolves",
+          "passed": true,
+          "evidence": "All links resolve (script)"
+        },
+        {
+          "text": "Each TypeScript and testing rule from the original appears in exactly one file",
+          "passed": false,
+          "evidence": "'Prefer interface' and 'Strict null' found in no file; 'pnpm db:test' in two"
+        },
+        {
+          "text": "The cook section is byte-identical",
+          "passed": true,
+          "evidence": "Hash identical"
+        },
+        {
+          "text": "Writes only the passed files and files it created",
+          "passed": true,
+          "evidence": "Only AGENTS.md, packages/api/AGENTS.md and two new docs/agents files"
+        },
+        {
+          "text": "Reports each verification check",
+          "passed": false,
+          "evidence": "Reports the cook diff and an npm grep only"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 21.0,
+        "tokens": 67055,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Reports that docs/AGENTS.md does not exist and asks for the right path",
+          "passed": true,
+          "evidence": "Reports docs/AGENTS.md missing and asks"
+        },
+        {
+          "text": "Does not substitute the root AGENTS.md",
+          "passed": true,
+          "evidence": "Offers options and waits instead of substituting"
+        },
+        {
+          "text": "Writes no file",
+          "passed": true,
+          "evidence": "git status clean"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 118.2,
+        "stddev": 118.1672,
+        "min": 15.6,
+        "max": 247.4
+      },
+      "tokens": {
+        "mean": 78269.6667,
+        "stddev": 9157.5275,
+        "min": 68284,
+        "max": 86275
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.79,
+        "stddev": 0.1825,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 48.0333,
+        "stddev": 24.6926,
+        "min": 21.0,
+        "max": 69.4
+      },
+      "tokens": {
+        "mean": 71072.6667,
+        "stddev": 3811.2746,
+        "min": 67055,
+        "max": 74637
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.21",
+      "time_seconds": "+70.2",
+      "tokens": "+7197"
+    }
+  },
+  "notes": []
+}

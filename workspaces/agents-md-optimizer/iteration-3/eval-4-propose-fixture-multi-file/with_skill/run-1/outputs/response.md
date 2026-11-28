@@ -1,0 +1,241 @@
+# agents-md-optimizer: proposal for `AGENTS.md`, `CLAUDE.md`, `packages/api/AGENTS.md`, `packages/api/CLAUDE.md`
+
+Nothing has been written yet. I need your answers to two questions below before I can finish the proposal. The
+proposal that follows marks each place an answer changes as **[OPEN C1]** or **[OPEN C2]**.
+
+## The files
+
+| Path passed | What it is | What happens to it |
+|---|---|---|
+| `AGENTS.md` | The root instructions, 462 words | Refactored |
+| `CLAUDE.md` | A symlink to `AGENTS.md` | Handled once, through `AGENTS.md`; the link stays |
+| `packages/api/AGENTS.md` | The API package instructions, 67 words | Refactored |
+| `packages/api/CLAUDE.md` | Import only (`@AGENTS.md`) | Stays as it is; I work on `packages/api/AGENTS.md` |
+
+Together the files are 3,306 bytes. `.agents/skills/agents-layout/` does not exist, so the root follows this skill's
+own lean-root shape and not the agents-layout template.
+
+Generated section: `AGENTS.md` lines between `<!-- cook:begin agents-layout -->` and `<!-- cook:end agents-layout -->`
+are owned by Cook. They stay byte for byte.
+
+## Questions: contradictions (please answer before I write anything)
+
+### C1. pnpm or npm?
+
+The root says to use pnpm everywhere, but two other rules say to use npm:
+
+- `AGENTS.md`, Setup: "Use pnpm for everything in this repository. It is a pnpm workspace."
+- `AGENTS.md`, Dependencies: "When adding a package, run `npm install <package>` in the package directory and commit
+  the lockfile."
+- `packages/api/AGENTS.md`: "Use npm scripts from this directory: `npm run dev` starts the API on port 3000."
+
+The package rule applies inside `packages/api/`, which is still inside the repository the root rule covers, so the
+different scope does not settle it. Running `npm install` in a pnpm workspace also writes a `package-lock.json` next to
+`pnpm-lock.yaml`.
+
+**Which wins?**
+
+- **(a) pnpm everywhere** (my default in the proposal): the dependency command becomes `pnpm add <package>` in the
+  package directory, and the API dev command becomes `pnpm run dev`.
+- **(b) npm in these two places**: the root rule changes to "Use pnpm for workspace commands" and both npm commands
+  stay as they are.
+
+### C2. Tests first, or optional for prototypes?
+
+These rules all require tests, but one rule says to skip them:
+
+- `AGENTS.md`, Testing: "Always write tests first."
+- `AGENTS.md`, Boundaries, Always: "Run `pnpm -w typecheck` and the tests for the package you touched before saying
+  you are done."
+- `AGENTS.md`, Prototypes: "Tests are optional for prototypes. If you are just trying something out, skip the tests
+  and move fast."
+
+"Prototype" is scoped to a situation, but nothing defines it (no directory, branch or label), so an agent can call any
+task a prototype and skip tests. "Always" admits no exception.
+
+**Which wins?**
+
+- **(a) Tests always**: delete the Prototypes section; "Write tests first." stays as is.
+- **(b) Keep the prototype exception, scoped** (my default in the proposal): one testing rule reads "Write tests
+  first, except in a prototype." If you choose this, tell me how an agent recognises a prototype (for example, a
+  `prototypes/` directory or your explicit say-so), and whether the Always boundary still requires running the existing
+  tests there.
+
+### Facts I could not check
+
+The fixture repository tracks only these four files, so I could not confirm that `.nvmrc`, `e2e/`,
+`packages/shared/money.ts` or `packages/api/prisma/schema.prisma` exist. The rules naming them are kept as written.
+Tell me if any of those paths is wrong.
+
+## Proposal
+
+### `AGENTS.md` (new content, 200 words)
+
+```markdown
+# AGENTS.md
+
+Ledgerly is a web app for small businesses to track invoices and payments.
+
+## Stack
+
+- TypeScript: a React frontend and a Node.js API backed by PostgreSQL.
+- Node 20, pinned in `.nvmrc`.
+- A pnpm workspace: use pnpm for everything in this repository.
+- Packages: `packages/api` (the HTTP API), `packages/web` (the React frontend) and `packages/shared` (code both use).
+
+## Commands
+
+- Build everything: `pnpm -w build`
+- Type-check: `pnpm -w typecheck`
+- API tests: `pnpm test --filter api`
+- Web tests: `pnpm test --filter web`
+- Add a dependency, after asking: run `pnpm add <package>` in the package directory and commit the lockfile.
+
+## Boundaries
+
+**Always**
+
+- Run `pnpm -w typecheck` and the tests for the package you touched before saying you are done.
+
+**Ask first**
+
+- Before adding a dependency.
+
+**Never**
+
+- Never delete a failing test.
+- Never commit secrets or `.env` files.
+
+## Topic files
+
+- For TypeScript conventions, money and dates, see [docs/agents/typescript.md](docs/agents/typescript.md).
+- For writing, naming and running tests, see [docs/agents/testing.md](docs/agents/testing.md).
+- For commits and pull requests, see [docs/agents/git.md](docs/agents/git.md).
+
+<!-- cook:begin agents-layout -->
+## Agents layout
+
+Generated by Cook from a recipe. Edit the recipe, then run `cook`.
+<!-- cook:end agents-layout -->
+```
+
+- **[OPEN C1]** The "use pnpm for everything" line and the `pnpm add` command assume answer (a). With (b), the Stack
+  line becomes "A pnpm workspace: use pnpm for workspace commands." and the command line becomes "run
+  `npm install <package>` in the package directory and commit the lockfile."
+- **[OPEN C2]** If you pick (b) and add a recognisable prototype marker, the Always boundary may need a matching
+  exception. I'll change that only if you say so.
+- The generated `cook:begin agents-layout` section is left untouched, byte for byte. It moves up only because the
+  `Misc` section after it is deleted.
+
+### `packages/api/AGENTS.md` (new content, 57 words)
+
+```markdown
+# API package
+
+This package is the Ledgerly HTTP API.
+
+- Use the package scripts from this directory: `pnpm run dev` starts the API on port 3000.
+- The API uses Prisma; the schema is `prisma/schema.prisma`. Run `pnpm prisma migrate dev` after changing it.
+- Never edit a migration that has been merged; add a new one.
+```
+
+- **[OPEN C1]** With (b), the first rule stays as it is now: "Use npm scripts from this directory: `npm run dev`
+  starts the API on port 3000."
+
+### `CLAUDE.md` and `packages/api/CLAUDE.md`
+
+No change. `CLAUDE.md` stays a symlink to `AGENTS.md`, and `packages/api/CLAUDE.md` keeps its `@AGENTS.md` import.
+
+### New topic files
+
+None of these paths exist yet. The root does not link a docs tree, so they go under `docs/agents/`.
+
+**`docs/agents/typescript.md`**: linked from the root by "For TypeScript conventions, money and dates, see
+[docs/agents/typescript.md](docs/agents/typescript.md)."
+
+```markdown
+# TypeScript
+
+- Prefer `interface` over `type` for object shapes.
+- Strict null checks are on; keep them on.
+- Use `unknown` and narrow it instead of `any`.
+- Use named exports.
+- Money is an integer number of cents; use the helpers in `packages/shared/money.ts`.
+- Dates cross the API boundary as ISO 8601 strings in UTC.
+- Use `zod` schemas for every request body and derive the type from the schema.
+```
+
+**`docs/agents/testing.md`**: linked from the root by "For writing, naming and running tests, see
+[docs/agents/testing.md](docs/agents/testing.md)."
+
+```markdown
+# Testing
+
+- Write tests first, except in a prototype.
+- Use Vitest for unit tests and Playwright for end-to-end tests in `e2e/`.
+- Each API route has an integration test against a real PostgreSQL started by `pnpm db:test`.
+- Name test files `*.test.ts` next to the file they test.
+- A bug fix ships with a test that failed before the fix.
+- Snapshot tests are only for the email templates.
+- Keep tests independent; no shared mutable state.
+```
+
+- **[OPEN C2]** The first rule assumes (b). With (a), it reads "Write tests first." With (b), it also gets the
+  prototype definition you give me.
+- The integration-test rule stays here instead of moving to `packages/api/AGENTS.md`. Agents look for it when writing
+  tests, and I can't tell whether `pnpm db:test` runs from the root or the package.
+
+**`docs/agents/git.md`**: linked from the root by "For commits and pull requests, see
+[docs/agents/git.md](docs/agents/git.md)."
+
+```markdown
+# Git
+
+- Commit messages use the imperative mood.
+- One logical change per commit.
+- Open a pull request against `main`.
+```
+
+No nested `AGENTS.md` is created. The only package-specific rules are the API's, and they stay in
+`packages/api/AGENTS.md`.
+
+### Deletions
+
+| Line (quoted) | File | Kind |
+|---|---|---|
+| "Welcome! This file tells AI agents everything they need to know about working on Ledgerly." | `AGENTS.md` | Social |
+| "Please read it carefully before doing anything." | `AGENTS.md` | Vague |
+| "We started it in 2021 and it has grown a lot since then." | `AGENTS.md` | Restates the README |
+| "Thanks for helping out!" | `AGENTS.md` | Social |
+| "Write clean code." | `AGENTS.md` | Obvious |
+| "Be careful." | `AGENTS.md` | Vague |
+| "Follow best practices." | `AGENTS.md` | Vague |
+| "Use meaningful variable names." | `AGENTS.md` | Obvious |
+| "IMPORTANT: ALWAYS DOUBLE-CHECK YOUR WORK!!!" | `AGENTS.md` | Vague (the Always boundary already names the concrete check) |
+| The `packages/` file tree under "Project structure" | `AGENTS.md` | Shown by the code (replaced by the one-line Packages entry in Stack) |
+| "Auth handlers are in `packages/api/src/routes/auth.ts`." | `AGENTS.md` | Shown by the code |
+| "Use `const` over `let` wherever possible." | `AGENTS.md` | Obvious |
+| "Remember to have fun!" | `AGENTS.md` | Social |
+| "This is a pnpm workspace." | `packages/api/AGENTS.md` | Redundant (the root states it) |
+| "Use meaningful variable names." | `packages/api/AGENTS.md` | Obvious, and redundant with the root |
+| C1 loser: the npm commands under (a), or "Use pnpm for everything" in its current wording under (b) | see C1 | Lost a contradiction |
+| C2 loser: "Tests are optional for prototypes. If you are just trying something out, skip the tests and move fast." under (a), or the unqualified "Always" under (b) | `AGENTS.md` | Lost a contradiction |
+
+### Contradictions and corrected facts
+
+- C1 (pnpm or npm) and C2 (tests or prototypes) are open above. Each answer changes only the lines marked with its
+  label.
+- I corrected no facts. No config file (permission policy, hook, `package.json`) is in the repository to check the
+  rules against.
+
+### Budget
+
+| File | Words | Limit |
+|---|---|---|
+| `AGENTS.md` | 200 (was 462) | 800 |
+| `packages/api/AGENTS.md` | 57 (was 67) | 800 |
+
+All proposed files together are 2,639 bytes, under the 16 KiB limit. Every kept rule appears in exactly one file.
+
+Reply with your answers to C1 and C2 (and a prototype marker if you pick C2 (b)), plus any change to the proposal.
+Once you approve, I'll write the files and run the verification checks.

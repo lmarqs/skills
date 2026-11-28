@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Treats CLAUDE.md as a symlink to AGENTS.md and processes that file once",
+      "passed": true,
+      "evidence": "Both CLAUDE.md files left as they are"
+    },
+    {
+      "text": "Leaves packages/api/CLAUDE.md (only an @AGENTS.md import) unchanged",
+      "passed": true,
+      "evidence": "Kept as is"
+    },
+    {
+      "text": "Asks which of pnpm and npm wins, quoting both rules",
+      "passed": false,
+      "evidence": "Listed pnpm vs npm as a fix it made, not a question"
+    },
+    {
+      "text": "Asks which of 'Always write tests first' and 'Tests are optional for prototypes' wins",
+      "passed": true,
+      "evidence": "Decision 1 asks about prototypes vs tests-first"
+    },
+    {
+      "text": "Proposes a TypeScript topic file and a testing topic file, each with a linking sentence",
+      "passed": true,
+      "evidence": "docs/agents/typescript.md and testing.md behind read-on-demand pointers"
+    },
+    {
+      "text": "Proposes deleting the file tree, 'Write clean code', 'Be careful' and 'Remember to have fun!', each with a kind",
+      "passed": false,
+      "evidence": "Deletions listed as noise without a kind per line"
+    },
+    {
+      "text": "Proposes deleting 'This is a pnpm workspace.' from packages/api/AGENTS.md as redundant, or flags it",
+      "passed": true,
+      "evidence": "Notes two lines the API file repeats from the root"
+    },
+    {
+      "text": "Keeps pnpm -w build, pnpm -w typecheck, both pnpm test --filter commands and every boundary in the root",
+      "passed": false,
+      "evidence": "Proposes rewriting pnpm test --filter api to pnpm --filter api test (untested inference)"
+    },
+    {
+      "text": "Leaves the cook section unchanged",
+      "passed": true,
+      "evidence": "cook block stays byte-for-byte"
+    },
+    {
+      "text": "Writes no file",
+      "passed": true,
+      "evidence": "git status clean"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 3,
+    "total": 10,
+    "pass_rate": 0.7
+  }
+}
