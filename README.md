@@ -28,14 +28,18 @@ skill settings. `scaffold` and `agents-md-optimizer` have no zip.
 | [`writing-for-readers`](skills/writing-for-readers/SKILL.md) | Holds any text a person or agent will read to objective, reader-centered criteria, for writing and for reviewing. Declares the reader, what they know, their question and the scope first; puts the answer first; makes headings promise exactly what their bodies deliver; keeps each fact in one place so the text cannot contradict itself; resolves every pronoun and term; and keeps examples to their point. Grounded in reading research and style guides, each criterion with a test. | You write, rewrite or review a README, doc, spec, runbook, PR description, announcement or an agent's answer ("write the docs for X", "review this doc", "does this read well", "rewrite this for new hires", "this is confusing", "who is this for"). |
 | [`agents-md-optimizer`](skills/agents-md-optimizer/SKILL.md) | Refactors the `AGENTS.md` or `CLAUDE.md` files you pass into lean roots plus linked topic files by progressive disclosure: asks which rule wins in each contradiction, keeps only what every task needs in the root (exact commands, Always / Ask-first / Never boundaries, pointers), moves domain and package rules out, and proposes deleting vague, obvious, redundant or file-tree content. Proposes every change before writing; leaves generated sections untouched. | You explicitly run `/agents-md-optimizer <path>...`. |
 
-## Global agent instructions
+## Global configuration
 
-[`global/AGENTS.md`](global/AGENTS.md) holds the maintainer's personal, cross-project
-agent instructions. It lives outside `skills/`, so the installer does not ship it.
-Link it into an agent's global config to use it, e.g.:
+`global/` holds the maintainer's personal, cross-project configuration. It lives outside
+`skills/`, so the installer does not ship it. Link each file into place to use it:
+
+- [`global/AGENTS.md`](global/AGENTS.md): agent instructions.
+- [`global/ccstatusline-config.json`](global/ccstatusline-config.json): the
+  [ccstatusline](https://github.com/sirmalloc/ccstatusline) status line layout.
 
 ```bash
 ln -s "$PWD/global/AGENTS.md" ~/.claude/CLAUDE.md
+ln -s "$PWD/global/ccstatusline-config.json" ~/ccstatusline-config.json
 ```
 
 ## Adding a skill
