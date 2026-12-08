@@ -50,7 +50,7 @@ Enforced by `.agents/permission/policy.yaml`. A refusal is the rule working.
 
 - New code: one skill per `skills/<name>/`, its trigger metadata in `SKILL.md` frontmatter, a lean body, and depth
   such as tables and examples in `skills/<name>/references/*.md`.
-- The maintainer's global instructions and tool configuration: `global/`, such as `global/AGENTS.md`.
+- The maintainer's global instructions: `global/AGENTS.md`.
 - Tests: evals and benchmarks per skill in `workspaces/<name>/`, such as `workspaces/sql-migration-guide/iteration-1/`.
 - Decisions and domain rules: the skill's own `references/`.
 - A procedure an agent repeats: a skill in `.agents/skills/`.
