@@ -31,16 +31,26 @@ skill settings. `scaffold` and `agents-md-optimizer` have no zip.
 ## Global configuration
 
 `global/` holds the maintainer's personal, cross-project configuration. It lives outside
-`skills/`, so the installer does not ship it. Link each file into place to use it:
+`skills/`, so the installer does not ship it.
 
-- [`global/AGENTS.md`](global/AGENTS.md): agent instructions.
+- [`global/AGENTS.md`](global/AGENTS.md): agent instructions. Link it into an agent's
+  global config:
+
+  ```bash
+  ln -s "$PWD/global/AGENTS.md" ~/.claude/CLAUDE.md
+  ```
+
 - [`global/ccstatusline-config.json`](global/ccstatusline-config.json): the
-  [ccstatusline](https://github.com/sirmalloc/ccstatusline) status line layout.
+  [ccstatusline](https://github.com/sirmalloc/ccstatusline) status line layout. Pass it
+  with `--config` in the `statusLine` command of `~/.claude/settings.json`, replacing
+  `<repo>` with this clone's absolute path:
 
-```bash
-ln -s "$PWD/global/AGENTS.md" ~/.claude/CLAUDE.md
-ln -s "$PWD/global/ccstatusline-config.json" ~/ccstatusline-config.json
-```
+  ```json
+  "statusLine": {
+    "type": "command",
+    "command": "ccstatusline --config <repo>/global/ccstatusline-config.json"
+  }
+  ```
 
 ## Adding a skill
 
