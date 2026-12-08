@@ -1,0 +1,105 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "c54180a9-0ee2-4ba2-b8ad-140e25d961cb",
+        "type": "model"
+      },
+      {
+        "id": "9be747ab-b6d2-4102-aeca-160fd53dfc00",
+        "type": "separator"
+      },
+      {
+        "id": "2f574420-dd72-4f29-adf3-f5d66a2deec1",
+        "type": "thinking-effort"
+      },
+      {
+        "id": "0e12e42c-b29b-40ef-917e-990d24a9181f",
+        "type": "separator"
+      },
+      {
+        "id": "994f1b5d-bcad-4c4b-8138-a868b206b272",
+        "type": "context-bar"
+      }
+    ],
+    [
+      {
+        "id": "9048f736-606a-4f09-bcf6-67b8298984e1",
+        "type": "git-origin-owner-repo"
+      },
+      {
+        "id": "4a90b681-4bae-4ad1-977f-5d461f365ac5",
+        "type": "separator"
+      },
+      {
+        "id": "5551792f-6e70-4f5d-b984-1bedfcaacd79",
+        "type": "git-branch"
+      },
+      {
+        "id": "c8b56645-c40e-4ca3-adba-14e3a876bbd8",
+        "type": "separator"
+      },
+      {
+        "id": "d4e32d2f-37e0-41fe-bd99-a23d3188de05",
+        "type": "git-ahead-behind"
+      },
+      {
+        "id": "9d3fbb59-58a2-4513-9153-a15ce13f44cc",
+        "type": "separator"
+      },
+      {
+        "id": "1ab04e39-f564-46da-8222-a69931a2a053",
+        "type": "git-status"
+      },
+      {
+        "id": "0dd4a09b-f23a-478b-9fa6-49d8bb2044a5",
+        "type": "separator"
+      },
+      {
+        "id": "4ff1533e-21e0-4579-b28b-8b3b13425bc7",
+        "type": "git-review"
+      }
+    ],
+    [
+      {
+        "id": "38df8612-43a2-4dd6-9dfb-57fe40130f8f",
+        "type": "session-usage"
+      },
+      {
+        "id": "64c4b7e5-2477-4080-8639-68d41acbbfa2",
+        "type": "separator"
+      },
+      {
+        "id": "2d08055c-0c09-4e08-b804-bb783acd6f3e",
+        "type": "reset-timer"
+      }
+    ]
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "defaultPaddingSide": "both",
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "gitCacheTtlSeconds": 5,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  },
+  "installation": {
+    "method": "pinned",
+    "installedVersion": "2.2.27"
+  },
+  "exportedBy": "2.2.27"
+}
