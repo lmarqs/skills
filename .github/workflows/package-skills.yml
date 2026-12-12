@@ -3,9 +3,9 @@ name: Package skills
 on:
   push:
     branches: [main]
-    paths: [skills/**, .agents/skills/skill-creator/scripts/**, .github/scripts/package-skills.sh, .github/workflows/package-skills.yml]
+    paths: [skills/**, .github/scripts/**, .github/workflows/package-skills.yml]
   pull_request:
-    paths: [skills/**, .agents/skills/skill-creator/scripts/**, .github/scripts/package-skills.sh, .github/workflows/package-skills.yml]
+    paths: [skills/**, .github/scripts/**, .github/workflows/package-skills.yml]
   workflow_dispatch:
 
 concurrency:

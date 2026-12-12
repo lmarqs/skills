@@ -3,7 +3,7 @@
 A sharable collection of agent skills. Only `skills/**` ships to consumers; the [README](README.md) lists the
 skills and installation command.
 
-Stack: Markdown skills; Python 3 with PyYAML for the vendored skill-creator scripts; Cook, pinned in `mise.toml`,
+Stack: Markdown skills; Python 3 with PyYAML for the packaging scripts; Cook 15.0.0, pinned in `mise.toml`,
 for the agent layout.
 
 ## Quick reference
@@ -14,15 +14,15 @@ for the agent layout.
   `agents-md-optimizer` excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
 - Run, lint, format, generate code, local services: none
-- Quick check: run `python3 .agents/skills/skill-creator/scripts/quick_validate.py skills/<name>` for each touched
+- Quick check: run `python3 .github/scripts/quick_validate.py skills/<name>` for each touched
   skill before moving on.
 - Done check: all applicable checks pass, subject to the documented validator exception under Gotchas:
   1. The Quick check, which also caps `description` at 1024 characters.
   2. Every `references/` file linked from its body, printing nothing:
      `sh -c 'for f in skills/$0/references/*.md; do [ -e "$f" ] && ! grep -q "references/${f##*/}" "skills/$0/SKILL.md" && echo "unlinked $f"; done; true' <name>`
   3. Parse each touched skill's `agents/openai.yaml` with PyYAML and verify every rule under Skill metadata.
-  4. When `AGENTS.md`, `.agents/` or `.gitignore` changed: `sh .agents/skills/agents-layout/scripts/check.sh` and
-     `cook check`.
+  4. When `AGENTS.md`, `.agents/` or `.gitignore` changed: run the layout check from the personally installed
+     `agents-layout` skill at the repository root, then `cook check`.
   5. When `.claude-plugin/` or a skill directory changed: `claude plugin validate .`, which CI also runs.
 
 ## Boundaries
@@ -35,7 +35,7 @@ for the agent layout.
   section into a skill or memory file before adding. All `AGENTS.md` files together stay under 16 KiB.
 - List a new skill in the README's skills table.
 - Change generated files by cooking their recipe: `cook.lock`, `.agents/adapters/`, `.agents/hooks/session-start`,
-  `.agents/hooks/worktree`, `.agents/skills/agents-layout/`, and the `cook:begin` sections of `.gitignore` and this
+  `.agents/hooks/worktree`, `.agents/bin/launch`, `.agents/runs/`, and the `cook:begin` sections of `.gitignore` and this
   file.
 - Fix the cause when a check fails; the check stays as strict as it was.
 
@@ -81,8 +81,8 @@ Enforced by `.agents/permission/policy.yaml`. A refusal is the rule working.
 
 ## Deep dive (read on demand)
 
-- When authoring skills, running evals, or tuning descriptions, read `.agents/skills/skill-creator/SKILL.md`.
-- When changing agent instructions, permissions, or harness links, read `.agents/skills/agents-layout/SKILL.md`.
+- When authoring skills, running evals, or tuning descriptions, use the personally installed `skill-creator` skill.
+- When changing agent instructions, permissions, or harness links, use the personally installed `agents-layout` skill.
 <!-- cook:begin io.github.lmarqs.cookbook:git#worktrees/worktrees -->
 <!-- io.github.lmarqs.cookbook:git#worktrees --instructions=AGENTS.md -->
 - Worktrees: branch `<branch>` is checked out at `.worktrees/<branch>`; `.worktrees/README.md` says how to

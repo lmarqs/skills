@@ -56,10 +56,10 @@ skill settings. `scaffold` and `agents-md-optimizer` have no zip.
 
 Each skill includes `skills/<name>/SKILL.md` and `agents/openai.yaml` alongside it
 for Codex's display name and short description. Optional
-`references/` holds progressive-disclosure detail. Skills are authored and eval'd with the
-[`skill-creator`](https://github.com/anthropics/skills) tool vendored under
-`.agents/skills/` (pinned in `skills-lock.json`). See [AGENTS.md](AGENTS.md) for
-the contributor guide.
+`references/` holds progressive-disclosure detail. For authoring and evals, use a
+personal installation of [`skill-creator`](https://github.com/anthropics/skills).
+The validator and packager used by CI live in `.github/scripts/`. See
+[AGENTS.md](AGENTS.md) for the contributor guide.
 
 ## License
 

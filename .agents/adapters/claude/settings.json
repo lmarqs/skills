@@ -1,32 +1,4 @@
 {
-  "permissions": {
-    "allow": [
-      "Bash(python3 .agents/skills/skill-creator/scripts/quick_validate.py *)",
-      "Bash(sh .agents/skills/agents-layout/scripts/check.sh *)",
-      "Bash(cook check *)",
-      "Bash(git status *)",
-      "Bash(git diff *)",
-      "Bash(git log *)",
-      "Bash(git show *)",
-      "Bash(git fetch *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(git switch *)",
-      "Bash(git pull *)",
-      "Bash(git push *)",
-      "Bash(gh pr view *)",
-      "Bash(gh pr list *)",
-      "Bash(gh pr create *)"
-    ],
-    "ask": [],
-    "deny": [
-      "Bash(git push --force *)",
-      "Bash(git push -f *)",
-      "Bash(git reset --hard *)",
-      "Bash(git push * --force*)"
-    ],
-    "disableBypassPermissionsMode": "disable"
-  },
   "hooks": {
     "SessionStart": [
       {
@@ -58,5 +30,31 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 .github/scripts/quick_validate.py *)",
+      "Bash(cook check *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git fetch *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git pull *)",
+      "Bash(git push *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr create *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(git push * --force*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
   }
 }
