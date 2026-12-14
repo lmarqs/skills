@@ -3,7 +3,7 @@
 A sharable collection of agent skills. Only `skills/**` ships to consumers; the [README](README.md) lists the
 skills and installation command.
 
-Stack: Markdown skills; Python 3 with PyYAML for the packaging scripts; Cook 15.0.0, pinned in `mise.toml`,
+Stack: Markdown skills; Python 3 with PyYAML for the packaging scripts; Cook 15.1.0, pinned in `mise.toml`,
 for the agent layout.
 
 ## Quick reference
