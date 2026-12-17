@@ -1,7 +1,7 @@
 ---
 name: agents-md-optimizer
 disable-model-invocation: true
-description: "Refactors the AGENTS.md or CLAUDE.md files you pass into lean roots plus linked topic files, proposing every change before writing. Run as /agents-md-optimizer <path>..."
+description: "Refactors the AGENTS.md or CLAUDE.md files you pass into lean roots plus linked topic files, proposing every change before writing. Run as /agents-md-optimizer followed by the file paths."
 ---
 
 # AGENTS.md optimizer
