@@ -142,8 +142,10 @@ A migration plan is a list of steps, each one labelled:
   unchanged.
 - **Refactor** — code changes shape; it ships with tests that pin today's behaviour first.
 
-Turn on an import rule after the moves it checks, starting as a warning or with an allowlist of today's
-violations that only shrinks. A rule the database enforces at write time (a constraint, a lock, a permission check
+Order the steps so each one deploys on its own: the refactors that take I/O out of a module come first, in
+place, and the moves that relocate the module follow. Turn on an import rule after the moves it checks, starting
+as a warning or with an allowlist of today's violations that only shrinks to empty; what an ADR deliberately
+allows is written into the rule as an exception, not into the allowlist. A rule the database enforces at write time (a constraint, a lock, a permission check
 inside a function) stays in the database: the reason may check early for a better message, beside it. When a step
 contradicts an ADR, name the ADR and make amending it a step of its own.
 
