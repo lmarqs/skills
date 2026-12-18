@@ -31,6 +31,11 @@ Names vary — `core`/`adapters`/`run`, `app`/`infra`/`run`, `domain`/`adapters`
 kinds. Detect what a project uses and follow it (and any ADR that fixes the layout); the kinds are what matter,
 not the labels.
 
+The kinds govern **which way imports point**, not which folders sit at the top. A tree grouped by feature, with
+the three kinds inside each feature, satisfies them as well as a tree of three buckets does. Keep the project's
+grouping; when you propose a target tree, check how many top-level trees one recent feature would touch in it, and
+prefer the tree where that feature stays together.
+
 You'll reach for this lens in a few situations — **scaffolding** a new system, **placing** a change in an
 existing one, **reviewing** how one is shaped, or writing down the layout decision in an **ADR**. The same
 question drives them all: is this piece the reason, a connection, or how it's run — and what may it depend on?
@@ -71,8 +76,26 @@ Ask **what a piece of code is for**, and read its dependencies, not its surface 
 | Reaching an external system to fulfil an interface the reason declared | **Connection** |
 | Choosing which connections run, wiring them, and starting the process | **How it's run** |
 
+Ask it of the code as it runs: list a module's imports and its outside calls (network, database, filesystem,
+process, environment, clock) with a search, and read the list before naming the kind. A module is the reason
+only when that list holds nothing but the reason's own code and the interfaces it declares; a module named for a
+business topic that calls GitHub is a connection. Every count you report comes from a command you ran.
+
 When a change spans kinds, split it along the seam — the interface in the reason, its implementation in a
-connection, the wiring in run — if the payoff is worth the seam for that change.
+connection, the wiring in run — when the seam pays (next section).
+
+## When a seam pays
+
+An interface between the reason and a connection pays when at least one of these holds:
+
+- a second implementation exists or is planned (another provider, a queue instead of HTTP);
+- a test of a business rule needs a stand-in for an outside system;
+- a technology choice is being swapped or deferred.
+
+When none holds, keep the direct call and say so. A client — a frontend, a CLI, a bot — whose only outside system
+is its own backend has its seam already: that backend is the boundary, and the client keeps its calls direct.
+Before declaring a new interface, search for the ones the project already has (`ports/`, `*Port`, `*Gateway`,
+abstract classes) and reuse them.
 
 ## Naming
 
@@ -86,7 +109,7 @@ Each lets a dependency point the wrong way and dulls a payoff. Notice them; fix 
 this project actually wants:
 
 - **I/O or an outside concrete in the reason** — it can't run without the real system. Put it behind an
-  interface the reason declares.
+  interface the reason declares, when the seam pays.
 - **Business logic in a connection** — a second connection can't reuse it. Move the decision into the reason;
   leave the connection a thin translation.
 - **An interface declared with the connections instead of in the reason** — inverts the arrow. The reason owns
@@ -99,15 +122,29 @@ this project actually wants:
 How firmly to hold the line is the project's call — some teams stay aware of it, others add a check that flags
 an arrow pointing the wrong way.
 
+## Migrating an existing system
+
+A migration plan is a list of steps, each one labelled:
+
+- **Move** — files change place and imports are rewritten; behaviour is identical, and the existing tests pass
+  unchanged.
+- **Refactor** — code changes shape; it ships with tests that pin today's behaviour first.
+
+Turn on an import rule after the moves it checks, starting as a warning or with an allowlist of today's
+violations that only shrinks. A rule the database enforces at write time (a constraint, a lock, a permission check
+inside a function) stays in the database: the reason may check early for a better message, beside it. When a step
+contradicts an ADR, name the ADR and make amending it a step of its own.
+
 ## Workflow
 
 The situation sets where you start; the through-line is the same — name each kind and check its arrows.
 
 1. **Detect or establish the layout** — in an existing system, identify which bucket holds each kind, using the
-   project's vocabulary and any ADR; don't rename. Scaffolding a new one, establish the three kinds and name the
-   buckets for the domain (see *Naming*).
-2. **Classify** — is this the reason, a connection, or how it's run? If a change spans kinds, split it along the
-   seam.
+   project's vocabulary; read its ADRs and architecture docs first, and keep its names. Scaffolding a new one,
+   establish the three kinds and name the buckets for the domain (see *Naming*).
+2. **Classify** — is this the reason, a connection, or how it's run? Done when each module you place has its
+   import and outside-call list read. If a change spans kinds, split it where the seam pays.
 3. **Place it and check the arrow** points toward the reason.
 4. **Flag the smells** that cost a payoff this project cares about; leave the trade-offs it made deliberately.
    Reviewing a whole system is mostly this step, walked across the codebase.
+5. **Plan the migration**, when one is asked for, as labelled steps (see *Migrating an existing system*).
