@@ -79,7 +79,16 @@ Ask **what a piece of code is for**, and read its dependencies, not its surface 
 Ask it of the code as it runs: list a module's imports and its outside calls (network, database, filesystem,
 process, environment, clock) with a search, and read the list before naming the kind. A module is the reason
 only when that list holds nothing but the reason's own code and the interfaces it declares; a module named for a
-business topic that calls GitHub is a connection. Every count you report comes from a command you ran.
+business topic that calls GitHub is a connection.
+
+## Evidence
+
+Each factual claim you report takes one of three forms:
+
+- **A count**, with its unit and the command that produced it: "11 files (`grep -rl '#modules/partner' shared |
+  wc -l`)". Files, import lines, commits and directories are different units; name the one you counted.
+- **A quote** of the line it rests on, with `path:line`: a doc, an ADR, a glossary entry, a branch of code.
+- **An inference**, labelled as one.
 
 When a change spans kinds, split it along the seam — the interface in the reason, its implementation in a
 connection, the wiring in run — when the seam pays (next section).
@@ -118,6 +127,9 @@ this project actually wants:
   run.
 - **An anemic reason with the logic in run** — bound to one way of running. Push use-cases into the reason;
   keep run thin.
+- **Shared code importing an entrypoint, or two areas importing each other** — `components/` importing `app/`,
+  organization importing time-off while time-off imports organization. Neither can change or be tested alone.
+  Move the shared piece below both.
 
 How firmly to hold the line is the project's call — some teams stay aware of it, others add a check that flags
 an arrow pointing the wrong way.
