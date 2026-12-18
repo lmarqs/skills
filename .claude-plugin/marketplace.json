@@ -39,14 +39,6 @@
       ]
     },
     {
-      "name": "ralph-tui-run",
-      "source": "./skills/ralph-tui-run",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
       "name": "scaffold",
       "source": "./skills/scaffold",
       "strict": false,
