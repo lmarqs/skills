@@ -34,9 +34,8 @@ for the agent layout.
 - Keep this file under 800 words, with at most five Gotchas, each a trap any task can hit; past 1,200 words, move a
   section into a skill or memory file before adding. All `AGENTS.md` files together stay under 16 KiB.
 - List a new skill in the README's skills table.
-- Change generated files by cooking their recipe: `cook.lock`, `.agents/adapters/`, `.agents/hooks/session-start`,
-  `.agents/hooks/worktree`, `.agents/bin/launch`, `.agents/runs/`, and the `cook:begin` sections of `.gitignore` and this
-  file.
+- Change generated files by cooking their recipe: `cook.lock`, `.agents/adapters/`, `.agents/bin/launch`,
+  `.agents/runs/`, and the `cook:begin` sections of `.gitignore` and this file.
 - Fix the cause when a check fails; the check stays as strict as it was.
 
 **Never** commit secrets or credentials, or put personal data in logs, fixtures or commits.
