@@ -10,7 +10,7 @@ Every coding agent in this repository reads the same instructions and policy. Th
 | `/AGENTS.md` | Instructions for every agent, whatever its harness or run. Each harness reads it natively | The team |
 | `skills/` | One directory per skill with its `SKILL.md`. Codex reads it natively; Claude through the `/.claude/skills` symlink | The team |
 | `commands/` | One Markdown file per slash command. Claude reads it through `/.claude/commands`; Codex does not | The team |
-| `hooks/` | Scripts that each harness's hook settings run, by their path from the repository root, and the files they load. Each `session-start.d/*.sh` prints context that every harness adds to a session as it starts, with the harness name as `$1` | The team; Cook owns the `session-start` dispatcher |
+| `hooks/` | Scripts that each harness's hook settings run, by their path from the repository root, and the files they load | The team |
 | `memory/` | Durable facts the code and `README.md` do not show, read when `AGENTS.md` points to them; no secrets | The team |
 | `permission/policy.yaml` | Sets of commands and tools, and the decisions for each run | The team |
 | `adapters/<harness>/` | Cook renders the base run rules and hooks. The team owns other keys, including the Claude bypass setting, Codex sandbox settings and `[mcp_servers]` | Cook and the team |

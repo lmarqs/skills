@@ -2,13 +2,10 @@
 version: 1
 recipes:
   - name: "io.github.lmarqs.cookbook:agents#connect"
-    source: "io.github.lmarqs.cookbook:agents:15.0.0#connect"
-    sha256: "ff5aceb9b199a8b67f5f8c1356d9d298aced8efc15426b4f4aa3e01a6e95c87c"
+    source: "io.github.lmarqs.cookbook:agents:16.0.0#connect"
+    sha256: "0308cf5abe1b8e290c288b288b7e3879a670a8f1b0cf932d03a57e33b9cd7ea6"
     arguments:
       "harness": ["claude","codex"]
-      "worktree-setup": [".worktrees/setup"]
-      "worktree-teardown": [".worktrees/teardown"]
-      "worktree-branch-prefix": ["agent/"]
     owns:
       sections:
         - file: ".agents/adapters/codex/rules/cook.rules"
@@ -17,21 +14,11 @@ recipes:
           id: "io.github.lmarqs.cookbook:agents#connect/harnesses"
       keys:
         - file: ".agents/adapters/claude/settings.json"
-          path: ["hooks","SessionStart"]
-        - file: ".agents/adapters/claude/settings.json"
-          path: ["hooks","WorktreeCreate"]
-        - file: ".agents/adapters/claude/settings.json"
-          path: ["hooks","WorktreeRemove"]
-        - file: ".agents/adapters/claude/settings.json"
           path: ["permissions","allow"]
         - file: ".agents/adapters/claude/settings.json"
           path: ["permissions","deny"]
-        - file: ".agents/adapters/codex/hooks.json"
-          path: ["hooks","SessionStart"]
       files:
         - ".agents/bin/launch"
-        - ".agents/hooks/session-start"
-        - ".agents/hooks/worktree"
         - ".agents/runs/README.md"
       links:
         - ".claude/settings.json"
@@ -55,3 +42,17 @@ recipes:
           id: "io.github.lmarqs.cookbook:git#worktrees/worktrees"
         - file: "AGENTS.md"
           id: "io.github.lmarqs.cookbook:git#worktrees/worktrees"
+  - name: "io.github.lmarqs.cookbook:orca#worktrees"
+    source: "io.github.lmarqs.cookbook:orca:16.0.0#worktrees"
+    sha256: "1dbc2d7a29c13ccead993f7596b1fa984ad15331d0d470a0b48909205a61b283"
+    arguments:
+      "worktree-setup": [".worktrees/setup"]
+      "worktree-teardown": [".worktrees/teardown"]
+    owns:
+      keys:
+        - file: "orca.yaml"
+          path: ["scripts","archive"]
+        - file: "orca.yaml"
+          path: ["scripts","setup"]
+        - file: "orca.yaml"
+          path: ["setupAgentStartupPolicy"]
