@@ -3,7 +3,7 @@
 A sharable collection of agent skills. Only `skills/**` ships to consumers; the [README](README.md) lists the
 skills and installation command.
 
-Stack: Markdown skills; Python 3 with PyYAML for the packaging scripts; Cook 16.0.0, pinned in `mise.toml`,
+Stack: Markdown skills; Python 3 with PyYAML for the packaging scripts; Cook 17.0.0, pinned in `mise.toml`,
 for the agent layout.
 
 ## Quick reference
@@ -34,7 +34,7 @@ for the agent layout.
 - Keep this file under 800 words, with at most five Gotchas, each a trap any task can hit; past 1,200 words, move a
   section into a skill or memory file before adding. All `AGENTS.md` files together stay under 16 KiB.
 - List a new skill in the README's skills table.
-- Change generated files by cooking their recipe: `cook.lock`, `.agents/adapters/`, `.agents/bin/launch`,
+- Change generated files by cooking their recipe: `cook.lock`, `.agents/adapters/`,
   `.agents/runs/`, and the `cook:begin` sections of `.gitignore` and this file.
 - Fix the cause when a check fails; the check stays as strict as it was.
 

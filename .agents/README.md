@@ -13,8 +13,8 @@ Every coding agent in this repository reads the same instructions and policy. Th
 | `hooks/` | Scripts that each harness's hook settings run, by their path from the repository root, and the files they load | The team |
 | `memory/` | Durable facts the code and `README.md` do not show, read when `AGENTS.md` points to them; no secrets | The team |
 | `permission/policy.yaml` | Sets of commands and tools, and the decisions for each run | The team |
-| `adapters/<harness>/` | Cook renders the base run rules and hooks. The team owns other keys, including the Claude bypass setting, Codex sandbox settings and `[mcp_servers]` | Cook and the team |
-| `bin/launch`, `runs/` | The launcher, run overlays and a summary of each run | Cook |
+| `adapters/<harness>/` | Cook renders the base run rules. The team owns other keys, including hooks, the Claude bypass setting, Codex sandbox settings and `[mcp_servers]` | Cook and the team |
+| `runs/` | Run overlays, and a summary of each run with the command that starts it | Cook |
 | `/.claude/`, `/.codex/` symlinks | `.claude/skills` → `.agents/skills`, `.claude/settings.json` → `adapters/claude/settings.json`, and `.codex/config.toml`, `.codex/hooks.json`, `.codex/rules` → the same names in `adapters/codex/`. Committed, so a fresh clone, a cloud session or CI reads the setup with no cooking | Cook |
 | `/.claude/settings.local.json` | Personal preferences and standing approvals | Each person; Cook never writes it |
 
@@ -26,9 +26,8 @@ cook replicate io.github.lmarqs.cookbook:agents#connect
 
 ## Launching
 
-Plain `claude` and `codex` sessions load the shared `attended` base run. To launch a named run with its
-settings, use `.agents/bin/launch <run> <harness> [arguments...]`. Add `--print` before the run name to see the
-command. [The run summary](runs/README.md) lists the available runs.
+Plain `claude` and `codex` sessions load the shared `attended` base run. [The run
+summary](runs/README.md) lists the available runs and gives the command that starts each one.
 
 Claude applies the project's allow rules only in a workspace someone has trusted, so start `claude` here once,
 interactively, before relying on unattended runs. Codex loads `.codex/rules` only in a trusted project. A worktree of
@@ -39,7 +38,7 @@ interactively and accept the hook review again, or Codex skips the changed hooks
 
 ## Loop runners
 
-A loop runner can use `.agents/bin/launch <run> <harness>` as its launch command. Claude bypass mode is disabled
+A loop runner can use the command [the run summary](runs/README.md) gives for a run. Claude bypass mode is disabled
 through `permissions.disableBypassPermissionsMode` in `adapters/claude/settings.json`. The Worktrees line in
 [AGENTS.md](../AGENTS.md#quick-reference) describes worktree setup and removal.
 
