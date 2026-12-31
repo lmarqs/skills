@@ -56,7 +56,7 @@ Each sentence has a job, and the job picks the person:
 
 | The sentence | Person | Example |
 |---|---|---|
-| says what a thing is or does | third: the thing is the actor | "logsift removes the log lines that match a rules file." |
+| says what a thing is or does | third: the thing is the actor | "logsift removes the log lines that match the user's rules." |
 | tells the reader what to do, or what happens to them | second | "Write one rule per line." "Your notes are converted the first time the app starts." |
 | says what the writer did, decided or asks | first | "I tested it against the sandbox." "We move on June 14." |
 
@@ -66,8 +66,9 @@ addresses its user at once. Test: is the reader doing something, or having somet
 them, in this sentence? If not, they are not in it.
 
 Taking the reader out must not take a fact with them. "Rules you write" says the rules are the
-user's own; "a rules file" keeps that, and "rules written" leaves the reader asking by whom. When
-no third-person wording keeps the fact, *you* stays.
+user's own; "the user's rules" keeps that, and "rules written" leaves the reader asking by whom.
+Reread the whole sentence after the change, since a new noun can capture a phrase that followed
+the old one. When no third-person wording keeps the fact, *you* stays.
 
 A text moves between persons as its sentences change job: a page describes the feature in the
 third person, then tells the reader how to use it in the second. Inside one sentence, hold one.

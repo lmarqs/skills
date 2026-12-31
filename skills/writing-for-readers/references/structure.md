@@ -57,7 +57,8 @@ shape Minto teaches as situation, complication, question and answer, with the qu
 unspoken:
 
 1. **Situation.** What the subject is, in the reader's world. Introducing it is this sentence's
-   job, even when a glossary defines it too.
+   job, even when a glossary defines it too. The ordinary meaning of an ordinary term needs no
+   source; what a coined term means does.
 2. **Complication.** What goes wrong. Williams splits a problem into a condition and its cost:
    something happens, and someone pays for it. Look for the one fact that holds both. "The copy
    sits on the shelf while the next member waits" needs no second sentence saying that waiting
@@ -78,7 +79,8 @@ elsewhere. Anything else that seems to belong is body.
 The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
 goes on knows what the sections will give, because the answer named the subject they develop;
 it does not list them. The answer
-names what the subject does and leaves the thresholds, steps and exceptions to the sections: "each
+names what the subject does and leaves the thresholds, steps and exceptions to the sections,
+keeping only a number the reader decides by, such as a tool's throughput in a README: "each
 hold has a pickup date" in the answer, "seven days after the copy arrives" in the section. An
 opening that already gives the numbers leaves the first section to say them again. That holds
 for a text with sections. In one without, there is no second depth: the opening gives the dates

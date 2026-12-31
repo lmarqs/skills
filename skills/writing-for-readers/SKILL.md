@@ -51,8 +51,9 @@ Before the body, a text states four things:
    here.
 4. **Answer.** The conclusion, decision or result, stated before any support for it.
 
-In a Markdown file, the frontmatter carries the reader in `audience` and the question in
-`description`; the opening, everything between the title and the first section heading,
+In a Markdown file whose home uses frontmatter, such as a docs tree, the frontmatter carries the
+reader in `audience` and the question in `description`; a README, an issue or a message has
+none, and its setting names the reader. In both, the opening, everything between the title and the first section heading,
 carries the answer, then the scope line if one is needed. This reader arrives with the
 question, so the answer comes at once:
 
@@ -92,7 +93,7 @@ criteria and the sources behind each.
 | 2 | The answer comes first. | Stop after the opening. The reader has the main point, and only the situation and the complication came before it. | C4 |
 | 3 | Scope is stated, and what is out of scope where the reader would look for it here. | Point to what the text covers. For each subject this reader would expect and not find, point to the line that says where it lives. A reply states scope only when it answers less than was asked, and then says what it left out. | C3 |
 | 4 | Each heading promises exactly what its body delivers. | Read the heading, then the first sentence under it. The sentence keeps the heading's promise without saying it again, and nothing in the body breaks it. | S2 |
-| 5 | Headings alone summarize the text, and a text taken in at a glance has none. | Read only the headings, in order. They form a correct outline, and each has a body that adds to it. A message, an email or a report under about 250 words has paragraphs and a list in their place; a page readers come back to keeps its headings. | S1 |
+| 5 | Headings alone summarize the text, and a text taken in at a glance has none. | Read only the headings, in order. They form a correct outline, and each has a body that adds to it. A message, an email or a report under about 250 words has paragraphs and a list in their place. A page readers come back to keeps its headings at any length. | S1 |
 | 6 | Each paragraph has one topic, stated in its first sentence. | Read only first sentences. The argument survives. | S4 |
 | 7 | Each fact lives in one place. | Search for each key claim. It appears once; other places link to it. A repeated topic word is not a repeated fact. | S5 |
 | 8 | No two sentences contradict each other. | For each entity, collect what the text says about it, middle sections included. The statements agree, and agree with what the reader was told earlier in the conversation unless the text names the correction. | S6 |
@@ -116,7 +117,8 @@ criteria and the sources behind each.
 1. State the reader contract. When the reader is unknown, ask who will read it; when they can
    be inferred, write down the inference.
 2. List what you may say: the author's purpose in their own words, and each fact with its
-   source. A purpose, number or reason no source states goes on a list of questions for the
+   source. When you rewrite someone else's draft, a fact you cut for this reader goes on a
+   list beside the text, so the author can put it back. A purpose, number or reason no source states goes on a list of questions for the
    author, delivered beside the text. Then mark the one fact that makes the subject matter to
    the reader: what goes wrong, and for whom.
 3. Outline. For a text longer than a screen, or a page readers come back to, write headings
@@ -127,8 +129,8 @@ criteria and the sources behind each.
    When the reader arrives with the question, it is the answer. Otherwise it is situation,
    complication, answer, built on the fact you marked, with a connective at each turn. One
    sentence each is the default; a text whose reader lacks more background takes more, and a
-   short one gives all three in a paragraph. The answer names what the subject does; numbers
-   and steps wait for the sections. The opening is done when its last words name what the
+   short one gives all three in a paragraph. The answer names what the subject does; detail
+   waits for the sections, except a number the reader decides by. The opening is done when its last words name what the
    first sections are about.
 5. Draft each section from its heading: the first sentence keeps the heading's promise and
    starts from where the previous section ended, the rest supports it.
