@@ -10,8 +10,8 @@ for the agent layout.
 
 - Install or add a dependency: `mise install`; `pip install pyyaml` (unverified); add a tool with
   `mise use <tool>@<version>`
-- Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `scaffold` and
-  `agents-md-optimizer` excluded;
+- Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `agents-md-optimizer`
+  excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
 - Run, lint, format, generate code, local services: none
 - Quick check: run `python3 .github/scripts/quick_validate.py skills/<name>` for each touched
@@ -73,8 +73,8 @@ Enforced by `.agents/permission/policy.yaml`. A refusal is the rule working.
 
 ## Gotchas
 
-- `quick_validate.py` rejects `skills/scaffold` and `skills/agents-md-optimizer` for their `disable-model-invocation`
-  frontmatter key, a key Claude Code reads, and packaging skips them; judge every other skill by its own result.
+- `quick_validate.py` rejects `skills/agents-md-optimizer` for its `disable-model-invocation`
+  frontmatter key, a key Claude Code reads, and packaging skips it; judge every other skill by its own result.
 - skill-creator writes eval scratch to `skills/<name>-workspace/`, which `.gitignore` keeps out of the shipped
   `skills/**`; keep eval results in `workspaces/<name>/`.
 

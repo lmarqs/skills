@@ -39,14 +39,6 @@
       ]
     },
     {
-      "name": "scaffold",
-      "source": "./skills/scaffold",
-      "strict": false,
-      "skills": [
-        "./"
-      ]
-    },
-    {
       "name": "sql-migration-guide",
       "source": "./skills/sql-migration-guide",
       "strict": false,
