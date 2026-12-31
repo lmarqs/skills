@@ -14,6 +14,7 @@ it. A heading is "clear" or a term "undefined" only relative to a declared reade
 - Why the reader comes first
 - The four declarations
 - Where the contract goes
+- Only what a source states
 - Setting explicitness from the reader
 - One reader need per document
 - Problem before solution
@@ -38,7 +39,7 @@ one reader it will never have.
 |---|---|---|
 | **Reader** | Who reads, and what they already know and do not know. | "On-call backend engineers. Know Kubernetes; have never touched billing." |
 | **Question** | The problem the text solves or the decision it supports, as the reader would ask it. | "How do I undo a bad billing deploy?" |
-| **Scope** | What the text covers, and what it leaves to other documents. | "Covers the rollback command and the migration check. Incident communication is in the on-call handbook." |
+| **Scope** | What the text covers, and where the rest lives when the reader would look for it here. | "Covers the rollback command and the migration check. Incident communication is in the on-call handbook." |
 | **Answer** | The conclusion, recommendation or result. | "Run `make rollback ENV=prod`; it restores the previous image in about two minutes." |
 
 Google's technical writing course states the first three directly: "A good document begins
@@ -53,8 +54,9 @@ other.
 ## Where the contract goes
 
 **Markdown documents.** The frontmatter carries the reader in `audience` and the question in
-`description`; the first paragraph carries the answer, then the scope. The frontmatter keeps the text anchored while it is written,
-since every section can be checked against it.
+`description`; the opening carries the answer, then a scope line if one is needed. The
+frontmatter keeps the text anchored while it is written, since every section can be checked
+against it.
 
 ```markdown
 ---
@@ -64,7 +66,7 @@ audience: <Who reads it. What they know. What they do not know.>
 
 # <Title naming the subject in the reader's words>
 
-<Answer in one or two sentences.> <Scope: what this covers and where the rest lives.>
+<Opening: the answer, or situation, complication, answer.> <Scope line, if needed.>
 ```
 
 For a spec, design note or proposal, the opening states objective, problem and goal before
@@ -142,6 +144,26 @@ answered in the order asked; the ending is the reader's decision.
 channel imply the reader. The contract still applies; it is implicit because the setting
 already declares it.
 
+## Only what a source states
+
+A writer who lacks the purpose of a thing tends to supply a plausible one. "Holds expire so the
+library can measure demand" reads well, and nobody said it. A reader cannot tell it from the
+facts around it.
+
+Purposes, reasons and numbers come from the author, the code or a document that states them. A
+commit message or a PR description says why a change was made, which may differ from what the
+thing is for. When no source states it, leave it out of the text and ask the author beside it:
+"Is the pickup date there to free the copy, or for another reason?"
+
+Drawing a conclusion is different from supplying a fact. "The backfill is at 62% and the release
+reads the new column on every request, so deploying now is not safe" follows from what the
+sources say, and the reader asked for exactly that; state it, with the facts beside it. "The
+backfill will finish by 15:00" is a fact nobody gave.
+
+Sometimes the sources do not answer the reader's question. A status report whose readers ask
+"does the launch hold?" cannot go silent on it. The text says what is not settled and what
+settles it: "Whether March 14 holds depends on the email provider's fix, which has no date."
+
 ## Setting explicitness from the reader
 
 McNamara et al. raised a text's coherence with four local operations and two global signals.
@@ -152,7 +174,7 @@ ambiguity.
 |---|---|---|
 | Replace a pronoun with its noun when two referents compete | Always | Always |
 | Link each unfamiliar concept to a familiar one at first mention | Always | Only for terms outside their field |
-| State the relation between sentences with a connective | Always | Where the relation is not obvious to an expert |
+| State the relation between sentences with a connective | Always | Where the relation is not obvious to an expert, and at the turns of an opening and a closing |
 | Repeat the same noun for the same thing | Always | Always |
 | Topic headings | Always | Always |
 | A sentence linking each paragraph to the document's point | Always | In long documents |

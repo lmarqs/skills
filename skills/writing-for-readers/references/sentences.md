@@ -1,5 +1,5 @@
 ---
-description: Sentence-level criteria, each with its test: actors as subjects, concrete words, cuts, hedges as conditions, no sentences about the document, one register, length and reading aloud.
+description: Sentence-level criteria, each with its test: actors as subjects, the person each sentence takes, concrete words, cuts that leave no gaps, hedges as conditions, no sentences about the document, one register, length and reading aloud.
 audience: Whoever edits a text sentence by sentence with the writing-for-readers skill.
 ---
 
@@ -11,6 +11,7 @@ listener knows, and the sentence stops when the point is made.
 ## Contents
 
 - Actors as subjects, actions as verbs
+- Person
 - When the passive is right
 - Concrete words
 - Cutting
@@ -39,9 +40,38 @@ Test: underline the subject and verb of each clause. The subject names who or wh
 verb names the act. A noun ending in -tion, -ment or -ance next to *is*, *occurs* or *takes
 place* usually hides the real verb.
 
+The actors come from the subject, in the declared reader's vocabulary. In a page about holds
+they are the member, the copy and the hold; `holds` rows, the job that updates them and the page
+itself are how the system or the writer sees it. "A member has seven days to collect the copy"
+beats "The record expires after seven days". A table is the right subject only when the reader's
+question is about the table.
+
 A nominalization earns its place when it refers back to the previous sentence ("This
 decision…"), names a concept the reader already treats as a thing ("the migration"), or
 replaces an awkward "the fact that".
+
+## Person
+
+Each sentence has a job, and the job picks the person:
+
+| The sentence | Person | Example |
+|---|---|---|
+| says what a thing is or does | third: the thing is the actor | "logsift removes the log lines that match the user's rules." |
+| tells the reader what to do, or what happens to them | second | "Write one rule per line." "Your notes are converted the first time the app starts." |
+| says what the writer did, decided or asks | first | "I tested it against the sandbox." "We move on June 14." |
+
+The common slip is *you* in a sentence about the thing: "logsift removes the log lines that match
+rules you write". The reader is not acting there, and the sentence now describes the tool and
+addresses its user at once. Test: is the reader doing something, or having something done to
+them, in this sentence? If not, they are not in it.
+
+Taking the reader out must not take a fact with them. "Rules you write" says the rules are the
+user's own; "the user's rules" keeps that, and "rules written" leaves the reader asking by whom.
+Reread the whole sentence after the change, since a new noun can capture a phrase that followed
+the old one. When no third-person wording keeps the fact, *you* stays.
+
+A text moves between persons as its sentences change job: a page describes the feature in the
+third person, then tells the reader how to use it in the second. Inside one sentence, hold one.
 
 ## When the passive is right
 
@@ -84,8 +114,16 @@ Strunk rule 13: "A sentence should contain no unnecessary words, a paragraph no 
 sentences". NN/g measured the effect on web text: a concise version scored 58 percent better
 than the original on their usability measure.
 
-The test is deletion. Remove a word, sentence or paragraph and reread. If the reader loses
-nothing, the deletion stays.
+The test is deletion, and it has two sides. Remove a word, phrase or sentence and reread the
+opening or section it sits in, since the words around it may already carry its meaning. If the
+declared reader loses nothing, the deletion stays. If they have to rebuild what was removed, it
+comes back.
+
+| Version | Text | Verdict |
+|---|---|---|
+| Draft | "Each hold that a member has placed has a pickup date, and the pickup date of the hold is set when the copy arrives." | A hold is always placed by a member; the date is named twice. |
+| Cut | "Each hold has a pickup date, set when the copy arrives." | Nothing is missed. |
+| Cut too far | "Each has one, set on arrival." | The reader rebuilds what has what, and whose arrival. |
 
 Typical cuts:
 
@@ -93,8 +131,6 @@ Typical cuts:
 - Qualifiers: "a bit", "sort of", "rather", "quite", "somewhat". Commit to the claim.
 - Intensifiers: "very", "really", "extremely", "critical", "key".
 - A closing sentence that restates the paragraph.
-
-Cutting has a limit: stop before the prose turns cryptic.
 
 Agent drafts need this pass first. The automatic judges used to evaluate models reward length
 itself: Dubois et al. (2024) note that AlpacaEval "is known to favor models that generate

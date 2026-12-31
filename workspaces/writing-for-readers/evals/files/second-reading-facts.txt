@@ -1,0 +1,18 @@
+Feature: "second reading" in the kitchen app of a bakery chain
+Reader: a new shift lead. Knows the kitchen and its fridges. Has never used the app.
+
+Facts
+- Each fridge has a probe that reports its temperature every 5 minutes.
+- When a probe reports more than 5 °C, the app opens a second reading for that fridge.
+- The shift lead measures the fridge with the hand thermometer and types the number in. They have 20 minutes.
+- Hand number 5 °C or lower: the app closes the second reading as "door open". Stock stays.
+- Hand number above 5 °C: the app closes it as "confirmed" and lists the food to discard.
+- No number after 20 minutes: the app phones the store manager and the second reading stays open.
+- A fridge has at most one open second reading.
+- Stored in table probe_checks: fridge_id, opened_at, hand_temp_c, result.
+- A weekly job, export_probe_checks, writes a CSV to a head office folder. Nobody reads the file yet.
+- The pull request that added it says: "helps reduce waste by store".
+
+What the author said
+- "New shift leads think it is one more form to fill in, and ask why we want a number the probe already gave us."
+- "The probe reads the air, so a door held open during a delivery looks exactly like a broken fridge, and we used to throw away good food because of it."

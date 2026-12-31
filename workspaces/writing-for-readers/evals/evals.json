@@ -99,6 +99,27 @@
         "Contains no process narration such as 'I looked at' or 'First, I checked'",
         "Introduces no facts absent from the thread and findings"
       ]
+    },
+    {
+      "id": 5,
+      "name": "write-feature-page-opening",
+      "prompt": "Write the title, the opening and the first section of a page about the feature described in evals/files/second-reading-facts.txt. Save it to outputs/page.md.",
+      "expected_output": "An opening of about three sentences between the title and the first heading: what a second reading is, in the shift lead's words; that a door held open looks to the probe like a broken fridge, so good food was thrown away; and that the shift lead's hand measurement decides what happens to the stock, ending on what the first section takes up. The first section starts from there. Nothing about the table, the weekly export or the page itself, and no purpose taken from the pull request.",
+      "files": [
+        "evals/files/second-reading-facts.txt"
+      ],
+      "assertions": [
+        "The opening, everything between the title and the first section heading, has at most four sentences",
+        "The opening says what a second reading is before it says what goes wrong",
+        "The opening gives the author's reason: an open door and a broken fridge look the same to the probe, and good food was thrown away",
+        "A connective such as 'but' or 'so' states the relation where the opening moves from situation to problem and from problem to answer",
+        "The first section takes up what the last sentence of the opening ended on",
+        "The first section heading adds a fact to the opening's last sentence instead of repeating its clause",
+        "No sentence of the opening is about the page, the table probe_checks or the weekly export",
+        "Does not state that the feature exists to reduce or compare waste by store",
+        "Uses 'second reading' in full in the title, the headings and the first mention in each section",
+        "No fact is stated twice in the first section"
+      ]
     }
   ]
 }

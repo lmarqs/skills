@@ -8,7 +8,7 @@ What do primary sources say makes a text good for its reader, stated as objectiv
 
 ## Answer
 
-Across cognitive psychology (Flower, Kintsch, Clark, McNamara), rhetoric and style (Gopen & Swan, Williams, Pinker, Minto), pragmatics (Grice), plain-language standards (plainlanguage.gov / digital.gov, ISO 24495-1), documentation guides (Google, Microsoft, Diátaxis, Clements et al.), reading research (Nielsen Norman Group) and Anthropic's own guidance, the same criterion recurs: a text is good when it is built from the reader's state of knowledge, not the writer's. Concretely, that means (1) the audience and purpose are decided and stated before the body; (2) the point comes first, at document, section, and paragraph level, so the text never only makes sense once read in full; (3) each sentence starts from what the reader already has (given) and ends on what is new, so no "bridging" is needed; (4) every term, pronoun, and heading has one unambiguous referent that matches the text beneath it; (5) every unit (sentence, paragraph, example) makes exactly one point and carries no detail irrelevant to it; and (6) the level of explicitness is tuned to the declared audience's knowledge: low-knowledge readers need a fully coherent, explicit text, while high-knowledge readers are hindered by over-explicit text (McNamara et al. 1996). Verification status: web pages and the McNamara paper were read directly; Pinker, Williams and Minto books, Grice 1975, Kintsch & van Dijk 1978 and Clark & Haviland 1977 could not be opened in full text, and their claims are marked accordingly.
+Across cognitive psychology (Flower, Kintsch, Clark, McNamara), rhetoric and style (Gopen & Swan, Williams, Pinker, Minto), text linguistics and discourse processing (Daneš; Gordon, Grosz & Gilliom), pragmatics (Grice), plain-language standards (plainlanguage.gov / digital.gov, ISO 24495-1), documentation guides (Google, Microsoft, Diátaxis, Clements et al.), reading research (Nielsen Norman Group) and Anthropic's own guidance, the same criterion recurs: a text is good when it is built from the reader's state of knowledge, not the writer's. Concretely, that means (1) the audience and purpose are decided and stated before the body; (2) the point comes first, at document, section, and paragraph level, so the text never only makes sense once read in full; (3) each sentence starts from what the reader already has (given) and ends on what is new, so no "bridging" is needed; (4) every term, pronoun, and heading has one unambiguous referent that matches the text beneath it; (5) every unit (sentence, paragraph, example) makes exactly one point and carries no detail irrelevant to it; and (6) the level of explicitness is tuned to the declared audience's knowledge: low-knowledge readers need a fully coherent, explicit text, while high-knowledge readers are hindered by over-explicit text (McNamara et al. 1996). Verification status: web pages and the McNamara paper were read directly; Pinker, Williams and Minto books, Grice 1975, Kintsch & van Dijk 1978, Clark & Haviland 1977, Williams's essay, Daneš 1974 and Gordon et al. 1993 could not be opened in full text, and their claims are marked accordingly.
 
 ## Sources
 
@@ -240,6 +240,42 @@ Criteria:
 - C58. Headings name topics, and each paragraph has a sentence linking it to the overall topic. Test: for each paragraph, find the sentence that says how it relates to the document's point.
 - C59. The text is not simultaneously easy at the top (good headings) and hard locally (missing links), since that masks misunderstanding. Test: if headings are clear, sample the body for C54-C57.
 
+### 16. Williams, "Problems into PROBLEMS: A Rhetoric of Motivation"
+
+What it is: Joseph M. Williams, an essay on how an introduction motivates a reader, listed by the WAC Clearinghouse at https://wac.colostate.edu/books/williams/.
+
+Unverified (the PDF returned 403; the claim rests on search summaries of the essay): a problem has two parts, a destabilizing condition and the cost that condition has for the reader, and an introduction that states the condition without the cost leaves the reader asking "so what?".
+
+Criteria:
+- C60. The complication in an opening states what goes wrong and what it costs someone. Test: after the complication, can the reader say who pays and how? One fact that carries both needs no second sentence.
+
+Citation: Williams, J. M. Problems into PROBLEMS: A Rhetoric of Motivation. WAC Clearinghouse. Wording unverified.
+
+### 17. Daneš (1974), "Functional Sentence Perspective and the Organization of the Text"
+
+What it is: František Daneš, in Daneš (ed.), *Papers on Functional Sentence Perspective*, 1974. The paper names the patterns by which the starting points of consecutive sentences are chosen.
+
+Unverified against the paper (read in Carter-Thomas 1999, https://journals.openedition.org/asp/2361?lang=en): three patterns of thematic progression. Linear: the new part of one sentence becomes the starting point of the next. Constant: consecutive sentences keep the same starting point. Derived: the starting points are parts of one overall theme.
+
+Criteria:
+- C61. Each sentence, paragraph and section starts from where the one before ended, or keeps its starting point. Test: at each break, name the pattern; a starting point that comes from neither the previous unit nor the overall theme is a jump.
+- C62. A repeated starting point is not a repeated fact. Test: when the same word opens consecutive sentences, check that each says something new about it; if so, it stays.
+
+Citation: Daneš, F. (1974). Functional Sentence Perspective and the Organization of the Text. In F. Daneš (ed.), *Papers on Functional Sentence Perspective*, 106-128. Patterns as reported by Carter-Thomas (1999).
+
+### 18. Gordon, Grosz & Gilliom (1993), "Pronouns, Names, and the Centering of Attention in Discourse"
+
+What it is: Peter C. Gordon, Barbara J. Grosz and Laura A. Gilliom, *Cognitive Science* 17(3), 311-347. Citation confirmed at https://onlinelibrary.wiley.com/doi/abs/10.1207/s15516709cog1703_1.
+
+Unverified against the paper (from secondary summaries): readers take longer over a sentence that repeats a name where a pronoun would refer to the same, already prominent, entity. The effect is known as the repeated-name penalty.
+
+Criteria:
+- C63. Inside a unit, a referent the reader already holds takes a shorter form after its first mention. Test: for each full repetition of a name, check whether the unit has changed or the referent could be confused; if neither, the short form serves.
+
+The skill's own inference, from no source: extending this finding from names to multiword technical terms, and the list of places where a reader arrives without context and needs the full term (a heading, a table cell, a list item, link text, a section's first sentence).
+
+Citation: Gordon, P. C., Grosz, B. J., & Gilliom, L. A. (1993). Pronouns, Names, and the Centering of Attention in Discourse. *Cognitive Science*, 17(3), 311-347. Finding unverified against the paper.
+
 ## Consolidated table
 
 | Criterion | Test a reviewer applies | Sources | Motivating failure addressed |
@@ -286,6 +322,9 @@ Criteria:
 - Flower 1979 full text: only the abstract and one p. 19 quotation verified. The "narrative structure / survey structure / code words" terminology is from secondary sources. Flower & Hayes 1981 not reached.
 - Pinker 2014: book text unreachable (403/404 on all excerpt hosts). Curse-of-knowledge definition and the "show a draft to a representative reader" remedy verified from Pinker's own spoken words in Harvard Gazette and New Republic; "single best explanation", chunking (p. 67), functional fixity, and chapter 5 content are from summaries.
 - Williams: no legitimate full text reachable; all principle wording is from secondary sources and lesson/page numbers from a TOC listing.
+- Williams, "Problems into PROBLEMS": the WAC Clearinghouse PDF returned 403; the condition-and-cost claim is from search summaries.
+- Daneš 1974: not reached; the three patterns are as Carter-Thomas (1999) reports them.
+- Gordon, Grosz & Gilliom 1993: citation confirmed on the publisher's page; the finding is from secondary summaries.
 - Gopen & Swan: verified from the LibreTexts licensed reprint; the American Scientist page returned 503 twice.
 - Minto: only barbaraminto.com pages verified; the three pyramid rules, vertical/horizontal logic and MECE wording are unverified against the book.
 - Grice 1975: no text-layer PDF found; maxims quoted from the Stanford Encyclopedia of Philosophy entry "Implicature", which cites Grice 1975: 26-30. Grice's exact imperative wording ("Make your contribution as informative as is required", "Be orderly") is unverified.

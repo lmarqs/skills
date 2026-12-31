@@ -1,5 +1,5 @@
 ---
-description: How to order a text so a reader gets the point without reading all of it: answer first, headings that summarize, one topic per paragraph, one place per fact, and an ending on the next step.
+description: How to order a text so a reader gets the point without reading all of it: answer first, an opening that leads into the body, headings that summarize, one topic per paragraph, one place per fact, and a closing that returns to the opening and ends on the next step.
 audience: Whoever organizes a text or reviews its shape with the writing-for-readers skill.
 ---
 
@@ -14,21 +14,22 @@ use the headings to know where they are.
 ## Contents
 
 - Answer first, at every level
+- The opening
 - Outline before drafting
 - Headings
 - Paragraphs
 - One place per fact
 - Checking a long text for contradictions
 - Lists, conditions and steps
-- Ending on the next step
+- The closing
 
 ## Answer first, at every level
 
 The point comes first in the document, in each section, and in each paragraph.
 
-- **Document.** The answer is in the first paragraph. Nielsen Norman Group's eyetracking shows
-  "First lines of text on a page receive more gazes than subsequent lines", and their advice
-  is to "Include the most important points in the first two paragraphs on the page." Google's
+- **Document.** The answer is in the opening, ahead of its support. Nielsen Norman Group's
+  eyetracking shows "First lines of text on a page receive more gazes than subsequent lines",
+  and their advice is to "Include the most important points in the first two paragraphs on the page." Google's
   course puts the test as: "Imagine that your peers might only read the first paragraph of your
   document."
 - **Section.** The first sentence under a heading keeps the heading's promise, and the
@@ -39,6 +40,68 @@ The point comes first in the document, in each section, and in each paragraph.
 
 Answer-first is the right order for documents and agent answers because their readers have a
 job to do.
+
+## The opening
+
+The opening is everything between the title and the first section heading. Its first job is to
+place the reader: to give the context they need before the point can mean anything to them.
+Gopen and Swan: "provide context for your reader before asking that reader to consider anything
+new." How much context that takes depends on how the reader arrives.
+
+| The reader | Context they lack | The opening |
+|---|---|---|
+| is waiting for the text: a reply, a how-to, a status report, a release note, a bug report in a triage queue | None. Their question is the context. | The answer, in the first sentence. |
+| did not ask for it, and knows the subject: an email, a message, an announcement | Which thing this concerns, or who is writing. | A sentence or two of context, then the point. The subject line carries the point too. |
+| does not know the subject, or that it needs explaining: a feature page, a proposal, a design document | What the subject is, and what goes wrong. | Situation, complication, answer. |
+
+Context is what this reader needs to make sense of the point, and no more. A greeting formula,
+the writer's biography and praise for the reader are not context. An email to a stranger, opened
+on its context:
+
+> I maintain the route planner at a logistics company, built on your library since 2020. But
+> after we upgraded to 4.2, `solve()` returns equal-cost routes in a different order than 4.1
+> did. Is that intended?
+
+The full shape is the one Minto teaches as situation, complication, question and answer, with
+the question left unspoken:
+
+1. **Situation.** The context: what the subject is, in the reader's world. Introducing it is
+   this sentence's job, even when a glossary defines it too.
+2. **Complication.** What goes wrong. Williams splits a problem into a condition and its cost:
+   something happens, and someone pays for it. Look for the one fact that holds both. "The copy
+   sits on the shelf while the next member waits" needs no second sentence saying that waiting
+   is bad.
+3. **Answer.** What the subject does about it, ending on the words the first sections take up.
+
+Each turn is marked: the complication starts on *but* or its like, the answer on *so*. The
+writer who leaves the connective out because the turn seems obvious is the one who knows the
+subject. One sentence for each step is the default; a step takes more only to give background
+this reader lacks, and a short text gives all three in one paragraph. Beyond the steps the
+opening holds only a scope line, when the reader would look here for something that lives
+elsewhere. A style guide or a skill that defines a kind of page may fix its opening.
+
+The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
+goes on knows what the sections develop. So the answer names what the subject does and leaves
+thresholds, steps and exceptions to the sections: "each hold has a pickup date" in the answer,
+"seven days after the copy arrives" in the section. It keeps a number only when the reader
+decides by it. In a text without sections there is no second depth: the opening gives the dates
+the reader acts on, and nothing later says them again.
+
+An example, for a page whose sections are "The pickup date" and "An uncollected copy":
+
+> A hold keeps a member's place in line for a book that is out on loan. But a member who has
+> found the book elsewhere may never come for the copy, and it sits on the shelf while the next
+> member waits. So each hold has a pickup date, and once that date passes, the copy goes to the
+> next member.
+
+The same page, opened from the writer's side:
+
+> Holds are stored in the `holds` table, with the member, the copy and an expiry date.
+> Uncollected holds lower circulation, a significant cost for libraries. The two rules below
+> govern how holds expire.
+
+The first sentence is about storage, the second claims a cost no source gave, and the third is
+about the page. The reader still does not know what a hold is.
 
 ## Outline before drafting
 
@@ -52,9 +115,21 @@ and overall topic".
 
 ## Headings
 
+A text gets headings when it is too long to take in at a glance, about a screen or 250 words, or
+when readers come back to it for one of several things, as with a documentation page that says
+both how a feature behaves and how to use it. A message, an email or a short report is
+paragraphs and at most a list; headings there cost the reader more lines than they save. A bold
+label at the start of a paragraph or a list item is a label, and is fine there. A kind of text
+with a shape its readers expect keeps it: a README gives the install command right after the
+opening, and a pull request description says what changed, why, and how it was tested.
+
 A heading is a promise about the text beneath it. The promise holds when:
 
-- **It is specific.** "Rollback restores the previous image" beats "Rollback".
+- **It is specific, and as long as its section can carry.** Over a section that develops one
+  claim across several paragraphs, the heading states the claim: "Rollback restores the previous
+  image" beats "Rollback". Over a section of two or three sentences, a statement heading says
+  everything and leaves the body to repeat it, so the heading names what the reader came for in a
+  few words: "When an appointment is cancelled", "Adding a patient".
 - **Its first words carry the topic.** NN/g: "Start headings and subheadings with the words
   carrying most information." Read a heading cut to its first two words; the topic survives.
 - **It works out of context.** NN/g: "Make sure the headline works out of context." A heading
@@ -63,7 +138,9 @@ A heading is a promise about the text beneath it. The promise holds when:
   nothing in the section contradicts it. A heading that states "Rollback is automatic" over a
   section describing a manual command is the heading-body contradiction readers notice first.
 - **It has a body.** Google: "Don't use empty headings. Make sure headings are followed by
-  content." Two headings in a row with nothing between them is an empty heading.
+  content." Two headings in a row with nothing between them is an empty heading. So is a
+  heading whose body only says the heading again: the first sentence under it adds to it, and a
+  section with one sentence to give joins its neighbour.
 - **It uses the reader's words**, the terms the declared reader uses for the topic.
 
 Headings read in order form the outline.
@@ -84,9 +161,11 @@ Headings read in order form the outline.
 ## One place per fact
 
 Each fact is stated in exactly one place; other places link to it. A fact stated twice gets
-edited once and the two copies drift into a contradiction. In agent-written text the drift
-happens within a single draft: the model restates a figure or rule in a later section with a
-different value.
+edited once and the two copies drift into a contradiction. Look for the copies that change form:
+a list at the end that restates two sections, or one condition written into three table rows. An
+answer in the opening and the section that develops it are one fact at two depths, and both
+stay. In agent-written text the drift happens within a single draft: the model restates a figure
+or rule in a later section with a different value.
 
 ## Checking a long text for contradictions
 
@@ -116,7 +195,36 @@ To check:
   section links to it, since a scanning reader may arrive there first. The definition itself
   stays in one place.
 
-## Ending on the next step
+## The closing
+
+A text with sections that leads its reader to a decision or an action has a closing: a report, a
+proposal, an explanation that argues a case. The opening leads the reader in and the closing
+leads them out, back to where they started: it says what the opening's answer now means for
+them, which the opening could not say before the body had made its case. It starts on its
+relation to the body, *so* or its like, as the opening marks its turns, and it takes its own
+heading, since a closing left under the last section breaks that section's promise.
+
+A closing that repeats the answer is a summary, and the reader already has it. A proposal opened
+on "each hold should get a pickup date, after which the copy goes to the next member". Its
+closing, and a summary in its place:
+
+> So the decision is how long the pickup window is. Seven days frees copies sooner; fourteen
+> loses fewer members who meant to come.
+
+> In summary, holds would get a pickup date, and uncollected copies would go to the next member.
+
+Test: write the closing, then strike every part the opening already says. If nothing is left,
+the text has no closing.
+
+Two kinds of text have none. A text that describes how a thing works or how to do a task (a
+feature page, a reference page, a how-to, a README) ends on its last section: its opening
+already gave the point, its readers come back to look one thing up, and a closing there can only
+repeat the opening or lecture the reader. A text without sections (a reply, a message, an email,
+a short announcement or note) lets its last sentence do the work; a second "so" a few lines
+after the opening's reads as a formula.
+
+A closing never holds what the reader needs sooner: a deadline, an install command or a warning
+stays where the reader meets it in time.
 
 The last paragraph is the second place a scanning reader lands, and it is where the reader
 decides what to do. It states the decision, the action the reader takes next, or that
