@@ -2,7 +2,8 @@
 
 [![skills.sh](https://skills.sh/b/lmarqs/skills)](https://skills.sh/lmarqs/skills)
 
-A small, sharable collection of agent skills.
+A small, sharable collection of agent skills. [What each skill produces](https://lmarqs.github.io/skills/) shows
+recorded runs of each one.
 
 ## Install
 
