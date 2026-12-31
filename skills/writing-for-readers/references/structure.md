@@ -195,7 +195,8 @@ opening leads the reader in and the closing leads them out, back to where they s
 what the opening's answer now means for them, which the opening could not say before the body
 had made its case. It starts on its relation to the body, *so* or its like, as the opening
 marks its turns. In a short document the closing is one sentence and may share a paragraph with
-the opening; in a long one it is a section.
+the opening; in a long one it is a section. Under headings it takes its own, since a closing left
+under the last section breaks that section's promise.
 
 A closing that repeats the answer is a summary, and the reader already has it. The page about
 holds opened on "each hold has a pickup date, and once that date passes, the copy goes to the
