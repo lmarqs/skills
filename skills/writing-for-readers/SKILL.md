@@ -1,18 +1,17 @@
 ---
 name: writing-for-readers
 description: >-
-  Holds any text a person or agent will read to objective, reader-centered criteria, when
-  writing it and when reviewing it. Declares the reader, what they already know, their question
-  and the scope before the body; opens on the answer, or raises the question first when the
-  reader lacks it; connects each paragraph and section to the one before; closes a document on
-  what follows for the reader; makes every heading promise what its body delivers; keeps each
-  fact in one place so the text cannot contradict itself; resolves every pronoun and term; cuts
-  what the reader would not miss; leaves out what no source states; and builds examples that
-  carry only their point. Use it whenever someone writes, rewrites or reviews prose for others:
-  a README, doc, spec, design doc, runbook, how-to, PR description, announcement, status report
-  or an agent's answer. Triggers include "write the docs for X", "review this doc", "this is
-  confusing", "who is this for", or a Markdown file with audience frontmatter. Skills and
-  AGENTS.md need their own criteria.
+  Holds any text a person or agent will read to reader-centered criteria, when writing it and
+  when reviewing it. Declares the reader, what they already know, their question and the scope
+  before the body; opens on the answer, or raises the question first when the reader lacks it;
+  connects each paragraph and section to the one before; closes a document on what follows for
+  the reader; makes every heading promise what its body delivers; keeps each fact in one place
+  so the text cannot contradict itself; resolves every pronoun and term; cuts what the reader
+  would not miss; leaves out what no source states; and builds examples that carry only their
+  point. Use it whenever someone writes, rewrites or reviews prose for others: a README, doc,
+  spec, design doc, runbook, how-to, PR description, announcement, status report or an agent's
+  answer. Triggers include "write the docs for X", "review this doc", "who is this for", or a
+  Markdown file with audience frontmatter. Skills and AGENTS.md need their own criteria.
 ---
 
 # Writing for readers
