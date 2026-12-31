@@ -1,5 +1,5 @@
 ---
-description: How to order a text so a reader gets the point without reading all of it: answer first, headings that summarize, one topic per paragraph, one place per fact, and an ending on the next step.
+description: How to order a text so a reader gets the point without reading all of it: answer first, an opening that leads into the body, headings that summarize, one topic per paragraph, one place per fact, and an ending on the next step.
 audience: Whoever organizes a text or reviews its shape with the writing-for-readers skill.
 ---
 
@@ -14,6 +14,7 @@ use the headings to know where they are.
 ## Contents
 
 - Answer first, at every level
+- The opening
 - Outline before drafting
 - Headings
 - Paragraphs
@@ -26,9 +27,9 @@ use the headings to know where they are.
 
 The point comes first in the document, in each section, and in each paragraph.
 
-- **Document.** The answer is in the first paragraph. Nielsen Norman Group's eyetracking shows
-  "First lines of text on a page receive more gazes than subsequent lines", and their advice
-  is to "Include the most important points in the first two paragraphs on the page." Google's
+- **Document.** The answer is in the opening, ahead of its support. Nielsen Norman Group's
+  eyetracking shows "First lines of text on a page receive more gazes than subsequent lines",
+  and their advice is to "Include the most important points in the first two paragraphs on the page." Google's
   course puts the test as: "Imagine that your peers might only read the first paragraph of your
   document."
 - **Section.** The first sentence under a heading keeps the heading's promise, and the
@@ -39,6 +40,56 @@ The point comes first in the document, in each section, and in each paragraph.
 
 Answer-first is the right order for documents and agent answers because their readers have a
 job to do.
+
+## The opening
+
+The opening is everything between the title and the first section heading. There the reader
+learns what the subject is and why it matters to them, and decides whether to go on.
+
+A reader who arrives with the question, as with a how-to, a reply or a status report, gets the
+answer in the first sentence. A reader who does not yet have the question, as with a page
+explaining a feature, needs it raised first. For them, use the shape Minto teaches as
+situation, complication, question and answer, with the question left unspoken:
+
+1. **Situation.** What the subject is, in the reader's world. Introducing it is this sentence's
+   job, even when a glossary defines it too.
+2. **Complication.** What goes wrong. Williams splits a problem into a condition and its cost:
+   something happens, and someone pays for it. Look for the one fact that holds both. "The copy
+   sits on the shelf while the next member waits" needs no second sentence saying that waiting
+   is bad.
+3. **Answer.** What the subject does about it, ending on the words the first sections take up.
+
+One sentence each, in one paragraph or three, joined by the relation between them: *but*, *so*.
+Three sentences are also the ceiling. A fourth is allowed only as a scope line, when the reader
+would look here for something that lives elsewhere. Anything else that seems to belong is body.
+
+The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
+goes on knows what the sections will give, because the answer named their subjects. The
+first heading takes up one of those subjects and adds to it: "the pickup date" in the answer,
+"The pickup date is seven days after the copy arrives" in the heading. A heading that repeats the
+answer's clause leaves the section nothing to promise. The answer speaks about the subject and
+leaves the page unmentioned ([`sentences.md`](sentences.md), "Sentences about the document").
+
+An example, for a page whose sections are "The pickup date is seven days after the copy arrives"
+and "An uncollected copy goes to the next member":
+
+> A hold keeps a member's place in line for a book that is out on loan. But a member who has
+> found the book elsewhere may never come for the copy, and it sits on the shelf while the next
+> member waits. So each hold has a pickup date, and once that date passes, the copy goes to the
+> next member.
+
+The same page, opened from the writer's side:
+
+> Holds are stored in the `holds` table, with the member, the copy and an expiry date.
+> Uncollected holds lower circulation, a significant cost for libraries. The two rules below
+> govern how holds expire.
+
+The first sentence is about storage, the second claims a cost no source gave, and the third is
+about the page. The reader still does not know what a hold is.
+
+Other kinds of document open in other ways: a proposal states objective, problem and goal
+([`reader-contract.md`](reader-contract.md)). When a style guide or another skill defines the
+opening for a kind of page, use that one.
 
 ## Outline before drafting
 
@@ -84,9 +135,11 @@ Headings read in order form the outline.
 ## One place per fact
 
 Each fact is stated in exactly one place; other places link to it. A fact stated twice gets
-edited once and the two copies drift into a contradiction. In agent-written text the drift
-happens within a single draft: the model restates a figure or rule in a later section with a
-different value.
+edited once and the two copies drift into a contradiction. Look for the copies that change form:
+a list at the end that restates two sections, or one condition written into three table rows. An
+answer in the opening and the section that develops it are one fact at two depths, and both stay.
+In agent-written text the drift happens within a single draft: the model restates a figure or rule in a
+later section with a different value.
 
 ## Checking a long text for contradictions
 

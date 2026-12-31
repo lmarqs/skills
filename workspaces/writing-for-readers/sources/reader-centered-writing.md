@@ -88,6 +88,8 @@ Criteria:
 - C17. Each heading is a summary of the content beneath it, and each lower level answers the question the level above raises. Test: read a heading, then its body; does the body answer "why?" or "how?" of the heading and nothing else?
 - C18. Items in a list or group are the same kind of thing, non-overlapping and complete for the stated purpose. Test: name the category the list items share; check no item belongs to two slots and nothing obvious is missing.
 
+Added 2026-12-31, for the opening and connection criteria, all from secondary sources: Williams, "Problems into PROBLEMS: A Rhetoric of Motivation" (listed at https://wac.colostate.edu/books/williams/; the PDF returned 403): a problem is a destabilizing condition plus its costs, from search summaries. Daneš (1974), "Functional Sentence Perspective and the Organization of the Text": linear, constant and derived progression, read in Carter-Thomas (1999), https://journals.openedition.org/asp/2361?lang=en. Gordon, Grosz & Gilliom (1993), *Cognitive Science* 17(3), 311-347, https://onlinelibrary.wiley.com/doi/abs/10.1207/s15516709cog1703_1: citation confirmed, repeated-name finding from secondary summaries. Extending that finding to multiword terms, and the list of places where a reader arrives without context, are the skill's inference.
+
 Citation: Minto, B. (1987/2009). *The Pyramid Principle*, Part 1. Site pages above (verified); book wording unverified.
 
 ### 6. Grice (1975), "Logic and Conversation"

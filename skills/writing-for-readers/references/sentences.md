@@ -1,5 +1,5 @@
 ---
-description: Sentence-level criteria, each with its test: actors as subjects, concrete words, cuts, hedges as conditions, no sentences about the document, one register, length and reading aloud.
+description: Sentence-level criteria, each with its test: actors as subjects, concrete words, cuts that leave no gaps, hedges as conditions, no sentences about the document, one register, length and reading aloud.
 audience: Whoever edits a text sentence by sentence with the writing-for-readers skill.
 ---
 
@@ -38,6 +38,12 @@ verb. A sentence is hard when it hides either.
 Test: underline the subject and verb of each clause. The subject names who or what acts; the
 verb names the act. A noun ending in -tion, -ment or -ance next to *is*, *occurs* or *takes
 place* usually hides the real verb.
+
+The actors come from the subject, in the declared reader's vocabulary. In a page about holds
+they are the member, the copy and the hold; `holds` rows, the job that updates them and the page
+itself are how the system or the writer sees it. "A member has seven days to collect the copy"
+beats "The record expires after seven days". A table is the right subject only when the reader's
+question is about the table.
 
 A nominalization earns its place when it refers back to the previous sentence ("This
 decision…"), names a concept the reader already treats as a thing ("the migration"), or
@@ -84,8 +90,16 @@ Strunk rule 13: "A sentence should contain no unnecessary words, a paragraph no 
 sentences". NN/g measured the effect on web text: a concise version scored 58 percent better
 than the original on their usability measure.
 
-The test is deletion. Remove a word, sentence or paragraph and reread. If the reader loses
-nothing, the deletion stays.
+The test is deletion, and it has two sides. Remove a word, phrase or sentence and reread the
+opening or section it sits in, since the words around it may already carry its meaning. If the
+declared reader loses nothing, the deletion stays. If they have to rebuild what was removed, it
+comes back.
+
+| Version | Text | Verdict |
+|---|---|---|
+| Draft | "Each hold that a member has placed has a pickup date, and the pickup date of the hold is set when the copy arrives." | A hold is always placed by a member; the date is named twice. |
+| Cut | "Each hold has a pickup date, set when the copy arrives." | Nothing is missed. |
+| Cut too far | "Each has one, set on arrival." | The reader rebuilds what has what, and whose arrival. |
 
 Typical cuts:
 
@@ -93,8 +107,6 @@ Typical cuts:
 - Qualifiers: "a bit", "sort of", "rather", "quite", "somewhat". Commit to the claim.
 - Intensifiers: "very", "really", "extremely", "critical", "key".
 - A closing sentence that restates the paragraph.
-
-Cutting has a limit: stop before the prose turns cryptic.
 
 Agent drafts need this pass first. The automatic judges used to evaluate models reward length
 itself: Dubois et al. (2024) note that AlpacaEval "is known to favor models that generate

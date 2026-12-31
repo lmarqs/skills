@@ -8,7 +8,7 @@ audience: Whoever runs a complete review with the writing-for-readers skill.
 The full criteria for reviewing a text, grouped by the level where a text breaks, each with
 the test a reviewer runs and the sources behind it. Run them in level order: contract, then
 structure, then local. A wrong contract makes every later finding aim at the wrong reader.
-A row whose test reads "Core #n" is one of the seventeen core criteria; its test is row n of
+A row whose test reads "Core #n" is one of the twenty core criteria; its test is row n of
 the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 
 ## Contents
@@ -28,12 +28,13 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 |---|---|---|---|
 | C1 | The reader and their prior knowledge are stated. | Core #1 | McNamara et al. 1996; Google tech writing |
 | C2 | The reader's question is stated or evident. | Write it as one sentence ending in "?". In a reply, list every question the reader asked; each has an answer. | Diátaxis |
-| C3 | Scope and out-of-scope are stated. | Core #3 | Google tech writing |
+| C3 | Scope is stated, and out-of-scope where the reader would look for it here. | Core #3 | Google tech writing |
 | C4 | The answer comes before its support. | Core #2 | NN/g inverted pyramid and F-pattern; Google |
 | C5 | The text holds nothing the declared reader already knows. | Core #15. For a reader new to the domain, the reverse also holds: terms are defined and relations stated. | McNamara et al. 1996; Grice quantity; Anthropic |
 | C6 | The document serves one kind of need. | Classify the document and each section as tutorial, how-to, reference or explanation; they match. | Diátaxis |
 | C7 | A proposal states a concrete problem before the solution. | Point to one specific story of the status quo failing. | Gopen & Swan |
 | C8 | One writer addresses one reader in one register throughout. | Core #17 | McNamara et al. 1996 |
+| C9 | Every purpose, number and reason comes from a source. | Core #20. A reviewer without the sources lists each one as a question. | — |
 
 ## Structure criteria
 
@@ -49,27 +50,29 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | S8 | Enumerations are lists with parallel items. | Three or more parallel items sit in a list sharing grammar. | Strunk 15; NN/g |
 | S9 | Each section stands without memory of earlier ones. | Any definition a section depends on is linked from it. | NN/g comprehension |
 | S10 | The text ends on what the reader does next. | Core #16. A link list or a summary of the text is not an ending. | Strunk 18, applied to the text; NN/g F-pattern |
+| S11 | The opening fits its shape and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. | Minto; Williams |
 
 ## Local criteria: coherence
 
 | # | Criterion | Test | Sources |
 |---|---|---|---|
 | L1 | Every pronoun and "this" has one antecedent. | Core #9 | McNamara revision 1; Google |
-| L2 | Relations between sentences are stated where the reader would guess. | Core #12 | McNamara revision 3; Gopen & Swan |
-| L3 | Consecutive sentences share a noun. | Core #12 | McNamara revision 4 |
+| L2 | Relations between sentences, paragraphs and sections are stated where the reader would guess. | Core #12 | McNamara revision 3; Gopen & Swan |
+| L3 | Each sentence, paragraph and section takes up the topic before it. | Read across each break: the topic continues, or one part of it is taken up. A repeated topic word passes. | McNamara revision 4; Daneš |
 | L4 | Given before new; the point at the end. | Core #12, plus: each sentence ends on its point. | Gopen & Swan; Strunk 18 |
 | L5 | One name per concept, one concept per name. | Core #10, and the reverse: each name has one concept. | ASD-STE100; Google |
 | L6 | New terms are defined or linked at first use. | Core #11 | Pinker; McNamara revision 2 |
 | L7 | No second plausible reading. | Write the alternative reading of each claim or instruction. | Grice manner |
+| L17 | A term is full where the reader arrives without context, shorter once it is in view. | Check its first mention in each unit, each heading, table cell, list item and link text: full. Read the rest of the unit aloud: a long term in every sentence is shortened. | Gordon et al. 1993, extended by this skill |
 
 ## Local criteria: sentences
 
 | # | Criterion | Test | Sources |
 |---|---|---|---|
-| L8 | Actor as subject, action as verb. | Underline subject and verb; a -tion noun beside "is" or "occurs" hides the verb. | Orwell; Gopen & Swan |
+| L8 | Actor as subject, action as verb. | Underline subject and verb; a -tion noun beside "is" or "occurs" hides the verb. The subjects are the reader's actors and the subject's own nouns; storage or the page as subject fails unless the reader asked about it. | Orwell; Gopen & Swan |
 | L9 | Each passive is justified. | Unknown actor, shorter subject, or topic string; otherwise active. | Strunk 10; Orwell |
 | L10 | Concrete words and values. | Replace each "some", "various", "recently", "improved" with the value. | Strunk 12; Orwell |
-| L11 | Every word survives deletion. | Delete it; if nothing is lost, it goes. | Strunk 13; Orwell; NN/g; Dubois et al. 2024 |
+| L11 | Every word survives deletion, and nothing the reader needs is gone. | Core #19 | Strunk 13; Orwell; NN/g; Dubois et al. 2024 |
 | L12 | Hedges are stated conditions. | Each "probably", "seems", "may" names when the claim fails, or goes. | Pinker |
 | L13 | No sentence about the document. | No sentence that announces, recaps or comments on the text in place of content: "this section will discuss", "as mentioned above", "it is worth noting". A scope line names subjects and where the rest lives ("Incident communication lives in the on-call handbook"), so it passes. | Pinker |
 | L14 | No condescension or deference. | No "simply", "obviously", "just", "of course", "as you know". | Google word list |
@@ -130,6 +133,11 @@ record the verification status of each claim.
 | Gopen & Swan, "The Science of Scientific Writing", 1990 | [American Scientist](https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing) | Topic and stress positions, given before new, subject–verb proximity |
 | McNamara, E. Kintsch, Songer & W. Kintsch, "Are Good Texts Always Better?", *Cognition and Instruction* 14(1), 1996 | [doi:10.1207/s1532690xci1401_1](https://doi.org/10.1207/s1532690xci1401_1); the PDF is on the SoLET Lab publications page | Explicitness relative to reader knowledge; the four local-coherence operations and two macrosignals; experimental |
 | Pinker, *The Sense of Style* | [Harvard Gazette, "Exorcising the curse of knowledge", 2012](https://news.harvard.edu/gazette/story/2012/11/exorcising-the-curse-of-knowledge) | The curse of knowledge, "the failure to understand that other people don't know what we know". Metadiscourse and hedging are paraphrased |
+
+| Minto, *The Pyramid Principle* | [barbaraminto.com](https://www.barbaraminto.com/) for the framework's name; the book is not online, so paraphrased | Situation, complication, question, answer |
+| Williams, "Problems into PROBLEMS: A Rhetoric of Motivation" | [WAC Clearinghouse](https://wac.colostate.edu/books/williams/) lists it; paraphrased from secondary summaries | A problem as a condition and its cost |
+| Daneš, "Functional Sentence Perspective and the Organization of the Text", 1974 | Paraphrased from [Carter-Thomas 1999](https://journals.openedition.org/asp/2361?lang=en) | Thematic progression: linear, constant, derived |
+| Gordon, Grosz & Gilliom, "Pronouns, Names, and the Centering of Attention in Discourse", *Cognitive Science* 17(3), 1993 | Paraphrased from secondary summaries | Repeated names slow reading where a pronoun would do; experimental, on names and pronouns rather than technical terms |
 
 **Practice standards**
 
