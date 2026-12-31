@@ -43,19 +43,16 @@ job to do.
 
 ## The opening
 
-The opening is everything between the title and the first section heading. There the reader
-learns what the subject is and why it matters to them, and decides whether to go on.
-
-Every text has an opening, and its first job is to place the reader: to give the context they
-need before the point can mean anything to them. Gopen and Swan: "provide context for your
-reader before asking that reader to consider anything new." How much context that takes depends
-on how the reader arrives.
+The opening is everything between the title and the first section heading. Its first job is to
+place the reader: to give the context they need before the point can mean anything to them.
+Gopen and Swan: "provide context for your reader before asking that reader to consider anything
+new." How much context that takes depends on how the reader arrives.
 
 | The reader | Context they lack | The opening |
 |---|---|---|
-| is waiting for the text: they asked, they searched, or they read this kind of text for one thing, as with a reply, a how-to, a status report, a release note, a bug report in a triage queue | None. Their question is the context. | The answer, in the first sentence. |
-| did not ask for it, and knows the subject: an email or a message about their order, their project or an earlier exchange; an announcement | Which thing this concerns, or who is writing. | A sentence or two of context, then the point that follows from it. The subject line carries the point, for the reader who only sorts their inbox. |
-| does not know the subject, or that it needs explaining: a page about a feature, a proposal, a design document | What the subject is, and what goes wrong. | Situation, complication, answer. |
+| is waiting for the text: a reply, a how-to, a status report, a release note, a bug report in a triage queue | None. Their question is the context. | The answer, in the first sentence. |
+| did not ask for it, and knows the subject: an email, a message, an announcement | Which thing this concerns, or who is writing. | A sentence or two of context, then the point. The subject line carries the point too. |
+| does not know the subject, or that it needs explaining: a feature page, a proposal, a design document | What the subject is, and what goes wrong. | Situation, complication, answer. |
 
 Context is what this reader needs to make sense of the point, and no more. A greeting formula,
 the writer's biography and praise for the reader are not context. An email to a stranger, opened
@@ -68,40 +65,29 @@ on its context:
 The full shape is the one Minto teaches as situation, complication, question and answer, with
 the question left unspoken:
 
-1. **Situation.** The context: what the subject is, in the reader's world. Introducing it is this sentence's
-   job, even when a glossary defines it too. The ordinary meaning of an ordinary term needs no
-   source; what a coined term means does.
+1. **Situation.** The context: what the subject is, in the reader's world. Introducing it is
+   this sentence's job, even when a glossary defines it too.
 2. **Complication.** What goes wrong. Williams splits a problem into a condition and its cost:
    something happens, and someone pays for it. Look for the one fact that holds both. "The copy
    sits on the shelf while the next member waits" needs no second sentence saying that waiting
    is bad.
 3. **Answer.** What the subject does about it, ending on the words the first sections take up.
 
-An opening that raises the question has all three steps, and each turn is marked: the
-complication starts on *but*, *however* or their like, the answer on *so*. The writer who leaves
-the connective out because the turn seems obvious is the one who knows the subject.
-
-Length follows the text. One sentence for each step is the default; a step takes more only to
-give background this reader lacks. A short text gives all three in one paragraph, which
-may hold the closing too; a long design document may give each step a paragraph. A style guide
-or a skill that defines a kind of page may fix the length for it. Beyond the three steps, the
+Each turn is marked: the complication starts on *but* or its like, the answer on *so*. The
+writer who leaves the connective out because the turn seems obvious is the one who knows the
+subject. One sentence for each step is the default; a step takes more only to give background
+this reader lacks, and a short text gives all three in one paragraph. Beyond the steps the
 opening holds only a scope line, when the reader would look here for something that lives
-elsewhere. Anything else that seems to belong is body.
+elsewhere. A style guide or a skill that defines a kind of page may fix its opening.
 
 The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
-goes on knows what the sections will give, because the answer named the subject they develop;
-it does not list them. The answer
-names what the subject does and leaves the thresholds, steps and exceptions to the sections,
-keeping only a number the reader decides by, such as a tool's throughput in a README: "each
-hold has a pickup date" in the answer, "seven days after the copy arrives" in the section. An
-opening that already gives the numbers leaves the first section to say them again. That holds
-for a text with sections. In one without, there is no second depth: the opening gives the dates
-and the deadline the reader acts on, and nothing later says them again. The answer
-speaks about the subject and leaves the page unmentioned ([`sentences.md`](sentences.md),
-"Sentences about the document").
+goes on knows what the sections develop. So the answer names what the subject does and leaves
+thresholds, steps and exceptions to the sections: "each hold has a pickup date" in the answer,
+"seven days after the copy arrives" in the section. It keeps a number only when the reader
+decides by it. In a text without sections there is no second depth: the opening gives the dates
+the reader acts on, and nothing later says them again.
 
-An example, for a page whose sections are "The pickup date is seven days after the copy arrives"
-and "An uncollected copy goes to the next member":
+An example, for a page whose sections are "The pickup date" and "An uncollected copy":
 
 > A hold keeps a member's place in line for a book that is out on loan. But a member who has
 > found the book elsewhere may never come for the copy, and it sits on the shelf while the next
@@ -116,10 +102,6 @@ The same page, opened from the writer's side:
 
 The first sentence is about storage, the second claims a cost no source gave, and the third is
 about the page. The reader still does not know what a hold is.
-
-Other kinds of document open in other ways: a proposal states objective, problem and goal
-([`reader-contract.md`](reader-contract.md)). When a style guide or another skill defines the
-opening for a kind of page, use that one.
 
 ## Outline before drafting
 
@@ -136,10 +118,10 @@ and overall topic".
 A text gets headings when it is too long to take in at a glance, about a screen or 250 words, or
 when readers come back to it for one of several things, as with a documentation page that says
 both how a feature behaves and how to use it. A message, an email or a short report is
-paragraphs and at most a list; headings there cost the reader more lines than they save. A bold label at the start of a paragraph or a
-list item is a label, and is fine there. A kind of text with a shape its
-readers expect keeps it: a README gives the install command right after the opening, and a pull
-request description says what changed, why, and how it was tested.
+paragraphs and at most a list; headings there cost the reader more lines than they save. A bold
+label at the start of a paragraph or a list item is a label, and is fine there. A kind of text
+with a shape its readers expect keeps it: a README gives the install command right after the
+opening, and a pull request description says what changed, why, and how it was tested.
 
 A heading is a promise about the text beneath it. The promise holds when:
 
