@@ -92,7 +92,7 @@ criteria and the sources behind each.
 | 2 | The answer comes first. | Stop after the opening. The reader has the main point, and only the situation and the complication came before it. | C4 |
 | 3 | Scope is stated, and what is out of scope where the reader would look for it here. | Point to what the text covers. For each subject this reader would expect and not find, point to the line that says where it lives. A reply states scope only when it answers less than was asked, and then says what it left out. | C3 |
 | 4 | Each heading promises exactly what its body delivers. | Read the heading, then the first sentence under it. The sentence keeps the heading's promise and nothing in the body breaks it. | S2 |
-| 5 | Headings alone summarize the text. | Read only the headings, in order. They form a correct outline. | S1 |
+| 5 | Headings alone summarize the text, and a text short enough to take in at a glance has none. | Read only the headings, in order. They form a correct outline, and each has a body that adds to it. Under about 250 words, paragraphs and a list do the work. | S1 |
 | 6 | Each paragraph has one topic, stated in its first sentence. | Read only first sentences. The argument survives. | S4 |
 | 7 | Each fact lives in one place. | Search for each key claim. It appears once; other places link to it. A repeated topic word is not a repeated fact. | S5 |
 | 8 | No two sentences contradict each other. | For each entity, collect what the text says about it, middle sections included. The statements agree, and agree with what the reader was told earlier in the conversation unless the text names the correction. | S6 |
@@ -103,11 +103,11 @@ criteria and the sources behind each.
 | 13 | Every detail of an example serves its point. | Delete each clause of the example; if the lesson is unchanged, the clause goes. | E1 |
 | 14 | Every contrast is one the reader needed. | For each "X, not Y", name what the reader would otherwise do with Y and why it is wrong. If you cannot, the contrast implies a rule nobody stated. | E2 |
 | 15 | The text holds nothing the declared reader already knows. | For each paragraph, ask whether this reader has it already. If yes, it goes. | C5 |
-| 16 | The text ends on what the reader does next, and a document does so in a closing that returns to its opening. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". In a document, a text with a title and sections, read the opening and then the closing. The closing starts on *so* or its like and says what the opening's answer now means for the reader; one that only repeats the answer is a summary and fails. | S10 |
+| 16 | The text ends on what the reader does next, and a document read from top to bottom does so in a closing that returns to its opening. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". In an explanation, report, proposal or announcement, read the opening and then the closing. The closing starts on *so* or its like and says what the opening's answer now means for the reader; one that only repeats the answer is a summary and fails, and so does one holding something the reader needed sooner. | S10 |
 | 17 | One writer addresses one reader in one register throughout. | Pick any two paragraphs. Both are pitched at the declared reader; neither explains to a novice what the other assumes of an expert. | C8 |
 | 18 | The opening fits how the reader arrives, and hands over to the body. | A reader who asked the question, searched for it, or finds it in the title arrives with it: the opening is the answer. Otherwise label each sentence situation, complication, answer or scope line. All three steps are there and a sentence with no label goes; the complication starts on *but* or its like, the answer on *so* or its like. Either way, its last words are what the first sections take up. | S11 |
 | 19 | Every word, phrase and sentence is one the reader would miss, and none they need is gone. | Delete it. If the reader loses nothing, it goes. Then read what is left: if the reader has to rebuild something, it comes back. Criteria 13 and 15 are this test on an example and on a paragraph. | L11 |
-| 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. If you worked it out yourself, it is a question for the author and stays out of the text, flagged or not. | C9 |
+| 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. A conclusion that follows from stated facts is yours to draw, with the facts beside it. A fact you supplied is a question for the author and stays out of the text, flagged or not. When that leaves the reader's question open, the text says what is not settled and what settles it. | C9 |
 
 ## How to use this guide
 
@@ -119,18 +119,21 @@ criteria and the sources behind each.
    source. A purpose, number or reason no source states goes on a list of questions for the
    author, delivered beside the text. Then mark the one fact that makes the subject matter to
    the reader: what goes wrong, and for whom.
-3. Outline with headings that are statements a reader could stop at. The outline is done when
-   the headings alone answer the reader's question.
+3. Outline. For a text longer than a screen, write headings that are statements a reader
+   could stop at; the outline is done when the headings alone answer the reader's question. For
+   a shorter one, list the points in order, one per paragraph. Keep the shape readers of this
+   kind of text expect.
 4. Write the opening from [`references/structure.md`](references/structure.md), "The opening".
    When the reader arrives with the question, it is the answer. Otherwise it is situation,
    complication, answer, built on the fact you marked, with a connective at each turn. One
    sentence each is the default; a text whose reader lacks more background takes more, and a
-   short one gives all three in a paragraph. The opening is done when its last words name what
-   the first sections are about.
+   short one gives all three in a paragraph. The answer names what the subject does; numbers
+   and steps wait for the sections. The opening is done when its last words name what the
+   first sections are about.
 5. Draft each section from its heading: the first sentence keeps the heading's promise and
    starts from where the previous section ended, the rest supports it.
-6. End on what the reader does next. In a document, write a closing from
-   [`references/structure.md`](references/structure.md), "The closing": what the opening's
+6. End on what the reader does next. In a document read from top to bottom, write a closing
+   from [`references/structure.md`](references/structure.md), "The closing": what the opening's
    answer now means for the reader, starting on *so*.
 7. Cut, then restore, by criterion 19. The draft usually needs the cut; a text already cut
    once usually needs the restore.

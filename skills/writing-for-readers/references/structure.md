@@ -73,11 +73,12 @@ opening holds only a scope line, when the reader would look here for something t
 elsewhere. Anything else that seems to belong is body.
 
 The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
-goes on knows what the sections will give, because the answer named their subjects. The
-first heading takes up one of those subjects and adds to it: "the pickup date" in the answer,
-"The pickup date is seven days after the copy arrives" in the heading. A heading that repeats the
-answer's clause leaves the section nothing to promise. The answer speaks about the subject and
-leaves the page unmentioned ([`sentences.md`](sentences.md), "Sentences about the document").
+goes on knows what the sections will give, because the answer named their subjects. The answer
+names what the subject does and leaves the thresholds, steps and exceptions to the sections: "each
+hold has a pickup date" in the answer, "seven days after the copy arrives" in the section. An
+opening that already gives the numbers leaves the first section to say them again. The answer
+speaks about the subject and leaves the page unmentioned ([`sentences.md`](sentences.md),
+"Sentences about the document").
 
 An example, for a page whose sections are "The pickup date is seven days after the copy arrives"
 and "An uncollected copy goes to the next member":
@@ -112,6 +113,12 @@ and overall topic".
 
 ## Headings
 
+A text gets headings when it is too long to take in at a glance: about a screen, or 250 words.
+A shorter one, such as a message, an email or a short page, is paragraphs and at most a list;
+headings there cost the reader more lines than they save. A kind of text with a shape its
+readers expect keeps it: a README gives the install command right after the opening, and a pull
+request description says what changed, why, and how it was tested.
+
 A heading is a promise about the text beneath it. The promise holds when:
 
 - **It is specific.** "Rollback restores the previous image" beats "Rollback".
@@ -123,7 +130,9 @@ A heading is a promise about the text beneath it. The promise holds when:
   nothing in the section contradicts it. A heading that states "Rollback is automatic" over a
   section describing a manual command is the heading-body contradiction readers notice first.
 - **It has a body.** Google: "Don't use empty headings. Make sure headings are followed by
-  content." Two headings in a row with nothing between them is an empty heading.
+  content." Two headings in a row with nothing between them is an empty heading. So is a
+  heading whose body only says the heading again: the first sentence under it adds to it, and a
+  section with one sentence to give joins its neighbour.
 - **It uses the reader's words**, the terms the declared reader uses for the topic.
 
 Headings read in order form the outline.
@@ -180,7 +189,8 @@ To check:
 
 ## The closing
 
-A document, meaning a text with a title and sections, has a closing as it has an opening. The
+A document read from top to bottom, such as an explanation, a report, a proposal or an
+announcement, has a closing as it has an opening. The
 opening leads the reader in and the closing leads them out, back to where they started: it says
 what the opening's answer now means for them, which the opening could not say before the body
 had made its case. It starts on its relation to the body, *so* or its like, as the opening
@@ -196,7 +206,10 @@ next member". Its closing, and a summary in its place:
 
 > In summary, holds have a pickup date, and uncollected copies go to the next member.
 
-A reply or a short text has no closing of its own. Its last sentence does the same work.
+A reply or a short text has no closing of its own. Its last sentence does the same work. A
+document its readers scan or enter midway, such as a reference page or a README, ends where its
+content ends, unless its kind defines a closing. A closing never holds what the reader needs
+sooner: a deadline, an install command or a warning stays where the reader meets it in time.
 
 The last paragraph is the second place a scanning reader lands, and it is where the reader
 decides what to do. It states the decision, the action the reader takes next, or that

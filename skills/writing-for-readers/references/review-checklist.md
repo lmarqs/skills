@@ -34,13 +34,13 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | C6 | The document serves one kind of need. | Classify the document and each section as tutorial, how-to, reference or explanation; they match. | Diátaxis |
 | C7 | A proposal states a concrete problem before the solution. | Point to one specific story of the status quo failing. | Gopen & Swan |
 | C8 | One writer addresses one reader in one register throughout. | Core #17 | McNamara et al. 1996 |
-| C9 | Every purpose, number and reason comes from a source. | Core #20. A reviewer without the sources lists each one as a question. One the writer flagged and left in the text still fails. | — |
+| C9 | Every purpose, number and reason comes from a source. | Core #20. A reviewer without the sources lists each one as a question. One the writer flagged and left in the text still fails. A conclusion with its facts beside it passes. | — |
 
 ## Structure criteria
 
 | # | Criterion | Test | Sources |
 |---|---|---|---|
-| S1 | Headings alone form a correct summary. | Core #5 | McNamara macrosignals |
+| S1 | Headings alone form a correct summary; a short text has none. | Core #5 | McNamara macrosignals |
 | S2 | Each heading is kept by its body. | Core #4 | Google; NN/g microcontent |
 | S3 | Headings are specific, front-loaded, never empty. | Cut each heading to two words; the topic survives. No heading directly follows another. | NN/g F-pattern; Google |
 | S4 | One topic per paragraph, topic sentence first. | Core #6 | Strunk 8–9; Gopen & Swan; Google |
@@ -49,7 +49,7 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | S7 | Conditions precede the instruction they govern. | Each "if/when/to" clause comes before its imperative. | Google; ASD-STE100 |
 | S8 | Enumerations are lists with parallel items. | Three or more parallel items sit in a list sharing grammar. | Strunk 15; NN/g |
 | S9 | Each section stands without memory of earlier ones. | Any definition a section depends on is linked from it. | NN/g comprehension |
-| S10 | The text ends on what the reader does next; a document does so in a closing that returns to its opening. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
+| S10 | The text ends on what the reader does next; a document read from top to bottom does so in a closing that returns to its opening. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
 | S11 | The opening fits how the reader arrives, and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. A step longer than a sentence gives background this reader lacks. | Minto; Williams |
 
 ## Local criteria: coherence
@@ -63,7 +63,6 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | L5 | One name per concept, one concept per name. | Core #10, and the reverse: each name has one concept. | ASD-STE100; Google |
 | L6 | New terms are defined or linked at first use. | Core #11 | Pinker; McNamara revision 2 |
 | L7 | No second plausible reading. | Write the alternative reading of each claim or instruction. | Grice manner |
-| L17 | A term is full where the reader arrives without context, shorter once it is in view. | Check its first mention in each unit, each heading, table cell, list item and link text: full. Read the rest of the unit aloud: a long term in every sentence is shortened. | Gordon et al. 1993, extended by this skill |
 
 ## Local criteria: sentences
 
@@ -78,6 +77,7 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | L14 | No condescension or deference. | No "simply", "obviously", "just", "of course", "as you know". | Google word list |
 | L15 | Sentence length within the flag. | Procedures 20 words; descriptive text 25. A longer sentence stays when it passes L8 and makes one point. | ASD-STE100; Strunk |
 | L16 | Reads aloud once, in order. | Each sentence is clear when it ends. | — |
+| L17 | A term is full where the reader arrives without context, shorter once it is in view. | Check its first mention in each unit, each heading, table cell, list item and link text: full. Read the rest of the unit aloud: a long term in every sentence is shortened. | Gordon et al. 1993, extended by this skill |
 
 ## Local criteria: examples
 

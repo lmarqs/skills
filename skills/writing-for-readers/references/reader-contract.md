@@ -155,6 +155,15 @@ commit message or a PR description says why a change was made, which may differ 
 thing is for. When no source states it, leave it out of the text and ask the author beside it:
 "Is the pickup date there to free the copy, or for another reason?"
 
+Drawing a conclusion is different from supplying a fact. "The backfill is at 62% and the release
+reads the new column on every request, so deploying now is not safe" follows from what the
+sources say, and the reader asked for exactly that; state it, with the facts beside it. "The
+backfill will finish by 15:00" is a fact nobody gave.
+
+Sometimes the sources do not answer the reader's question. A status report whose readers ask
+"does the launch hold?" cannot go silent on it. The text says what is not settled and what
+settles it: "Whether March 14 holds depends on the email provider's fix, which has no date."
+
 ## Setting explicitness from the reader
 
 McNamara et al. raised a text's coherence with four local operations and two global signals.

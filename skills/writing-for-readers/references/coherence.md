@@ -144,7 +144,9 @@ Pinker's curse of knowledge is "the failure to understand that other people don'
 know". Its visible symptom is the term the writer uses daily and the reader has never seen:
 internal names, abbreviations, project jargon.
 
-For each term the declared reader may not know:
+For each term the declared reader may not know, first ask whether they need it. A support lead
+told that "a security certificate expired" has what they need; naming the protocol and then
+defining it gives them two things to read in place of none. When they do need the term:
 
 - Define it in the sentence where it first appears, in words the reader knows, or link to its
   definition.
