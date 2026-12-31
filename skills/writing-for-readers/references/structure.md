@@ -46,10 +46,12 @@ job to do.
 The opening is everything between the title and the first section heading. There the reader
 learns what the subject is and why it matters to them, and decides whether to go on.
 
-A reader who arrives with the question, as with a how-to, a reply or a status report, gets the
-answer in the first sentence. A reader who does not yet have the question, as with a page
-explaining a feature, needs it raised first. For them, use the shape Minto teaches as
-situation, complication, question and answer, with the question left unspoken:
+Every text has an opening, and how the reader arrives decides what it holds. A reader who
+arrives with the question gets the answer in the first sentence: they asked it, searched for it,
+or the title states it, as with a how-to, a reply or a status report. A reader who does not yet
+have the question, as with a page explaining a feature, needs it raised first. For them, use the
+shape Minto teaches as situation, complication, question and answer, with the question left
+unspoken:
 
 1. **Situation.** What the subject is, in the reader's world. Introducing it is this sentence's
    job, even when a glossary defines it too.
@@ -59,12 +61,12 @@ situation, complication, question and answer, with the question left unspoken:
    is bad.
 3. **Answer.** What the subject does about it, ending on the words the first sections take up.
 
-The three steps are always there, and each turn is marked: the complication starts on *but*,
-*however* or their like, the answer on *so*. The writer who leaves the connective out because
-the turn seems obvious is the one who knows the subject.
+An opening that raises the question has all three steps, and each turn is marked: the
+complication starts on *but*, *however* or their like, the answer on *so*. The writer who leaves
+the connective out because the turn seems obvious is the one who knows the subject.
 
-Length follows the text. One sentence for each step is the default, and a writer who goes past
-it says what background the reader lacked. A short text gives all three in one paragraph, which
+Length follows the text. One sentence for each step is the default; a step takes more only to
+give background this reader lacks. A short text gives all three in one paragraph, which
 may hold the closing too; a long design document may give each step a paragraph. A style guide
 or a skill that defines a kind of page may fix the length for it. Beyond the three steps, the
 opening holds only a scope line, when the reader would look here for something that lives
@@ -144,9 +146,9 @@ Headings read in order form the outline.
 Each fact is stated in exactly one place; other places link to it. A fact stated twice gets
 edited once and the two copies drift into a contradiction. Look for the copies that change form:
 a list at the end that restates two sections, or one condition written into three table rows. An
-answer in the opening and the section that develops it are one fact at two depths, and both stay.
-In agent-written text the drift happens within a single draft: the model restates a figure or rule in a
-later section with a different value.
+answer in the opening and the section that develops it are one fact at two depths, and both
+stay. In agent-written text the drift happens within a single draft: the model restates a figure
+or rule in a later section with a different value.
 
 ## Checking a long text for contradictions
 
@@ -178,16 +180,23 @@ To check:
 
 ## The closing
 
-Every text has a closing, as it has an opening. The opening leads the reader in; the closing
-leads them out, back to where they started. It takes up the opening's answer, now that the body
-has supported it, and says what follows for the reader. It starts on its relation to the body,
-*so* or *then*, as the opening marks its turns. In a short text the closing is one sentence, and
-may share a paragraph with the opening; in a long one it is a section.
+A document, meaning a text with a title and sections, has a closing as it has an opening. The
+opening leads the reader in and the closing leads them out, back to where they started: it says
+what the opening's answer now means for them, which the opening could not say before the body
+had made its case. It starts on its relation to the body, *so* or its like, as the opening
+marks its turns. In a short document the closing is one sentence and may share a paragraph with
+the opening; in a long one it is a section.
 
-The closing for the page about holds:
+A closing that repeats the answer is a summary, and the reader already has it. The page about
+holds opened on "each hold has a pickup date, and once that date passes, the copy goes to the
+next member". Its closing, and a summary in its place:
 
-> So a hold is a place in line with a date on it. A member who cannot come by the pickup date
-> places the hold again, and keeps nothing by waiting.
+> So a member who wants the book collects it by the pickup date. One who misses the date places
+> a new hold, at the end of the line.
+
+> In summary, holds have a pickup date, and uncollected copies go to the next member.
+
+A reply or a short text has no closing of its own. Its last sentence does the same work.
 
 The last paragraph is the second place a scanning reader lands, and it is where the reader
 decides what to do. It states the decision, the action the reader takes next, or that

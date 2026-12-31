@@ -165,7 +165,7 @@ ambiguity.
 |---|---|---|
 | Replace a pronoun with its noun when two referents compete | Always | Always |
 | Link each unfamiliar concept to a familiar one at first mention | Always | Only for terms outside their field |
-| State the relation between sentences with a connective | Always | Where the relation is not obvious to an expert |
+| State the relation between sentences with a connective | Always | Where the relation is not obvious to an expert, and at the turns of an opening and a closing |
 | Repeat the same noun for the same thing | Always | Always |
 | Topic headings | Always | Always |
 | A sentence linking each paragraph to the document's point | Always | In long documents |

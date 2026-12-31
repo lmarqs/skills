@@ -49,8 +49,8 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | S7 | Conditions precede the instruction they govern. | Each "if/when/to" clause comes before its imperative. | Google; ASD-STE100 |
 | S8 | Enumerations are lists with parallel items. | Three or more parallel items sit in a list sharing grammar. | Strunk 15; NN/g |
 | S9 | Each section stands without memory of earlier ones. | Any definition a section depends on is linked from it. | NN/g comprehension |
-| S10 | The text has a closing that returns to the opening and ends on what the reader does next. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
-| S11 | The opening has its steps, each turn marked, and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. A step longer than a sentence gives background this reader lacks. | Minto; Williams |
+| S10 | The text ends on what the reader does next; a document does so in a closing that returns to its opening. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
+| S11 | The opening fits how the reader arrives, and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. A step longer than a sentence gives background this reader lacks. | Minto; Williams |
 
 ## Local criteria: coherence
 
@@ -133,7 +133,6 @@ record the verification status of each claim.
 | Gopen & Swan, "The Science of Scientific Writing", 1990 | [American Scientist](https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing) | Topic and stress positions, given before new, subject–verb proximity |
 | McNamara, E. Kintsch, Songer & W. Kintsch, "Are Good Texts Always Better?", *Cognition and Instruction* 14(1), 1996 | [doi:10.1207/s1532690xci1401_1](https://doi.org/10.1207/s1532690xci1401_1); the PDF is on the SoLET Lab publications page | Explicitness relative to reader knowledge; the four local-coherence operations and two macrosignals; experimental |
 | Pinker, *The Sense of Style* | [Harvard Gazette, "Exorcising the curse of knowledge", 2012](https://news.harvard.edu/gazette/story/2012/11/exorcising-the-curse-of-knowledge) | The curse of knowledge, "the failure to understand that other people don't know what we know". Metadiscourse and hedging are paraphrased |
-
 | Minto, *The Pyramid Principle* | [barbaraminto.com](https://www.barbaraminto.com/) for the framework's name; the book is not online, so paraphrased | Situation, complication, question, answer |
 | Williams, "Problems into PROBLEMS: A Rhetoric of Motivation" | [WAC Clearinghouse](https://wac.colostate.edu/books/williams/) lists it; paraphrased from secondary summaries | A problem as a condition and its cost |
 | Daneš, "Functional Sentence Perspective and the Organization of the Text", 1974 | Paraphrased from [Carter-Thomas 1999](https://journals.openedition.org/asp/2361?lang=en) | Thematic progression: linear, constant, derived |

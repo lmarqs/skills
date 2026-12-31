@@ -1,18 +1,18 @@
 ---
 name: writing-for-readers
 description: >-
-  Holds any text a person or agent will read to objective, reader-centered criteria, both when
+  Holds any text a person or agent will read to objective, reader-centered criteria, when
   writing it and when reviewing it. Declares the reader, what they already know, their question
-  and the scope before the body; puts the answer first; keeps one topic per section and
-  paragraph; makes every heading promise exactly what its body delivers; keeps each fact in one
-  place so the text cannot contradict itself; resolves every pronoun and term; and builds
-  examples that carry only their point. Use it whenever someone writes, rewrites or reviews
-  prose for others: a README, doc, spec, design doc, runbook, how-to, PR description, release
-  note, announcement, status report or an agent's answer. Triggers include "write the docs for
-  X", "review this doc", "does this read well", "rewrite this for new hires", "this is
-  confusing", "who is this for", or a Markdown file with audience frontmatter. Surface tells of
-  AI-written prose and documents an agent executes, such as skills and AGENTS.md, need their own
-  criteria.
+  and the scope before the body; opens on the answer, or raises the question first when the
+  reader lacks it; connects each paragraph and section to the one before; closes a document on
+  what follows for the reader; makes every heading promise what its body delivers; keeps each
+  fact in one place so the text cannot contradict itself; resolves every pronoun and term; cuts
+  what the reader would not miss; leaves out what no source states; and builds examples that
+  carry only their point. Use it whenever someone writes, rewrites or reviews prose for others:
+  a README, doc, spec, design doc, runbook, how-to, PR description, announcement, status report
+  or an agent's answer. Triggers include "write the docs for X", "review this doc", "this is
+  confusing", "who is this for", or a Markdown file with audience frontmatter. Skills and
+  AGENTS.md need their own criteria.
 ---
 
 # Writing for readers
@@ -100,14 +100,14 @@ criteria and the sources behind each.
 | 9 | Every pronoun and "this" has one antecedent. | Name the antecedent of each. There is exactly one candidate. | L1 |
 | 10 | One term names one thing. | Search for synonyms of each key term. Each concept has one name. | L5 |
 | 11 | Each new term is defined or linked where it first appears. | List terms the declared reader may not know. Each has a definition at first use. | L6 |
-| 12 | Sentences, paragraphs and sections connect: each starts from where the one before ended, and the relation is stated where the declared reader would have to guess it. | At each break, say the relation in one word: *but*, *so*, *because*, *then*. If finding the word took a guess, a connective goes in the text; a shared noun does not replace it. | L2–L4 |
+| 12 | Sentences, paragraphs and sections connect: each starts from where the one before ended, and the relation is stated where the declared reader would have to guess it. | At each break, say the relation in one word: *but*, *so*, *because*, *then*. If finding the word took a guess, a connective goes in the text; a shared noun does not replace it. The turns of an opening and a closing always carry one. | L2–L4 |
 | 13 | Every detail of an example serves its point. | Delete each clause of the example; if the lesson is unchanged, the clause goes. | E1 |
 | 14 | Every contrast is one the reader needed. | For each "X, not Y", name what the reader would otherwise do with Y and why it is wrong. If you cannot, the contrast implies a rule nobody stated. | E2 |
 | 15 | The text holds nothing the declared reader already knows. | For each paragraph, ask whether this reader has it already. If yes, it goes. | C5 |
-| 16 | The text has a closing: it returns to what the opening raised and ends on what the reader does next. | Read the opening, then the closing, and skip the body. The closing starts on its relation to the body, *so* or *then*, takes up the opening's answer and states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". | S10 |
+| 16 | The text ends on what the reader does next, and a document does so in a closing that returns to its opening. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". In a document, a text with a title and sections, read the opening and then the closing. The closing starts on *so* or its like and says what the opening's answer now means for the reader; one that only repeats the answer is a summary and fails. | S10 |
 | 17 | One writer addresses one reader in one register throughout. | Pick any two paragraphs. Both are pitched at the declared reader; neither explains to a novice what the other assumes of an expert. | C8 |
-| 18 | The opening has its three steps, each turn marked, and hands over to the body. | When it raises the question, label each sentence situation, complication, answer or scope line; a sentence with no label goes. The complication starts on *but* or its like, the answer on *so* or its like. Its last words are what the first sections take up. | S11 |
-| 19 | Every word, phrase and sentence is one the reader would miss, and none they need is gone. | Delete it. If the reader loses nothing, it goes. Then read what is left: if the reader has to rebuild something, it comes back. | L11 |
+| 18 | The opening fits how the reader arrives, and hands over to the body. | A reader who asked the question, searched for it, or finds it in the title arrives with it: the opening is the answer. Otherwise label each sentence situation, complication, answer or scope line. All three steps are there and a sentence with no label goes; the complication starts on *but* or its like, the answer on *so* or its like. Either way, its last words are what the first sections take up. | S11 |
+| 19 | Every word, phrase and sentence is one the reader would miss, and none they need is gone. | Delete it. If the reader loses nothing, it goes. Then read what is left: if the reader has to rebuild something, it comes back. Criteria 13 and 15 are this test on an example and on a paragraph. | L11 |
 | 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. If you worked it out yourself, it is a question for the author and stays out of the text, flagged or not. | C9 |
 
 ## How to use this guide
@@ -126,29 +126,33 @@ criteria and the sources behind each.
    When the reader arrives with the question, it is the answer. Otherwise it is situation,
    complication, answer, built on the fact you marked, with a connective at each turn. One
    sentence each is the default; a text whose reader lacks more background takes more, and a
-   short one gives all three in a paragraph. The opening is done when its last words name what the
-   first sections are about.
+   short one gives all three in a paragraph. The opening is done when its last words name what
+   the first sections are about.
 5. Draft each section from its heading: the first sentence keeps the heading's promise and
    starts from where the previous section ended, the rest supports it.
-6. Cut, then restore, by criterion 19. The draft usually needs the cut; a text already cut
+6. End on what the reader does next. In a document, write a closing from
+   [`references/structure.md`](references/structure.md), "The closing": what the opening's
+   answer now means for the reader, starting on *so*.
+7. Cut, then restore, by criterion 19. The draft usually needs the cut; a text already cut
    once usually needs the restore.
-7. Run the criteria table on the draft. Each failing row gets fixed before the next.
-8. Read the text once, in order, as the declared reader. Every sentence is clear when it ends,
+8. Run the criteria table on the draft. Each failing row gets fixed before the next.
+9. Read the text once, in order, as the declared reader. Every sentence is clear when it ends,
    without help from a later one.
-9. Get a second reader when the text will outlive the conversation and people will rely on it,
+10. Get a second reader when the text will outlive the conversation and people will rely on it,
    such as a doc page, a spec or an announcement, or when you have rewritten the same passage
    twice. A writer reads what they meant, so your own review misses what the page leaves out.
    Dispatch a reader who did not write it, with the text, the reader contract and the review
    steps below, and without your reasoning. Ask them first to say in one sentence what the
-   text told them, then for findings. For a reply, a commit message or a short update, steps 7
-   and 8 are enough.
+   text told them, then for findings. For a reply, a commit message or a short update, steps 8
+   and 9 are enough.
 
 **To review a text:**
 
 1. Reconstruct the contract from the text. Any of the four declarations the text leaves
    unstated, and its setting does not supply, is the first finding. A reply takes its reader
    and question from the conversation; a short text takes them from its channel.
-2. Run the criteria in level order: contract, then structure, then local.
+2. Run the criteria in level order: contract, then structure, then local. The first letter
+   of a criterion's code gives its level: C, then S, then L and E.
 3. Report each finding in the checklist's finding format: the quoted passage, the criterion it
    fails with its test, and a rewrite. Contract findings come first, then structure, then
    local, so the author fixes the largest problem first. A review longer than the text helps
@@ -166,10 +170,10 @@ Read the one that matches the task. Each stands alone.
   with a purpose no source states; how reader knowledge sets explicitness; the four kinds of
   documentation and why mixing them fails. Read it before writing anything new, or when a
   review's first question is "who is this for".
-- [`references/structure.md`](references/structure.md): answer-first ordering, the shape
-  and length of the opening and the closing, each with an example, headings that summarize, one topic per
-  paragraph, one place per fact, and how to check a long text for contradictions. Read it to
-  write an opening, organize a text or review its shape.
+- [`references/structure.md`](references/structure.md): answer-first ordering, the opening
+  and the closing, each with an example, headings that summarize, one topic per paragraph, one
+  place per fact, and how to check a long text for contradictions. Read it to write an
+  opening or a closing, organize a text or review its shape.
 - [`references/coherence.md`](references/coherence.md): the operations that make sentences,
   paragraphs and sections connect: resolving pronouns, stating relations, given before new,
   one term per thing and when to shorten it, defining at first use, and removing second

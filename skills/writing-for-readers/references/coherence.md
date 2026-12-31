@@ -92,7 +92,8 @@ second follows:
 
 "**But** a hold may never be collected" says it: the second paragraph is the trouble with the
 first. Where the relation is already plain, as between the steps of a sequence, leave the
-connective out.
+connective out. The turns of an opening and of a closing are the exception and always carry one
+([`structure.md`](structure.md), "The opening").
 
 Test: read the last sentence of each paragraph or section with the first sentence of the next.
 Name the progression, then the relation. If either took a guess, rewrite the first sentence of the
