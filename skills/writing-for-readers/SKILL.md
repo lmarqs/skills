@@ -3,15 +3,15 @@ name: writing-for-readers
 description: >-
   Holds any text a person or agent will read to reader-centered criteria, when writing it and
   when reviewing it. Declares the reader, what they already know, their question and the scope
-  before the body; opens on the answer, or raises the question first when the reader lacks it;
-  connects each paragraph and section to the one before; closes a report or proposal on what
-  follows for the reader; makes every heading promise what its body delivers; keeps each fact in
-  one place so the text cannot contradict itself; resolves every pronoun and term; cuts what the
-  reader would not miss; leaves out what no source states; and builds examples that carry only
-  their point. Use it whenever someone writes, rewrites or reviews prose for others: a README,
-  doc, spec, design doc, runbook, how-to, PR description, announcement, status report or an
-  agent's answer. Triggers include "write the docs for X", "review this doc", "who is this for",
-  or a Markdown file with audience frontmatter. Skills and AGENTS.md need their own criteria.
+  before the body; opens on the context the reader lacks, then the point; connects each
+  paragraph and section to the one before; closes a report or proposal on what follows for the
+  reader; makes every heading promise what its body delivers; keeps each fact in one place so
+  the text cannot contradict itself; resolves every pronoun and term; cuts what the reader would
+  not miss; leaves out what no source states; and builds examples that carry only their point.
+  Use it whenever someone writes, rewrites or reviews prose for others: a README, doc, spec,
+  design doc, runbook, how-to, PR description, announcement, status report or an agent's answer.
+  Triggers include "write the docs for X", "review this doc", "who is this for", or a Markdown
+  file with audience frontmatter. Skills and AGENTS.md need their own criteria.
 ---
 
 # Writing for readers
@@ -90,7 +90,7 @@ criteria and the sources behind each.
 | # | Criterion | Test | Code |
 |---|---|---|---|
 | 1 | The reader and their prior knowledge are stated. | Point to the sentence or frontmatter field that names them. In a reply or a short text, the conversation or the channel names them; the text is pitched at that reader. | C1 |
-| 2 | The answer comes first. | Stop after the opening. The reader has the main point, and only the situation and the complication came before it. | C4 |
+| 2 | The answer comes first. | Stop after the opening. The reader has the main point, and only the situation and the complication came before it. In an email, the subject line has it too. | C4 |
 | 3 | Scope is stated, and what is out of scope where the reader would look for it here. | Point to what the text covers. For each subject this reader would expect and not find, point to the line that says where it lives. A reply states scope only when it answers less than was asked, and then says what it left out. | C3 |
 | 4 | Each heading promises exactly what its body delivers. | Read the heading, then the first sentence under it. The sentence keeps the heading's promise without saying it again, and nothing in the body breaks it. | S2 |
 | 5 | Headings alone summarize the text, and a text taken in at a glance has none. | Read only the headings, in order. They form a correct outline, and each has a body that adds to it. A message, an email or a report under about 250 words has paragraphs and a list in their place. A page readers come back to keeps its headings at any length. | S1 |
@@ -106,7 +106,7 @@ criteria and the sources behind each.
 | 15 | The text holds nothing the declared reader already knows. | For each paragraph, ask whether this reader has it already. If yes, it goes. | C5 |
 | 16 | The text ends on what the reader does next, and one with sections that leads to a decision or an action does so in a closing that returns to its opening. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". In a report, proposal or argued explanation with sections, read the opening and then the closing. The closing starts on *so* or its like and says what the opening's answer now means for the reader. Strike what the opening already says: if nothing is left it is a summary and goes. A text without sections, and a page that describes how a thing works, have no closing. | S10 |
 | 17 | One writer addresses one reader in one register throughout. | Pick any two paragraphs. Both are pitched at the declared reader; neither explains to a novice what the other assumes of an expert. The reader is *you* only where they act or are acted on; a sentence about what a thing is leaves them out. | C8 |
-| 18 | The opening fits how the reader arrives, and hands over to the body. | A reader has the question when they asked it, or the kind of text carries it, as a reply, a status report, an announcement or a bug report does: the opening is the answer. A reader of a feature page, a proposal or a design document lacks it: label each sentence situation, complication, answer or scope line. All three steps are there and a sentence with no label goes; the complication starts on *but* or its like, the answer on *so* or its like. Either way, its last words are what the first sections take up. | S11 |
+| 18 | The opening gives the context the reader lacks, then the point, and hands over to the body. | Ask what this reader needs before the point means anything. Waiting for the text, as for a reply, a status report or a bug report: nothing, and the answer comes first. Not waiting, but knowing the subject, as with an email or an announcement: a sentence or two on what it concerns or who is writing, then the point, which the subject line also carries. Not knowing the subject, as with a feature page or a proposal: situation, complication, answer, every sentence one of those or a scope line, the complication on *but* or its like and the answer on *so* or its like. Its last words are what the first sections take up. | S11 |
 | 19 | Every word, phrase and sentence is one the reader would miss, and none they need is gone. | Delete it. If the reader loses nothing, it goes. Then read what is left: if the reader has to rebuild something, it comes back. Criteria 13 and 15 are this test on an example and on a paragraph. | L11 |
 | 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. A conclusion that follows from stated facts is yours to draw, with the facts beside it. A fact you supplied is a question for the author and stays out of the text, flagged or not. When that leaves the reader's question open, the text says what is not settled and what settles it. | C9 |
 
@@ -126,12 +126,13 @@ criteria and the sources behind each.
    a shorter one, list the points in order, one per paragraph. Keep the shape readers of this
    kind of text expect.
 4. Write the opening from [`references/structure.md`](references/structure.md), "The opening".
-   When the reader arrives with the question, it is the answer. Otherwise it is situation,
-   complication, answer, built on the fact you marked, with a connective at each turn. One
-   sentence each is the default; a text whose reader lacks more background takes more, and a
-   short one gives all three in a paragraph. The answer names what the subject does; detail
-   waits for the sections, except a number the reader decides by. The opening is done when its last words name what the
-   first sections are about.
+   It gives the context this reader lacks, then the point. A reader waiting for the text lacks
+   none: the opening is the answer. A reader of an email they did not ask for lacks what it
+   concerns: a sentence or two of context, then the point. A reader new to the subject lacks
+   the subject: situation, complication, answer, built on the fact you marked, with a
+   connective at each turn, one sentence each by default. The answer names what the subject
+   does; detail waits for the sections, except a number the reader decides by. The opening is
+   done when its last words name what the first sections are about.
 5. Draft each section from its heading: the first sentence keeps the heading's promise and
    starts from where the previous section ended, the rest supports it.
 6. End on what the reader does next. When the text has sections and leads to a decision or an

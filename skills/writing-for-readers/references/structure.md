@@ -46,17 +46,29 @@ job to do.
 The opening is everything between the title and the first section heading. There the reader
 learns what the subject is and why it matters to them, and decides whether to go on.
 
-Every text has an opening, and how the reader arrives decides what it holds. A reader who
-arrives with the question gets the answer in the first sentence. They have the question when
-they asked it or searched for it, or when the kind of text carries it: a reply, a how-to, a
-status report ("are we on track?"), an announcement or a release note ("what changes for me, and
-what must I do?"), a bug report ("what is broken, and how badly?"). A reader lacks the question
-when the text explains something they did not know needed explaining: a page about a feature, a
-proposal, a design document. That reader needs it raised first. For them, use the
-shape Minto teaches as situation, complication, question and answer, with the question left
-unspoken:
+Every text has an opening, and its first job is to place the reader: to give the context they
+need before the point can mean anything to them. Gopen and Swan: "provide context for your
+reader before asking that reader to consider anything new." How much context that takes depends
+on how the reader arrives.
 
-1. **Situation.** What the subject is, in the reader's world. Introducing it is this sentence's
+| The reader | Context they lack | The opening |
+|---|---|---|
+| is waiting for the text: they asked, they searched, or they read this kind of text for one thing, as with a reply, a how-to, a status report, a release note, a bug report in a triage queue | None. Their question is the context. | The answer, in the first sentence. |
+| did not ask for it, and knows the subject: an email or a message about their order, their project or an earlier exchange; an announcement | Which thing this concerns, or who is writing. | A sentence or two of context, then the point that follows from it. The subject line carries the point, for the reader who only sorts their inbox. |
+| does not know the subject, or that it needs explaining: a page about a feature, a proposal, a design document | What the subject is, and what goes wrong. | Situation, complication, answer. |
+
+Context is what this reader needs to make sense of the point, and no more. A greeting formula,
+the writer's biography and praise for the reader are not context. An email to a stranger, opened
+on its context:
+
+> I maintain the route planner at a logistics company, built on your library since 2020. But
+> after we upgraded to 4.2, `solve()` returns equal-cost routes in a different order than 4.1
+> did. Is that intended?
+
+The full shape is the one Minto teaches as situation, complication, question and answer, with
+the question left unspoken:
+
+1. **Situation.** The context: what the subject is, in the reader's world. Introducing it is this sentence's
    job, even when a glossary defines it too. The ordinary meaning of an ordinary term needs no
    source; what a coined term means does.
 2. **Complication.** What goes wrong. Williams splits a problem into a condition and its cost:
