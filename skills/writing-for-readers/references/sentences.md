@@ -1,5 +1,5 @@
 ---
-description: Sentence-level criteria, each with its test: actors as subjects, concrete words, cuts that leave no gaps, hedges as conditions, no sentences about the document, one register, length and reading aloud.
+description: Sentence-level criteria, each with its test: actors as subjects, the person each sentence takes, concrete words, cuts that leave no gaps, hedges as conditions, no sentences about the document, one register, length and reading aloud.
 audience: Whoever edits a text sentence by sentence with the writing-for-readers skill.
 ---
 
@@ -11,6 +11,7 @@ listener knows, and the sentence stops when the point is made.
 ## Contents
 
 - Actors as subjects, actions as verbs
+- Person
 - When the passive is right
 - Concrete words
 - Cutting
@@ -48,6 +49,28 @@ question is about the table.
 A nominalization earns its place when it refers back to the previous sentence ("This
 decision…"), names a concept the reader already treats as a thing ("the migration"), or
 replaces an awkward "the fact that".
+
+## Person
+
+Each sentence has a job, and the job picks the person:
+
+| The sentence | Person | Example |
+|---|---|---|
+| says what a thing is or does | third: the thing is the actor | "logsift removes the log lines that match a rules file." |
+| tells the reader what to do, or what happens to them | second | "Write one rule per line." "Your notes are converted the first time the app starts." |
+| says what the writer did, decided or asks | first | "I tested it against the sandbox." "We move on June 14." |
+
+The common slip is *you* in a sentence about the thing: "logsift removes the log lines that match
+rules you write". The reader is not acting there, and the sentence now describes the tool and
+addresses its user at once. Test: is the reader doing something, or having something done to
+them, in this sentence? If not, they are not in it.
+
+Taking the reader out must not take a fact with them. "Rules you write" says the rules are the
+user's own; "a rules file" keeps that, and "rules written" leaves the reader asking by whom. When
+no third-person wording keeps the fact, *you* stays.
+
+A text moves between persons as its sentences change job: a page describes the feature in the
+third person, then tells the reader how to use it in the second. Inside one sentence, hold one.
 
 ## When the passive is right
 

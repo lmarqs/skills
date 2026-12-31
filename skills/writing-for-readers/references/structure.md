@@ -73,7 +73,8 @@ opening holds only a scope line, when the reader would look here for something t
 elsewhere. Anything else that seems to belong is body.
 
 The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
-goes on knows what the sections will give, because the answer named their subjects. The answer
+goes on knows what the sections will give, because the answer named the subject they develop;
+it does not list them. The answer
 names what the subject does and leaves the thresholds, steps and exceptions to the sections: "each
 hold has a pickup date" in the answer, "seven days after the copy arrives" in the section. An
 opening that already gives the numbers leaves the first section to say them again. The answer
@@ -113,15 +114,20 @@ and overall topic".
 
 ## Headings
 
-A text gets headings when it is too long to take in at a glance: about a screen, or 250 words.
-A shorter one, such as a message, an email or a short page, is paragraphs and at most a list;
-headings there cost the reader more lines than they save. A kind of text with a shape its
+A text gets headings when it is too long to take in at a glance, about a screen or 250 words, or
+when readers come back to it for one of several things, as with a documentation page that says
+both how a feature behaves and how to use it. A message, an email or a short report is
+paragraphs and at most a list; headings there cost the reader more lines than they save. A kind of text with a shape its
 readers expect keeps it: a README gives the install command right after the opening, and a pull
 request description says what changed, why, and how it was tested.
 
 A heading is a promise about the text beneath it. The promise holds when:
 
-- **It is specific.** "Rollback restores the previous image" beats "Rollback".
+- **It is specific, and as long as its section can carry.** Over a section that develops one
+  claim across several paragraphs, the heading states the claim: "Rollback restores the previous
+  image" beats "Rollback". Over a section of two or three sentences, a statement heading says
+  everything and leaves the body to repeat it, so the heading names what the reader came for in a
+  few words: "When an appointment is cancelled", "Adding a patient".
 - **Its first words carry the topic.** NN/g: "Start headings and subheadings with the words
   carrying most information." Read a heading cut to its first two words; the topic survives.
 - **It works out of context.** NN/g: "Make sure the headline works out of context." A heading
@@ -189,14 +195,22 @@ To check:
 
 ## The closing
 
-A document read from top to bottom, such as an explanation, a report, a proposal or an
-announcement, has a closing as it has an opening. The
-opening leads the reader in and the closing leads them out, back to where they started: it says
-what the opening's answer now means for them, which the opening could not say before the body
-had made its case. It starts on its relation to the body, *so* or its like, as the opening
-marks its turns. In a short document the closing is one sentence and may share a paragraph with
-the opening; in a long one it is a section. Under headings it takes its own, since a closing left
-under the last section breaks that section's promise.
+A text that leads its reader to a decision or an action has a closing: a report, a proposal, an
+announcement, an explanation that argues a case. The opening leads the reader in and the closing
+leads them out, back to where they started: it says what the opening's answer now means for
+them, which the opening could not say before the body had made its case. It starts on its
+relation to the body, *so* or its like, as the opening marks its turns. In a short text the
+closing is one sentence and may share a paragraph with the opening; in a long one it is a
+section. Under headings it takes its own, since a closing left under the last section breaks
+that section's promise.
+
+A text that describes how a thing works or how to do a task has none: a feature page, a
+reference page, a how-to, a README. Its opening already gave the point, its readers come back to
+look one thing up, and its last section is its end. A closing there can only repeat the opening
+or lecture the reader.
+
+Test: write the closing, then strike every part the opening already says. If nothing is left,
+the text has no closing.
 
 A closing that repeats the answer is a summary, and the reader already has it. The page about
 holds opened on "each hold has a pickup date, and once that date passes, the copy goes to the
@@ -208,9 +222,8 @@ next member". Its closing, and a summary in its place:
 > In summary, holds have a pickup date, and uncollected copies go to the next member.
 
 A reply or a short text has no closing of its own. Its last sentence does the same work. A
-document its readers scan or enter midway, such as a reference page or a README, ends where its
-content ends, unless its kind defines a closing. A closing never holds what the reader needs
-sooner: a deadline, an install command or a warning stays where the reader meets it in time.
+closing never holds what the reader needs sooner: a deadline, an install command or a warning
+stays where the reader meets it in time.
 
 The last paragraph is the second place a scanning reader lands, and it is where the reader
 decides what to do. It states the decision, the action the reader takes next, or that

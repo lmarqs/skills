@@ -4,14 +4,14 @@ description: >-
   Holds any text a person or agent will read to reader-centered criteria, when writing it and
   when reviewing it. Declares the reader, what they already know, their question and the scope
   before the body; opens on the answer, or raises the question first when the reader lacks it;
-  connects each paragraph and section to the one before; closes a document on what follows for
-  the reader; makes every heading promise what its body delivers; keeps each fact in one place
-  so the text cannot contradict itself; resolves every pronoun and term; cuts what the reader
-  would not miss; leaves out what no source states; and builds examples that carry only their
-  point. Use it whenever someone writes, rewrites or reviews prose for others: a README, doc,
-  spec, design doc, runbook, how-to, PR description, announcement, status report or an agent's
-  answer. Triggers include "write the docs for X", "review this doc", "who is this for", or a
-  Markdown file with audience frontmatter. Skills and AGENTS.md need their own criteria.
+  connects each paragraph and section to the one before; closes a report or proposal on what
+  follows for the reader; makes every heading promise what its body delivers; keeps each fact in
+  one place so the text cannot contradict itself; resolves every pronoun and term; cuts what the
+  reader would not miss; leaves out what no source states; and builds examples that carry only
+  their point. Use it whenever someone writes, rewrites or reviews prose for others: a README,
+  doc, spec, design doc, runbook, how-to, PR description, announcement, status report or an
+  agent's answer. Triggers include "write the docs for X", "review this doc", "who is this for",
+  or a Markdown file with audience frontmatter. Skills and AGENTS.md need their own criteria.
 ---
 
 # Writing for readers
@@ -91,8 +91,8 @@ criteria and the sources behind each.
 | 1 | The reader and their prior knowledge are stated. | Point to the sentence or frontmatter field that names them. In a reply or a short text, the conversation or the channel names them; the text is pitched at that reader. | C1 |
 | 2 | The answer comes first. | Stop after the opening. The reader has the main point, and only the situation and the complication came before it. | C4 |
 | 3 | Scope is stated, and what is out of scope where the reader would look for it here. | Point to what the text covers. For each subject this reader would expect and not find, point to the line that says where it lives. A reply states scope only when it answers less than was asked, and then says what it left out. | C3 |
-| 4 | Each heading promises exactly what its body delivers. | Read the heading, then the first sentence under it. The sentence keeps the heading's promise and nothing in the body breaks it. | S2 |
-| 5 | Headings alone summarize the text, and a text short enough to take in at a glance has none. | Read only the headings, in order. They form a correct outline, and each has a body that adds to it. Under about 250 words, paragraphs and a list do the work. | S1 |
+| 4 | Each heading promises exactly what its body delivers. | Read the heading, then the first sentence under it. The sentence keeps the heading's promise without saying it again, and nothing in the body breaks it. | S2 |
+| 5 | Headings alone summarize the text, and a text taken in at a glance has none. | Read only the headings, in order. They form a correct outline, and each has a body that adds to it. A message, an email or a report under about 250 words has paragraphs and a list in their place; a page readers come back to keeps its headings. | S1 |
 | 6 | Each paragraph has one topic, stated in its first sentence. | Read only first sentences. The argument survives. | S4 |
 | 7 | Each fact lives in one place. | Search for each key claim. It appears once; other places link to it. A repeated topic word is not a repeated fact. | S5 |
 | 8 | No two sentences contradict each other. | For each entity, collect what the text says about it, middle sections included. The statements agree, and agree with what the reader was told earlier in the conversation unless the text names the correction. | S6 |
@@ -103,8 +103,8 @@ criteria and the sources behind each.
 | 13 | Every detail of an example serves its point. | Delete each clause of the example; if the lesson is unchanged, the clause goes. | E1 |
 | 14 | Every contrast is one the reader needed. | For each "X, not Y", name what the reader would otherwise do with Y and why it is wrong. If you cannot, the contrast implies a rule nobody stated. | E2 |
 | 15 | The text holds nothing the declared reader already knows. | For each paragraph, ask whether this reader has it already. If yes, it goes. | C5 |
-| 16 | The text ends on what the reader does next, and a document read from top to bottom does so in a closing that returns to its opening. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". In an explanation, report, proposal or announcement, read the opening and then the closing. The closing starts on *so* or its like and says what the opening's answer now means for the reader; one that only repeats the answer is a summary and fails, and so does one holding something the reader needed sooner. | S10 |
-| 17 | One writer addresses one reader in one register throughout. | Pick any two paragraphs. Both are pitched at the declared reader; neither explains to a novice what the other assumes of an expert. | C8 |
+| 16 | The text ends on what the reader does next, and one that leads to a decision or an action does so in a closing that returns to its opening. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". In a report, proposal, announcement or argued explanation, read the opening and then the closing. The closing starts on *so* or its like and says what the opening's answer now means for the reader. Strike what the opening already says: if nothing is left it is a summary and goes, as it does from a page that describes how a thing works. | S10 |
+| 17 | One writer addresses one reader in one register throughout. | Pick any two paragraphs. Both are pitched at the declared reader; neither explains to a novice what the other assumes of an expert. The reader is *you* only where they act or are acted on; a sentence about what a thing is leaves them out. | C8 |
 | 18 | The opening fits how the reader arrives, and hands over to the body. | A reader who asked the question, searched for it, or finds it in the title arrives with it: the opening is the answer. Otherwise label each sentence situation, complication, answer or scope line. All three steps are there and a sentence with no label goes; the complication starts on *but* or its like, the answer on *so* or its like. Either way, its last words are what the first sections take up. | S11 |
 | 19 | Every word, phrase and sentence is one the reader would miss, and none they need is gone. | Delete it. If the reader loses nothing, it goes. Then read what is left: if the reader has to rebuild something, it comes back. Criteria 13 and 15 are this test on an example and on a paragraph. | L11 |
 | 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. A conclusion that follows from stated facts is yours to draw, with the facts beside it. A fact you supplied is a question for the author and stays out of the text, flagged or not. When that leaves the reader's question open, the text says what is not settled and what settles it. | C9 |
@@ -119,8 +119,8 @@ criteria and the sources behind each.
    source. A purpose, number or reason no source states goes on a list of questions for the
    author, delivered beside the text. Then mark the one fact that makes the subject matter to
    the reader: what goes wrong, and for whom.
-3. Outline. For a text longer than a screen, write headings that are statements a reader
-   could stop at; the outline is done when the headings alone answer the reader's question. For
+3. Outline. For a text longer than a screen, or a page readers come back to, write headings
+   that are statements a reader could stop at, or short labels over sections of a few sentences; the outline is done when the headings alone answer the reader's question. For
    a shorter one, list the points in order, one per paragraph. Keep the shape readers of this
    kind of text expect.
 4. Write the opening from [`references/structure.md`](references/structure.md), "The opening".
@@ -132,9 +132,10 @@ criteria and the sources behind each.
    first sections are about.
 5. Draft each section from its heading: the first sentence keeps the heading's promise and
    starts from where the previous section ended, the rest supports it.
-6. End on what the reader does next. In a document read from top to bottom, write a closing
-   from [`references/structure.md`](references/structure.md), "The closing": what the opening's
-   answer now means for the reader, starting on *so*.
+6. End on what the reader does next. When the text leads to a decision or an action, write a
+   closing from [`references/structure.md`](references/structure.md), "The closing": what the
+   opening's answer now means for the reader, starting on *so*. A page that describes how a
+   thing works ends on its last section.
 7. Cut, then restore, by criterion 19. The draft usually needs the cut; a text already cut
    once usually needs the restore.
 8. Run the criteria table on the draft. Each failing row gets fixed before the next.
@@ -181,7 +182,7 @@ Read the one that matches the task. Each stands alone.
   one term per thing and when to shorten it, defining at first use, and removing second
   readings. Read it when a text is correct but hard to follow.
 - [`references/sentences.md`](references/sentences.md): sentences that read the way a person
-  talks: actors as subjects, actions as verbs, concrete words, cutting without leaving
+  talks: actors as subjects, actions as verbs, the person each sentence takes, concrete words, cutting without leaving
   gaps, hedges turned into conditions, no sentences about the document itself, and length
   flags. Read it to edit sentence by sentence.
 - [`references/examples.md`](references/examples.md): building examples that carry only their

@@ -49,7 +49,7 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | S7 | Conditions precede the instruction they govern. | Each "if/when/to" clause comes before its imperative. | Google; ASD-STE100 |
 | S8 | Enumerations are lists with parallel items. | Three or more parallel items sit in a list sharing grammar. | Strunk 15; NN/g |
 | S9 | Each section stands without memory of earlier ones. | Any definition a section depends on is linked from it. | NN/g comprehension |
-| S10 | The text ends on what the reader does next; a document read from top to bottom does so in a closing that returns to its opening. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
+| S10 | The text ends on what the reader does next; one that leads to a decision or an action does so in a closing that returns to its opening. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
 | S11 | The opening fits how the reader arrives, and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. A step longer than a sentence gives background this reader lacks. | Minto; Williams |
 
 ## Local criteria: coherence
@@ -78,6 +78,7 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | L15 | Sentence length within the flag. | Procedures 20 words; descriptive text 25. A longer sentence stays when it passes L8 and makes one point. | ASD-STE100; Strunk |
 | L16 | Reads aloud once, in order. | Each sentence is clear when it ends. | — |
 | L17 | A term is full where the reader arrives without context, shorter once it is in view. | Check its first mention in each unit, each heading, table cell, list item and link text: full. Read the rest of the unit aloud: a long term in every sentence is shortened. | Gordon et al. 1993, extended by this skill |
+| L18 | Each sentence takes the person its job calls for. | A sentence about what a thing is or does: third person, no *you*. An instruction or a consequence for the reader: second. The writer's own acts: first. One person inside a sentence. | Google style guide, second person for instructions; the rest is this skill's judgement |
 
 ## Local criteria: examples
 
