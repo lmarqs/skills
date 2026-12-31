@@ -1,5 +1,5 @@
 ---
-description: How to order a text so a reader gets the point without reading all of it: answer first, an opening that leads into the body, headings that summarize, one topic per paragraph, one place per fact, and an ending on the next step.
+description: How to order a text so a reader gets the point without reading all of it: answer first, an opening that leads into the body, headings that summarize, one topic per paragraph, one place per fact, and a closing that returns to the opening and ends on the next step.
 audience: Whoever organizes a text or reviews its shape with the writing-for-readers skill.
 ---
 
@@ -21,7 +21,7 @@ use the headings to know where they are.
 - One place per fact
 - Checking a long text for contradictions
 - Lists, conditions and steps
-- Ending on the next step
+- The closing
 
 ## Answer first, at every level
 
@@ -59,9 +59,16 @@ situation, complication, question and answer, with the question left unspoken:
    is bad.
 3. **Answer.** What the subject does about it, ending on the words the first sections take up.
 
-One sentence each, in one paragraph or three, joined by the relation between them: *but*, *so*.
-Three sentences are also the ceiling. A fourth is allowed only as a scope line, when the reader
-would look here for something that lives elsewhere. Anything else that seems to belong is body.
+The three steps are always there, and each turn is marked: the complication starts on *but*,
+*however* or their like, the answer on *so*. The writer who leaves the connective out because
+the turn seems obvious is the one who knows the subject.
+
+Length follows the text. One sentence for each step is the default, and a writer who goes past
+it says what background the reader lacked. A short text gives all three in one paragraph, which
+may hold the closing too; a long design document may give each step a paragraph. A style guide
+or a skill that defines a kind of page may fix the length for it. Beyond the three steps, the
+opening holds only a scope line, when the reader would look here for something that lives
+elsewhere. Anything else that seems to belong is body.
 
 The answer is also the **hand-over** to the body. A reader who stops there has the gist; one who
 goes on knows what the sections will give, because the answer named their subjects. The
@@ -169,7 +176,18 @@ To check:
   section links to it, since a scanning reader may arrive there first. The definition itself
   stays in one place.
 
-## Ending on the next step
+## The closing
+
+Every text has a closing, as it has an opening. The opening leads the reader in; the closing
+leads them out, back to where they started. It takes up the opening's answer, now that the body
+has supported it, and says what follows for the reader. It starts on its relation to the body,
+*so* or *then*, as the opening marks its turns. In a short text the closing is one sentence, and
+may share a paragraph with the opening; in a long one it is a section.
+
+The closing for the page about holds:
+
+> So a hold is a place in line with a date on it. A member who cannot come by the pickup date
+> places the hold again, and keeps nothing by waiting.
 
 The last paragraph is the second place a scanning reader lands, and it is where the reader
 decides what to do. It states the decision, the action the reader takes next, or that

@@ -34,7 +34,7 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | C6 | The document serves one kind of need. | Classify the document and each section as tutorial, how-to, reference or explanation; they match. | Diátaxis |
 | C7 | A proposal states a concrete problem before the solution. | Point to one specific story of the status quo failing. | Gopen & Swan |
 | C8 | One writer addresses one reader in one register throughout. | Core #17 | McNamara et al. 1996 |
-| C9 | Every purpose, number and reason comes from a source. | Core #20. A reviewer without the sources lists each one as a question. | — |
+| C9 | Every purpose, number and reason comes from a source. | Core #20. A reviewer without the sources lists each one as a question. One the writer flagged and left in the text still fails. | — |
 
 ## Structure criteria
 
@@ -49,8 +49,8 @@ the criteria table in [`SKILL.md`](../SKILL.md) and is stated only there.
 | S7 | Conditions precede the instruction they govern. | Each "if/when/to" clause comes before its imperative. | Google; ASD-STE100 |
 | S8 | Enumerations are lists with parallel items. | Three or more parallel items sit in a list sharing grammar. | Strunk 15; NN/g |
 | S9 | Each section stands without memory of earlier ones. | Any definition a section depends on is linked from it. | NN/g comprehension |
-| S10 | The text ends on what the reader does next. | Core #16. A link list or a summary of the text is not an ending. | Strunk 18, applied to the text; NN/g F-pattern |
-| S11 | The opening fits its shape and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. | Minto; Williams |
+| S10 | The text has a closing that returns to the opening and ends on what the reader does next. | Core #16. A link list or a summary of the text is not a closing. | Strunk 18, applied to the text; NN/g F-pattern |
+| S11 | The opening has its steps, each turn marked, and hands over to the body. | Core #18. A situation or complication the reader arrives with goes, leaving the answer. A step longer than a sentence gives background this reader lacks. | Minto; Williams |
 
 ## Local criteria: coherence
 

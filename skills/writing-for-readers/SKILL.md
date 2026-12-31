@@ -104,11 +104,11 @@ criteria and the sources behind each.
 | 13 | Every detail of an example serves its point. | Delete each clause of the example; if the lesson is unchanged, the clause goes. | E1 |
 | 14 | Every contrast is one the reader needed. | For each "X, not Y", name what the reader would otherwise do with Y and why it is wrong. If you cannot, the contrast implies a rule nobody stated. | E2 |
 | 15 | The text holds nothing the declared reader already knows. | For each paragraph, ask whether this reader has it already. If yes, it goes. | C5 |
-| 16 | The text ends on what the reader does next. | Read the last paragraph alone. It states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". | S10 |
+| 16 | The text has a closing: it returns to what the opening raised and ends on what the reader does next. | Read the opening, then the closing, and skip the body. The closing starts on its relation to the body, *so* or *then*, takes up the opening's answer and states a decision, an action, or that nothing changes; a reader who finishes it does not ask "and?". | S10 |
 | 17 | One writer addresses one reader in one register throughout. | Pick any two paragraphs. Both are pitched at the declared reader; neither explains to a novice what the other assumes of an expert. | C8 |
-| 18 | The opening is no longer than its shape, and hands over to the body. | When it raises the question, label each sentence situation, complication, answer or scope line; a sentence with no label, or a second one with the same label, goes. Its last words are what the first sections take up. | S11 |
+| 18 | The opening has its three steps, each turn marked, and hands over to the body. | When it raises the question, label each sentence situation, complication, answer or scope line; a sentence with no label goes. The complication starts on *but* or its like, the answer on *so* or its like. Its last words are what the first sections take up. | S11 |
 | 19 | Every word, phrase and sentence is one the reader would miss, and none they need is gone. | Delete it. If the reader loses nothing, it goes. Then read what is left: if the reader has to rebuild something, it comes back. | L11 |
-| 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. If you worked it out yourself, it is a question for the author. | C9 |
+| 20 | Every purpose, number and reason comes from a source. | Point to where the author, the code or a document states it. If you worked it out yourself, it is a question for the author and stays out of the text, flagged or not. | C9 |
 
 ## How to use this guide
 
@@ -124,8 +124,9 @@ criteria and the sources behind each.
    the headings alone answer the reader's question.
 4. Write the opening from [`references/structure.md`](references/structure.md), "The opening".
    When the reader arrives with the question, it is the answer. Otherwise it is situation,
-   complication, answer: one sentence each, built on the fact you marked. Those three sentences
-   are the ceiling as well as the shape. The opening is done when its last words name what the
+   complication, answer, built on the fact you marked, with a connective at each turn. One
+   sentence each is the default; a text whose reader lacks more background takes more, and a
+   short one gives all three in a paragraph. The opening is done when its last words name what the
    first sections are about.
 5. Draft each section from its heading: the first sentence keeps the heading's promise and
    starts from where the previous section ended, the rest supports it.
@@ -166,7 +167,7 @@ Read the one that matches the task. Each stands alone.
   documentation and why mixing them fails. Read it before writing anything new, or when a
   review's first question is "who is this for".
 - [`references/structure.md`](references/structure.md): answer-first ordering, the shape
-  and ceiling of the opening with a worked example, headings that summarize, one topic per
+  and length of the opening and the closing, each with an example, headings that summarize, one topic per
   paragraph, one place per fact, and how to check a long text for contradictions. Read it to
   write an opening, organize a text or review its shape.
 - [`references/coherence.md`](references/coherence.md): the operations that make sentences,
