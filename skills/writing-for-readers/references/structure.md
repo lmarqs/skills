@@ -47,9 +47,12 @@ The opening is everything between the title and the first section heading. There
 learns what the subject is and why it matters to them, and decides whether to go on.
 
 Every text has an opening, and how the reader arrives decides what it holds. A reader who
-arrives with the question gets the answer in the first sentence: they asked it, searched for it,
-or the title states it, as with a how-to, a reply or a status report. A reader who does not yet
-have the question, as with a page explaining a feature, needs it raised first. For them, use the
+arrives with the question gets the answer in the first sentence. They have the question when
+they asked it or searched for it, or when the kind of text carries it: a reply, a how-to, a
+status report ("are we on track?"), an announcement or a release note ("what changes for me, and
+what must I do?"), a bug report ("what is broken, and how badly?"). A reader lacks the question
+when the text explains something they did not know needed explaining: a page about a feature, a
+proposal, a design document. That reader needs it raised first. For them, use the
 shape Minto teaches as situation, complication, question and answer, with the question left
 unspoken:
 
@@ -77,7 +80,9 @@ goes on knows what the sections will give, because the answer named the subject 
 it does not list them. The answer
 names what the subject does and leaves the thresholds, steps and exceptions to the sections: "each
 hold has a pickup date" in the answer, "seven days after the copy arrives" in the section. An
-opening that already gives the numbers leaves the first section to say them again. The answer
+opening that already gives the numbers leaves the first section to say them again. That holds
+for a text with sections. In one without, there is no second depth: the opening gives the dates
+and the deadline the reader acts on, and nothing later says them again. The answer
 speaks about the subject and leaves the page unmentioned ([`sentences.md`](sentences.md),
 "Sentences about the document").
 
@@ -117,7 +122,8 @@ and overall topic".
 A text gets headings when it is too long to take in at a glance, about a screen or 250 words, or
 when readers come back to it for one of several things, as with a documentation page that says
 both how a feature behaves and how to use it. A message, an email or a short report is
-paragraphs and at most a list; headings there cost the reader more lines than they save. A kind of text with a shape its
+paragraphs and at most a list; headings there cost the reader more lines than they save. A bold label at the start of a paragraph or a
+list item is a label, and is fine there. A kind of text with a shape its
 readers expect keeps it: a README gives the install command right after the opening, and a pull
 request description says what changed, why, and how it was tested.
 
@@ -195,34 +201,33 @@ To check:
 
 ## The closing
 
-A text that leads its reader to a decision or an action has a closing: a report, a proposal, an
-announcement, an explanation that argues a case. The opening leads the reader in and the closing
+A text with sections that leads its reader to a decision or an action has a closing: a report, a
+proposal, an explanation that argues a case. The opening leads the reader in and the closing
 leads them out, back to where they started: it says what the opening's answer now means for
 them, which the opening could not say before the body had made its case. It starts on its
-relation to the body, *so* or its like, as the opening marks its turns. In a short text the
-closing is one sentence and may share a paragraph with the opening; in a long one it is a
-section. Under headings it takes its own, since a closing left under the last section breaks
-that section's promise.
+relation to the body, *so* or its like, as the opening marks its turns, and it takes its own
+heading, since a closing left under the last section breaks that section's promise.
 
-A text that describes how a thing works or how to do a task has none: a feature page, a
-reference page, a how-to, a README. Its opening already gave the point, its readers come back to
-look one thing up, and its last section is its end. A closing there can only repeat the opening
-or lecture the reader.
+A closing that repeats the answer is a summary, and the reader already has it. A proposal opened
+on "each hold should get a pickup date, after which the copy goes to the next member". Its
+closing, and a summary in its place:
+
+> So the decision is how long the pickup window is. Seven days frees copies sooner; fourteen
+> loses fewer members who meant to come.
+
+> In summary, holds would get a pickup date, and uncollected copies would go to the next member.
 
 Test: write the closing, then strike every part the opening already says. If nothing is left,
 the text has no closing.
 
-A closing that repeats the answer is a summary, and the reader already has it. The page about
-holds opened on "each hold has a pickup date, and once that date passes, the copy goes to the
-next member". Its closing, and a summary in its place:
+Two kinds of text have none. A text that describes how a thing works or how to do a task (a
+feature page, a reference page, a how-to, a README) ends on its last section: its opening
+already gave the point, its readers come back to look one thing up, and a closing there can only
+repeat the opening or lecture the reader. A text without sections (a reply, a message, an email,
+a short announcement or note) lets its last sentence do the work; a second "so" a few lines
+after the opening's reads as a formula.
 
-> So a member who wants the book collects it by the pickup date. One who misses the date places
-> a new hold, at the end of the line.
-
-> In summary, holds have a pickup date, and uncollected copies go to the next member.
-
-A reply or a short text has no closing of its own. Its last sentence does the same work. A
-closing never holds what the reader needs sooner: a deadline, an install command or a warning
+A closing never holds what the reader needs sooner: a deadline, an install command or a warning
 stays where the reader meets it in time.
 
 The last paragraph is the second place a scanning reader lands, and it is where the reader
