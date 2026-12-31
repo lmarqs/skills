@@ -1,0 +1,3 @@
+Incident summary, April 3
+
+At 09:12 UTC an alert fired for elevated 5xx on the gateway. On-call acknowledged at 09:15. Initial investigation focused on the gateway pods, which were restarted at 09:24 with no improvement. At 09:41 it was identified that the root cause was an expired TLS certificate on the internal auth service, which had not been included in the automated renewal because it was created manually in 2022. The certificate was renewed at 09:58 and service recovered at 10:03. During the incident, logins failed for all users. Users who were already logged in were not affected. Approximately 8,400 login attempts failed. No data was lost. The certificate has been added to automated renewal and an audit of manually created certificates is under way, due April 17.
