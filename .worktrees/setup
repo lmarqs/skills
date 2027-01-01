@@ -3,3 +3,4 @@ set -eu
 
 mise trust --quiet mise.toml
 mise install
+mise run python:setup

@@ -74,8 +74,8 @@ A run counts only if its transcript shows the skill was read (`skill_loaded`).
 Records are lines of JSON, appended and never edited. `load.py` rebuilds a DuckDB database from them:
 
 ```sh
-pip install duckdb==2.0.1
-python3 benchmark/load.py bench.duckdb
+mise run python:setup
+mise exec -- python3 benchmark/load.py bench.duckdb
 ```
 
 To explore a round, query that file from Python, where `.df()` returns a dataframe if pandas is installed, or with the

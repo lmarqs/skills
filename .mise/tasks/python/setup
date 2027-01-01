@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Install the Python packages in requirements.txt into .venv"
+set -euo pipefail
+
+uv pip install --quiet -r "$MISE_PROJECT_ROOT/requirements.txt"

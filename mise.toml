@@ -1,2 +1,7 @@
 [tools]
+python = "3.12"
+uv = "0.14"
 "github:lmarqs/the-cook" = "17.0.0"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
