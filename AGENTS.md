@@ -26,8 +26,8 @@ for the agent layout.
   4. When `AGENTS.md`, `.agents/` or `.gitignore` changed: run the layout check from the personally installed
      `agents-layout` skill at the repository root, then `cook check`.
   5. When `.claude-plugin/` or a skill directory changed: `claude plugin validate .`, which CI also runs.
-  6. When `skills/docs-layout` or its workspace changed: `mise run python:check`. The reasons behind that skill are in `workspaces/docs-layout/principles.md`; change a
-     principle there first.
+  6. When `skills/docs-layout` or its workspace changed: `mise run python:check`. The reasons behind that skill are in
+     `workspaces/docs-layout/principles.md`; change a principle there first.
 
 ## Boundaries
 
