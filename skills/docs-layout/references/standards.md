@@ -8,7 +8,8 @@ enforce leaves the page, its reason moving to a comment beside the check.
 
 What makes a good standard:
 
-- It is named after the sort of artifact, as `log-records.md`.
+- It is named after what the person is writing, as `log-records.md`, `migrations.md` or `pull-requests.md`, and never
+  after a quality or a tool, as `security.md` or `typescript.md`.
 - By default it opens with what it covers and what goes wrong without it.
 - Each practice carries its reason, so a reader applies its intent to a case its words leave open.
 - What must not vary is unmistakable, as the BCP 14 keywords MUST, SHOULD and MAY make it.
