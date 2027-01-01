@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Run the Python tests CI runs: docs-layout and the benchmark"
+#MISE depends=["python:setup"]
+set -euo pipefail
+
+cd "$MISE_PROJECT_ROOT"
+python3 -m unittest discover -s workspaces/docs-layout
+python3 -m unittest discover -s benchmark

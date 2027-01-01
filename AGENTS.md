@@ -3,16 +3,18 @@
 A sharable collection of agent skills. Only `skills/**` ships to consumers; the [README](README.md) lists the
 skills and installation command.
 
-Stack: Markdown skills; Python 3 with PyYAML for the packaging scripts; Cook 17.0.0, pinned in `mise.toml`,
+Stack: Markdown skills; Python 3 in the `.venv` mise creates; Cook 17.0.0, pinned in `mise.toml`,
 for the agent layout.
 
 ## Quick reference
 
-- Install or add a dependency: `mise install`; `pip install pyyaml` (unverified); add a tool with
-  `mise use <tool>@<version>`
+- Install: `mise install`, then `mise run python:setup`. Add a tool with `mise use <tool>@<version>`, and a Python
+  package in `requirements.txt`.
+- Python tests: `mise run python:check`, which CI also runs. Start other Python commands with `mise exec --`.
 - Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `agents-md-optimizer`
   excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
+- Benchmark: [`benchmark/README.md`](benchmark/README.md) is its design.
 - Run, lint, format, generate code, local services: none
 - Quick check: run `python3 .github/scripts/quick_validate.py skills/<name>` for each touched
   skill before moving on.
@@ -24,9 +26,8 @@ for the agent layout.
   4. When `AGENTS.md`, `.agents/` or `.gitignore` changed: run the layout check from the personally installed
      `agents-layout` skill at the repository root, then `cook check`.
   5. When `.claude-plugin/` or a skill directory changed: `claude plugin validate .`, which CI also runs.
-  6. When `skills/docs-layout` or its workspace changed: `python3 -m unittest discover -s workspaces/docs-layout`,
-     which CI also runs. The reasons behind that skill are in `workspaces/docs-layout/principles.md`; change a
-     principle there first.
+  6. When `skills/docs-layout` or its workspace changed: `mise run python:check`. The reasons behind that skill are in
+     `workspaces/docs-layout/principles.md`; change a principle there first.
 
 ## Boundaries
 

@@ -3,9 +3,25 @@ name: Package skills
 on:
   push:
     branches: [main]
-    paths: [skills/**, workspaces/docs-layout/**, .github/scripts/**, .github/workflows/package-skills.yml]
+    paths:
+      - skills/**
+      - workspaces/docs-layout/**
+      - benchmark/**
+      - mise.toml
+      - requirements.txt
+      - .mise/**
+      - .github/scripts/**
+      - .github/workflows/package-skills.yml
   pull_request:
-    paths: [skills/**, workspaces/docs-layout/**, .github/scripts/**, .github/workflows/package-skills.yml]
+    paths:
+      - skills/**
+      - workspaces/docs-layout/**
+      - benchmark/**
+      - mise.toml
+      - requirements.txt
+      - .mise/**
+      - .github/scripts/**
+      - .github/workflows/package-skills.yml
   workflow_dispatch:
 
 concurrency:
@@ -20,12 +36,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: jdx/mise-action@v4
         with:
-          python-version: "3.12"
-      - run: pip install pyyaml
-      - run: python3 -m unittest discover -s workspaces/docs-layout
-      - run: .github/scripts/package-skills.sh dist
+          install_args: python uv
+      - run: mise run python:check
+      - run: mise exec -- .github/scripts/package-skills.sh dist
       - uses: actions/upload-artifact@v4
         with:
           name: skills
