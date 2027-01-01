@@ -3,9 +3,9 @@ name: Package skills
 on:
   push:
     branches: [main]
-    paths: [skills/**, workspaces/docs-layout/**, .github/scripts/**, .github/workflows/package-skills.yml]
+    paths: [skills/**, workspaces/docs-layout/**, benchmark/**, .github/scripts/**, .github/workflows/package-skills.yml]
   pull_request:
-    paths: [skills/**, workspaces/docs-layout/**, .github/scripts/**, .github/workflows/package-skills.yml]
+    paths: [skills/**, workspaces/docs-layout/**, benchmark/**, .github/scripts/**, .github/workflows/package-skills.yml]
   workflow_dispatch:
 
 concurrency:
@@ -25,6 +25,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python3 -m unittest discover -s workspaces/docs-layout
+      - run: python3 -m unittest discover -s benchmark
       - run: .github/scripts/package-skills.sh dist
       - uses: actions/upload-artifact@v4
         with:

@@ -13,6 +13,8 @@ for the agent layout.
 - Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `scaffold` and
   `agents-md-optimizer` excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
+- Benchmark: [`benchmark/README.md`](benchmark/README.md) is its design; `python3 -m unittest discover -s benchmark`
+  tests the database and its loader.
 - Run, lint, format, generate code, local services: none
 - Quick check: run `python3 .github/scripts/quick_validate.py skills/<name>` for each touched
   skill before moving on.
