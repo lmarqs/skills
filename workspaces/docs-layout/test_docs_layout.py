@@ -8,6 +8,8 @@ SKILL = HERE.parents[1] / "skills" / "docs-layout"
 REFERENCES = SKILL / "references"
 KINDS = ["adr", "api", "architecture", "features", "observability", "philosophy", "runbooks", "standards"]
 OTHERS = ["adopt", "glossary", "map", "tree"]
+# Words an agent reads for one task. principles.md says what to do on reaching it.
+READING_BUDGET = 2500
 
 
 def read(path):
@@ -82,7 +84,8 @@ class DocsLayout(unittest.TestCase):
                 self.assertNotRegex(text, r"(?m)^- (Gives|Names|Lists|Describes|Shows), in `[A-Z]")
         self.assertIn("## Entry points\n\n- ", read(REFERENCES / "features.md"))
         self.assert_holds("map.md", read(REFERENCES / "map.md"), [
-            "**opening**", "one owner", "## Front matter", "## Misfilings", "## A new kind", "what happened"])
+            "**opening**", "one owner", "## Front matter", "## Misfilings", "## A new kind", "what happened",
+            "Its language, headings and order are the team's."])
 
     def test_examples_open_with_distinct_front_matter(self):
         verbs = []
@@ -110,12 +113,15 @@ class DocsLayout(unittest.TestCase):
         changes = ["Join", "Split", "Group", "Move", "Add", "Retire"]
         self.assert_holds("tree.md", text, [f"| {change} |" for change in changes])
 
-    def test_word_budgets(self):
-        # tree.md is read only for its own command, so it has a budget of its own.
-        tree = REFERENCES / "tree.md"
-        rest = [SKILL / "SKILL.md", *(file for file in REFERENCES.glob("*.md") if file != tree)]
-        self.assertLess(sum(words(file) for file in rest), 3600)
-        self.assertLess(words(tree), 560)
+    def test_one_task_stays_within_its_reading_budget(self):
+        always = words(SKILL / "SKILL.md")
+        page = words(REFERENCES / "map.md") + words(REFERENCES / "glossary.md")
+        page += max(words(REFERENCES / f"{kind}.md") for kind in KINDS)
+        advice = ("remove a rule that no longer earns its place, or raise the budget with a trial where the longer text "
+                  "does better; do not squeeze tried sentences")
+        for task, loaded in [("a page", page), ("a tree review", words(REFERENCES / "tree.md"))]:
+            with self.subTest(task=task):
+                self.assertLess(always + loaded, READING_BUDGET, advice)
 
 
 if __name__ == "__main__":
