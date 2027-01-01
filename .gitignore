@@ -21,6 +21,9 @@ skills/*-workspace/
 # generated eval-viewer artifact (transient; regenerated from benchmark + outputs)
 workspaces/**/review.html
 
+# website built from the recorded runs
+/_site/
+
 # baseline skill copy for eval runs (materialized on demand from git history)
 workspaces/*/skill-snapshot/
 # cook:begin io.github.lmarqs.cookbook:git#worktrees/worktrees

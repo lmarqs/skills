@@ -1,0 +1,7 @@
+{
+  "intro": "Each case is a draft written to fail its reader in an ordinary way: the point buried, the context missing, or the reader's question left open. The worker rewrites it for the reader named above the draft.",
+  "input_label": "Draft",
+  "output_label": "Rewrite",
+  "task": "Rewrite the draft for its reader{skill_clause}. Keep the draft's language, its kind (a chat message stays a chat message, an email keeps a subject line) and its facts. The draft and the context are your only sources, and the draft's author cannot be asked anything. Reply with the text the reader would receive and nothing else.",
+  "skill_clause": ", by the skill's \"To write a text\" procedure; you cannot dispatch a second reader, so skip that step"
+}

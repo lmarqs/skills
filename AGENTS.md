@@ -13,6 +13,9 @@ for the agent layout.
 - Build: `.github/scripts/package-skills.sh [dir]` writes one claude.ai upload zip per skill, `scaffold` and
   `agents-md-optimizer` excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
+- Website: `.github/scripts/showcase_record.py <skill>` runs each case in `workspaces/<skill>/showcase/cases/` three
+  times in isolated workers and writes `showcase/runs/`; `.github/scripts/showcase_build.py _site` builds the site
+  from the records, and CI publishes it with GitHub Pages on `main`.
 - Run, lint, format, generate code, local services: none
 - Quick check: run `python3 .github/scripts/quick_validate.py skills/<name>` for each touched
   skill before moving on.
