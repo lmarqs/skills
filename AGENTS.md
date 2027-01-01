@@ -14,7 +14,7 @@ for the agent layout.
   `agents-md-optimizer` excluded;
   CI runs it on pull requests and publishes the zips to the `skills-latest` release on `main`.
 - Benchmark: [`benchmark/README.md`](benchmark/README.md) is its design; `python3 -m unittest discover -s benchmark`
-  tests the database and its loader.
+  tests the database and its loader, and needs `pip install duckdb==2.0.1`.
 - Run, lint, format, generate code, local services: none
 - Quick check: run `python3 .github/scripts/quick_validate.py skills/<name>` for each touched
   skill before moving on.

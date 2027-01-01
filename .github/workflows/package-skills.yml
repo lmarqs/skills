@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml duckdb==2.0.1
       - run: python3 -m unittest discover -s workspaces/docs-layout
       - run: python3 -m unittest discover -s benchmark
       - run: .github/scripts/package-skills.sh dist

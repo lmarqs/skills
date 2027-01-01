@@ -74,12 +74,16 @@ A run counts only if its transcript shows the skill was read (`skill_loaded`).
 
 ## Records
 
-Records are lines of JSON, appended and never edited. `load.py` rebuilds a SQLite database from them:
+Records are lines of JSON, appended and never edited. `load.py` rebuilds a DuckDB database from them:
 
 ```sh
-python3 benchmark/load.py bench.sqlite "$BENCH_DATA"                       # everything, private
-python3 benchmark/load.py --public site.sqlite benchmark "$BENCH_DATA"     # what the website may show
+pip install duckdb==2.0.1
+python3 benchmark/load.py bench.duckdb "$BENCH_DATA"                       # everything, private
+python3 benchmark/load.py --public site.duckdb benchmark "$BENCH_DATA"     # what the website may show
 ```
+
+To explore a round, query that file from Python, where `.df()` returns a dataframe if pandas is installed, or with the
+`duckdb` command.
 
 | Table or view | Answers |
 | --- | --- |
