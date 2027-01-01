@@ -3,11 +3,9 @@
 CREATE TABLE cases (
   id TEXT PRIMARY KEY,            -- <skill>/<case>
   skill TEXT NOT NULL,
-  title TEXT NOT NULL,            -- readable by anyone, also for a private case
+  title TEXT NOT NULL,
   kind TEXT NOT NULL,             -- what varies inside a skill: runbook, rename column, N+1
-  trap TEXT NOT NULL,             -- what makes the case hard, in one public sentence
-  origin TEXT NOT NULL CHECK (origin IN ('real', 'invented')),
-  visibility TEXT NOT NULL CHECK (visibility IN ('full', 'numbers')),
+  trap TEXT NOT NULL,             -- what makes the case hard, in one sentence
   input_sha TEXT NOT NULL         -- hash of the frozen input; runs on another input do not compare
 );
 
@@ -16,7 +14,7 @@ CREATE TABLE criteria (
   id TEXT NOT NULL,
   kind TEXT NOT NULL CHECK (kind IN ('must', 'must_not', 'keep')),
   check_by TEXT NOT NULL CHECK (check_by IN ('script', 'judge')),
-  text TEXT,                      -- null in the public copy of a private case
+  text TEXT NOT NULL,
   PRIMARY KEY (case_id, id)
 );
 
@@ -46,10 +44,10 @@ CREATE TABLE runs (
   output_tokens BIGINT,
   usd DOUBLE,                     -- null when unknown, never 0
   usd_estimated BOOLEAN NOT NULL, -- true when computed from tokens and a price table
-  output TEXT,                    -- null in the public copy of a private case
+  output TEXT,                    -- null when the run did not finish
   UNIQUE (round, case_id, harness, arm, attempt),
   CHECK ((arm = 'control') = (skill_sha IS NULL)),
-  CHECK (outcome <> 'done' OR usd IS NOT NULL)
+  CHECK (outcome <> 'done' OR (usd IS NOT NULL AND output IS NOT NULL))
 );
 
 CREATE TABLE tool_calls (
