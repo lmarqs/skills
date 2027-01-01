@@ -1,0 +1,3 @@
+2026-11-16T09:12:04Z INFO  closure.created closure=318 starts_on=2026-12-19 ends_on=2027-01-06
+2026-11-16T09:12:34Z ERROR could not block the slots of closure 318
+psycopg.errors.QueryCanceled: canceling statement due to statement timeout
