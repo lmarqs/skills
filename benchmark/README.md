@@ -4,8 +4,8 @@ An agent skill is worth installing only if the agent does better with it than wi
 the extra tokens. This benchmark measures both for every skill in `skills/`. Its records feed the website, where a
 visitor sees the same task done without the skill and with it.
 
-The database and its checks exist ([`schema.sql`](schema.sql), [`load.py`](load.py)). The runner, the cases and the
-website are described here and not built yet.
+The runner ([`run.py`](run.py)) and the database ([`schema.sql`](schema.sql), [`load.py`](load.py)) exist. The judges and
+the website are described here and not built yet.
 
 ## What runs
 
@@ -28,7 +28,7 @@ A case is a folder, `cases/<skill>/<case>/`:
 
 | File | Holds |
 | --- | --- |
-| `case.json` | Title, kind, the trap it sets, input hash, criteria |
+| `case.json` | Title, kind, the trap it sets, criteria |
 | `prompt.md` | The task, as a person would ask it. Both arms get it |
 | `input/` | The files the agent starts with |
 
@@ -69,6 +69,14 @@ arms, so they do not explain a difference, and each CLI's list is recorded.
 
 A run counts only if its transcript shows the skill was read (`skill_loaded`).
 
+```sh
+mise exec -- python3 benchmark/run.py build   # the image, with both CLIs pinned
+mise exec -- python3 benchmark/run.py check   # starts both CLIs with and without a skill; calls no model
+```
+
+`check` fails when a container sees another skill, a file of this machine, or any host but Bedrock. Run it after
+changing a CLI version, the image or how a container starts.
+
 ## Records
 
 Records are lines of JSON, appended and never edited. `load.py` rebuilds a DuckDB database from them:
@@ -108,6 +116,15 @@ the owner's verdict replaces the judges', and the website shows how often the ju
 Every round has a limit in dollars, approved before it starts. The runner reserves the cost of a run before starting
 it, stops when the next reservation would pass the limit, and keeps the reservation when a cost is unknown. A dry run
 prints the plan and its estimate and calls no model.
+
+```sh
+mise exec -- python3 benchmark/run.py <round> --budget 50 --case 'sql-*' --dry-run
+BENCH_AWS_PROFILE=<profile> mise exec -- python3 benchmark/run.py <round> --budget 50
+```
+
+The profile should be able to invoke the two models and do nothing else, because the agents can read its keys. Claude
+Code stops a run at its reserve. Codex has no such switch, so a run can pass its reserve before the time limit ends it.
+When AWS refuses a request, the round stops and that run is not recorded. Starting the same round again continues it.
 
 Rounds grow in steps, and each one is read before the next:
 

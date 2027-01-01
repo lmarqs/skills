@@ -44,7 +44,8 @@ CREATE TABLE runs (
   output_tokens BIGINT,
   usd DOUBLE,                     -- null when unknown, never 0
   usd_estimated BOOLEAN NOT NULL, -- true when computed from tokens and a price table
-  output TEXT,                    -- null when the run did not finish
+  output TEXT,                    -- the reply; null when the run did not finish
+  changes TEXT,                   -- what the agent did to the case's files, as a diff
   UNIQUE (round, case_id, harness, arm, attempt),
   CHECK ((arm = 'control') = (skill_sha IS NULL)),
   CHECK (outcome <> 'done' OR (usd IS NOT NULL AND output IS NOT NULL))

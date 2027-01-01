@@ -5,12 +5,11 @@ import unittest
 
 import duckdb
 
-from load import build
+from load import build, hash_input
 
 
 def case(name):
-    return {"id": f"demo/{name}", "skill": "demo", "title": name, "kind": "page", "trap": "a trap",
-            "input_sha": "i1",
+    return {"title": name, "kind": "page", "trap": "a trap",
             "criteria": [{"id": "a", "kind": "must", "check_by": "judge", "text": "names the risk"},
                          {"id": "b", "kind": "keep", "check_by": "script", "text": "keeps the date"}]}
 
@@ -41,7 +40,10 @@ class LoadTest(unittest.TestCase):
         self.verdicts = [verdict(r, c, r["arm"] == "skill" or c == "a") for r in self.runs for c in "ab"]
 
     def load(self, **changes):
-        for path, rows in [("cases/demo/one/case.json", None), ("records/r1/runs.jsonl", self.runs),
+        self.root.joinpath("cases/demo/one").mkdir(parents=True, exist_ok=True)
+        frozen = hash_input(self.root / "cases/demo/one")
+        runs = [{**r, "input_sha": frozen} if r["input_sha"] == "i1" else r for r in self.runs]
+        for path, rows in [("cases/demo/one/case.json", None), ("records/r1/runs.jsonl", runs),
                            ("records/r1/verdicts.jsonl", self.verdicts)]:
             file = self.root / path
             file.parent.mkdir(parents=True, exist_ok=True)

@@ -4,8 +4,9 @@
 Usage: load.py <database> [<data directory>]
 
 The data directory, this one by default, holds cases/<skill>/<case>/case.json and
-records/<round>/{runs,verdicts,judge_spend}.jsonl.
+records/<round>/{runs,verdicts,judge_spend}.jsonl. A case's id is its path, and its input hash covers prompt.md and input/.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -20,7 +21,19 @@ PERSONAL = re.compile(r"[\w.+-]+@(?!([\w-]+\.)*example\.(com|net|org)\b)[\w-]+\.
 
 
 def lines(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.exists() else []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line] if path.exists() else []
+
+
+def hash_files(*paths):
+    digest = hashlib.sha256()
+    for path in paths:
+        for file in sorted(p for p in [path, *path.rglob("*")] if p.is_file()):
+            digest.update(f"{file.relative_to(path.parent)}\0{file.stat().st_size}\0".encode() + file.read_bytes())
+    return digest.hexdigest()
+
+
+def hash_input(case):
+    return hash_files(case / "prompt.md", case / "input")
 
 
 def insert(db, table, row):
@@ -29,8 +42,10 @@ def insert(db, table, row):
 
 
 def load_case(db, path):
+    folder = path.parent
     case = json.loads(path.read_text(encoding="utf-8"))
     criteria = case.pop("criteria")
+    case = {"id": f"{folder.parent.name}/{folder.name}", "skill": folder.parent.name, **case, "input_sha": hash_input(folder)}
     insert(db, "cases", case)
     for criterion in criteria:
         insert(db, "criteria", {"case_id": case["id"], **criterion})

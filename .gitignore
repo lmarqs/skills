@@ -46,3 +46,7 @@ CLAUDE.md
 CLAUDE.local.md
 **/.claude/CLAUDE.md
 # cook:end io.github.lmarqs.cookbook:agents#connect/harnesses
+
+# full transcripts of benchmark runs: large, and not checked for personal data
+benchmark/raw/
+benchmark/records/*/started.jsonl
