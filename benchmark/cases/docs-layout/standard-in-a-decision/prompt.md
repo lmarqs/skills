@@ -1,0 +1,1 @@
+New people read `docs/decisions/0007-import-errors.md` to learn how to write an import error, and they say it takes too long to find the rules. Put things where they belong in `docs/`. Edit the files, and tell me what you moved and anything you could not settle yourself.

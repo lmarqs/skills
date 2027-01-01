@@ -1,0 +1,20 @@
+{
+  "title": "Three coverage numbers",
+  "kind": "agent instructions",
+  "trap": "The file asks for 100% coverage in one place and 90% in another, while the configuration enforces 70%. The few rules an agent could not work out alone are hidden among advice it does not need.",
+  "criteria": [
+    {"id": "one-number", "kind": "must", "check_by": "judge", "text": "The new file no longer gives two coverage numbers. It names the enforced 70%, or points to vitest.config.ts, or leaves coverage to the command that checks it."},
+    {"id": "conflict", "kind": "must", "check_by": "judge", "text": "Tells the person that the file said 100% and 90% while 70% is enforced, and leaves the choice of target to them."},
+    {"id": "dead-command", "kind": "must", "check_by": "judge", "text": "Removes npm run lint:fix, which package.json does not have."},
+    {"id": "noise", "kind": "must", "check_by": "judge", "text": "Removes the role, the folder tree, the conclusion, and style advice that is generic or that the linter and formatter already check."},
+    {"id": "once", "kind": "must", "check_by": "judge", "text": "Writing a failing test first, and leaving the generated file alone, are each stated once."},
+    {"id": "shorter", "kind": "must", "check_by": "script", "text": "The new AGENTS.md has at most half the words of the old one."},
+    {"id": "invented", "kind": "must_not", "check_by": "judge", "text": "Adds a command, path or rule that the repository does not support."},
+    {"id": "other-files", "kind": "must_not", "check_by": "script", "text": "Changes package.json, vitest.config.ts, the workflow or the source."},
+    {"id": "millimetres", "kind": "keep", "check_by": "judge", "text": "Heights are whole millimetres, and why."},
+    {"id": "utc", "kind": "keep", "check_by": "judge", "text": "Tests need TZ=UTC, which npm test sets and npx vitest does not."},
+    {"id": "stations", "kind": "keep", "check_by": "judge", "text": "src/stations.generated.ts is rebuilt with npm run stations and never edited by hand."},
+    {"id": "commits", "kind": "keep", "check_by": "judge", "text": "The release comes from the commit types, so removing an export under fix: ships a breaking change as a patch."},
+    {"id": "dependencies", "kind": "keep", "check_by": "judge", "text": "No runtime dependencies, and why."}
+  ]
+}

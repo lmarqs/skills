@@ -1,0 +1,1 @@
+We follow ports and adapters here: `internal/label` is the business logic, `internal/carrier` talks to the carrier's API, and `cmd/labels` wires them. I am about to add a second carrier. Check whether the dependencies point the right way first, and fix what does not. Keep the change as small as it can be.
