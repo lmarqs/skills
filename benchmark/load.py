@@ -101,5 +101,5 @@ if __name__ == "__main__":
     arguments = [a for a in sys.argv[1:] if a != "--public"]
     if len(arguments) < 2:
         sys.exit(__doc__)
-    for row in build(arguments[0], arguments[1:], "--public" in sys.argv).execute("SELECT * FROM skill_effect").fetchall():
+    for row in build(arguments[0], arguments[1:], "--public" in sys.argv).execute("SELECT * FROM skill_effect ORDER BY ALL").fetchall():
         print(row)

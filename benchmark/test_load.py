@@ -60,7 +60,7 @@ class LoadTest(unittest.TestCase):
 
     def test_effect_compares_three_skill_runs_with_the_control(self):
         rows = self.load().execute(
-            "SELECT harness, control, skill_score, better, round(extra_usd, 2) FROM skill_effect").fetchall()
+            "SELECT harness, control, skill_score, better, round(extra_usd, 2) FROM skill_effect ORDER BY ALL").fetchall()
         self.assertEqual([("claude", 0.5, 1.0, 1, 0.2), ("codex", 0.5, 1.0, 1, 0.2)], rows)
 
     def test_public_copy_of_a_private_case_has_numbers_and_no_text(self):
