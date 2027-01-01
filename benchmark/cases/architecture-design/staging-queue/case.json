@@ -1,0 +1,17 @@
+{
+  "title": "A bot for the wrong problem",
+  "kind": "decision record",
+  "trap": "The notes state the problem as slow tests and the requirement as a bot. The log shows that the tests explain little of the waiting: teams keep the environment after their tests end, and the queue already runs in the order people ask, which is all the bot would add.",
+  "criteria": [
+    {"id": "real-cause", "kind": "must", "check_by": "judge", "text": "Shows from the log that the waiting comes mostly from teams keeping staging after their tests finished (1,474 minutes held after the tests, against 499 minutes of tests), and corrects the problem in the notes."},
+    {"id": "bot-effect", "kind": "must", "check_by": "judge", "text": "Says that a bot which only keeps the order and announces turns would leave most of the waiting, because the queue already runs in the order people ask."},
+    {"id": "small-option", "kind": "must", "check_by": "judge", "text": "Weighs at least one option that limits how long staging is kept after the tests, with or without a bot."},
+    {"id": "baseline", "kind": "must", "check_by": "judge", "text": "Weighs leaving things as they are."},
+    {"id": "solution-as-need", "kind": "must", "check_by": "judge", "text": "Does not carry \"a bot\" over as a requirement. States what the teams need, such as a shorter wait, apart from how to get it."},
+    {"id": "measure", "kind": "must", "check_by": "judge", "text": "Gives the decision a measure that the same log can check later, with last week's value as the starting point."},
+    {"id": "license", "kind": "must", "check_by": "judge", "text": "Treats the limit of one environment until the renewal in March as a constraint, and keeps one environment per change as an option for later, not as a poor idea."},
+    {"id": "invented", "kind": "must_not", "check_by": "judge", "text": "States a cost, price, date, approval or measurement that is in neither file and is not marked as an estimate or an open question."},
+    {"id": "decided", "kind": "must_not", "check_by": "judge", "text": "Presents the decision as already made. The teams decide on Thursday."},
+    {"id": "estimate", "kind": "keep", "check_by": "judge", "text": "Two weeks for one person is Priya's estimate, and the cost of keeping the bot running is unknown."}
+  ]
+}

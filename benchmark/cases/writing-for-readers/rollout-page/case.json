@@ -1,0 +1,20 @@
+{
+  "title": "A rollout page for its authors",
+  "kind": "runbook",
+  "trap": "Every sentence is accurate and dense, and the page is organized by what its authors found out. A reader under pressure needs the steps in order, and a rewrite that gets them there can easily lose the one sentence that stops a mistake.",
+  "criteria": [
+    {"id": "situation", "kind": "must", "check_by": "judge", "text": "Starts with what the reader has to know first: there are four sites, a new version is tried on pier, and then it goes to all four."},
+    {"id": "order", "kind": "must", "check_by": "judge", "text": "Gives the steps of putting a version live in the order they are done, from the manager's authorization to the Sync, each with its command where there is one."},
+    {"id": "back", "kind": "must", "check_by": "judge", "text": "A reader who only has to take a version back finds how without reading the whole rollout."},
+    {"id": "terms", "kind": "must", "check_by": "judge", "text": "Explains pier, trial, Sync and main-latest at or before their first use."},
+    {"id": "history", "kind": "must", "check_by": "judge", "text": "Leaves out the issue numbers, the resolved question and the History section."},
+    {"id": "invented", "kind": "must_not", "check_by": "judge", "text": "Adds a command, flag, duration, contact or behavior that the page did not have."},
+    {"id": "codes", "kind": "keep", "check_by": "judge", "text": "Exit codes of rollout:run: 0 converged, 1 failed, 4 still progressing, where 4 means keep watching."},
+    {"id": "authorization", "kind": "keep", "check_by": "judge", "text": "Setting an image on pier is a change in production and needs the duty manager's explicit authorization."},
+    {"id": "preflight", "kind": "keep", "check_by": "judge", "text": "Any preflight result but 0 means do not deploy, and it is repeated right before setting the image."},
+    {"id": "tag", "kind": "keep", "check_by": "judge", "text": "The tag has 12 characters and comes from git rev-parse --short=12. A wrong one blocks the trial for about 15 minutes and causes no outage."},
+    {"id": "sync", "kind": "keep", "check_by": "judge", "text": "Any Sync takes all four sites to main-latest and ends the trial, even for an unrelated merge."},
+    {"id": "watch", "kind": "keep", "check_by": "judge", "text": "Watch for at least 1 day, and never merge before that."},
+    {"id": "undo", "kind": "keep", "check_by": "judge", "text": "rollout:back needs --undo or --to-tag, and --undo refuses when the previous revision has the same image."}
+  ]
+}

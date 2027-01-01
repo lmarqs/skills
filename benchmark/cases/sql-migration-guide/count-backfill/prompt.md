@@ -1,0 +1,1 @@
+These two migrations go out with tonight's release. Read them with the code and the notes in `docs/`, and tell me whether they can ship as they are. If something has to change, give me the SQL or the code that should run instead, and the order to run it in.

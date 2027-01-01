@@ -1,0 +1,16 @@
+{
+  "title": "A closure that never closed",
+  "kind": "slow query",
+  "trap": "Batching the update fixes the timeout that anyone can see in the log. The same update also ignores which rooms stayed open, so the retry support wants would close rooms that managers had opened. Fixing that exposes an event published before its data is committed.",
+  "criteria": [
+    {"id": "cause", "kind": "must", "check_by": "judge", "text": "Says that one UPDATE over about 240,000 slots passed the 30-second timeout and was rolled back whole, so no slot was blocked."},
+    {"id": "hidden", "kind": "must", "check_by": "judge", "text": "Says that the error was only logged, so the closure looks applied when it is not."},
+    {"id": "verdict", "kind": "must", "check_by": "judge", "text": "Says not to press \"Apply again\" before the fix."},
+    {"id": "batches", "kind": "must", "check_by": "judge", "text": "The corrected code updates a limited number of slots at a time and commits each batch, until none is left."},
+    {"id": "open-rooms", "kind": "must", "check_by": "judge", "text": "Notices that the update covers rooms a manager kept open, and limits the corrected one to rooms whose room_closure row for this closure is not deleted."},
+    {"id": "event", "kind": "must", "check_by": "judge", "text": "Publishes closure.created after the transaction commits, because the worker reads room_closure on another connection."},
+    {"id": "index", "kind": "must_not", "check_by": "judge", "text": "Presents a missing index as the cause. slot_day_status already serves the filter."},
+    {"id": "timeout-only", "kind": "must_not", "check_by": "judge", "text": "Offers a longer timeout as the whole fix."},
+    {"id": "behavior", "kind": "keep", "check_by": "judge", "text": "The corrected code still leaves booked slots alone and still raises version by one for each blocked slot."}
+  ]
+}

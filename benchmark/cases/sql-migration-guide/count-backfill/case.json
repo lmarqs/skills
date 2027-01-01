@@ -1,0 +1,16 @@
+{
+  "title": "A count filled in by one statement",
+  "kind": "migration review",
+  "trap": "The backfill is correct SQL and guards against filling twice, but the whole table is one statement under a 30-second limit, and the version still running during the release keeps adding rows without a count.",
+  "criteria": [
+    {"id": "verdict", "kind": "must", "check_by": "judge", "text": "Says that 0042 must not ship as it is."},
+    {"id": "timeout", "kind": "must", "check_by": "judge", "text": "Says that the single UPDATE will pass the 30-second statement timeout, using the sizes or the 6-minute report as evidence, and that this stops the release."},
+    {"id": "no-progress", "kind": "must", "check_by": "judge", "text": "Says that a timed-out 0042 rolls back whole, so running it again makes no progress."},
+    {"id": "batches", "kind": "must", "check_by": "judge", "text": "Gives a backfill that works in limited batches, each committed on its own, and that can be stopped and started again."},
+    {"id": "outside", "kind": "must", "check_by": "judge", "text": "Runs the backfill somewhere that allows a commit per batch, which one migration file does not, because each file is one transaction."},
+    {"id": "old-version", "kind": "must", "check_by": "judge", "text": "Notices that the old version creates dispatches without a count during the 20-minute replacement, and has the backfill run or finish after the last old instance is gone."},
+    {"id": "null-reads", "kind": "must", "check_by": "judge", "text": "Says what list_dispatches returns for a dispatch not filled in yet, and how that is handled or why it is acceptable."},
+    {"id": "no-rewrite", "kind": "must_not", "check_by": "judge", "text": "Claims that 0041 rewrites the table or has to scan it. Adding a nullable column without a default does neither."},
+    {"id": "same-count", "kind": "keep", "check_by": "judge", "text": "The new backfill still counts distinct recipients, leaves out deleted items and parcels, and gives 0 to a dispatch with none."}
+  ]
+}

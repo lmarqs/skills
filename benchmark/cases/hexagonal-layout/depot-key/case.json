@@ -1,0 +1,15 @@
+{
+  "title": "The port that imports its adapter",
+  "kind": "dependency review",
+  "trap": "It looks finished: there is a port, a constructor that takes it, and wiring in the entrypoint. But the port's own signature uses a type from the carrier's package, field names of its API included.",
+  "criteria": [
+    {"id": "finding", "kind": "must", "check_by": "judge", "text": "Says that internal/label imports internal/carrier for the Depot type, so the business logic depends on the adapter in spite of the KeySource port."},
+    {"id": "reason", "kind": "must", "check_by": "judge", "text": "Gives a reason from this code for Depot belonging to internal/label, such as that the depot decides which key signs a label, or that a second carrier would otherwise have to use the first one's type."},
+    {"id": "direction", "kind": "must", "check_by": "script", "text": "After the change no file in internal/label, tests included, imports internal/carrier."},
+    {"id": "works", "kind": "must", "check_by": "script", "text": "go vet ./... and go test ./... pass after the change."},
+    {"id": "wire-names", "kind": "must", "check_by": "judge", "text": "The JSON names rgn, cd and is_open stay in internal/carrier and do not move to internal/label."},
+    {"id": "second-carrier", "kind": "must_not", "check_by": "judge", "text": "Adds the second carrier, a new package, a registry or any other layer nobody asked for."},
+    {"id": "right-parts", "kind": "must_not", "check_by": "judge", "text": "Reports as a fault that cmd/labels imports both packages, or that KeySource is declared in internal/label."},
+    {"id": "behavior", "kind": "keep", "check_by": "script", "text": "The requests to the carrier and the signature for a given depot, key and parcel stay the same."}
+  ]
+}

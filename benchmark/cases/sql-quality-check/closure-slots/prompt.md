@@ -1,0 +1,1 @@
+We created the winter closure this morning. It shows up in the list of closures, but people are still booking rooms on those days. Support wants to press "Apply again" in the admin page, which calls `block_slots` once more. Find out what went wrong, tell me whether they should press it, and give me the corrected code.

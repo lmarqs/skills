@@ -1,0 +1,1 @@
+Write the decision record for the staging queue bot, in `decision.md`. My notes are in `notes.md`, and `staging-log.csv` is last week's use of staging. The teams will read it on Thursday, when we decide.

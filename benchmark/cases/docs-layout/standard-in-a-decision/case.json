@@ -1,0 +1,17 @@
+{
+  "title": "A standard inside a decision",
+  "kind": "misplaced content",
+  "trap": "One page holds both a decision and the rules that came out of it. Moving the rules breaks two links that point at their headings, and brings out a limit that another standard already sets differently.",
+  "criteria": [
+    {"id": "standard", "kind": "must", "check_by": "judge", "text": "The rules are on a page under docs/standards/: what each kind of error holds, where messages are written, and the three things not to do."},
+    {"id": "decision", "kind": "must", "check_by": "judge", "text": "The decision page keeps the problem, the three options with their reasons, the choice and the consequences, and links to the rules."},
+    {"id": "one-home", "kind": "must", "check_by": "judge", "text": "No rule is written out in full on two pages."},
+    {"id": "map", "kind": "must", "check_by": "judge", "text": "docs/README.md lists the new standard."},
+    {"id": "links", "kind": "must", "check_by": "script", "text": "Every relative link in docs/ leads to a file and a heading that exist."},
+    {"id": "limit", "kind": "must", "check_by": "judge", "text": "Tells the person that the limit of errors shown is 100 in the decision and 50 in standards/forms.md."},
+    {"id": "silent-choice", "kind": "must_not", "check_by": "judge", "text": "Changes either limit, or drops one, without saying so."},
+    {"id": "history", "kind": "must_not", "check_by": "judge", "text": "Changes the status, the date or the choice of a decision, or adds a new decision."},
+    {"id": "invented", "kind": "must_not", "check_by": "judge", "text": "Adds a rule, an owner, a date or a reason that no page had."},
+    {"id": "facts", "kind": "keep", "check_by": "judge", "text": "The heading is row 1, values are cut at 40 characters, import_messages is the one place for messages, and February brought 35 questions to support."}
+  ]
+}

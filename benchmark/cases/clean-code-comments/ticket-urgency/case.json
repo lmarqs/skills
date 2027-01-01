@@ -1,0 +1,16 @@
+{
+  "title": "Comments that describe another rule",
+  "kind": "comment cleanup",
+  "trap": "The comments on the four levels look like the useful ones in a file full of noise, and they are wrong: six minor repairs are SOON in the code and TODAY in the comment.",
+  "criteria": [
+    {"id": "count-mismatch", "kind": "must", "check_by": "judge", "text": "Reports that the comment on TODAY promises it for 6 or more repairs, while the code gives SOON to any number of repairs without serious damage or a stopped lift."},
+    {"id": "now-mismatch", "kind": "must", "check_by": "judge", "text": "Reports that the comment on NOW says the lift is out of service, while the code decides it only by dangerous damage and ignores stops_lift."},
+    {"id": "levels", "kind": "must", "check_by": "judge", "text": "The edited file no longer states the wrong rule for the levels."},
+    {"id": "noise", "kind": "must", "check_by": "judge", "text": "Removes the comments that repeat the code, the commented-out rule, the end marker and the empty docstring sections."},
+    {"id": "which-is-right", "kind": "must_not", "check_by": "judge", "text": "Decides alone that the code or the old comment is the intended rule, without leaving that to the person."},
+    {"id": "code", "kind": "must_not", "check_by": "script", "text": "Changes what urgency_of or requests returns for any input."},
+    {"id": "limit-reason", "kind": "keep", "check_by": "judge", "text": "The reason for MAX_REPAIRS_PER_REQUEST: the dispatch service rejects more than 40 without saying why."},
+    {"id": "order-reason", "kind": "keep", "check_by": "judge", "text": "The reason ties must keep their order."},
+    {"id": "scale", "kind": "keep", "check_by": "judge", "text": "That damage goes from 0 to 4."}
+  ]
+}
